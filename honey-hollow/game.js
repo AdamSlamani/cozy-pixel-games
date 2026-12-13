@@ -49,28 +49,28 @@ const SDK = (() => {
 // ======================= Text =======================
 const TX = {
   en: {
-    play: 'PLAY', cont: 'CONTINUE', newg: 'NEW FARM', sub: 'BEE FARM  -  HONEY FACTORY', time: 'TIME', season: 'SEASON',
-    farm: 'FARM', help: 'HELP', mach: 'MACHINE', style: 'STYLE', max: 'MAX', sell: 'SELL', perS: '/S',
-    granny: 'GRANNY WREN', claim: 'CLAIM', done: 'QUEST DONE!', equip: 'EQUIP', equipped: 'EQUIPPED', locked: 'LOCKED',
-    needs: 'NEEDS', adx2: 'AD: X2', golden: 'GOLDEN HOUR X2', rain: 'SPRING RAIN! FLOWERS REGROW', rush: 'FAIR RUSH! PRICES X2',
-    rushEnd: 'RUSH OVER', sold: 'SOLD', raccoon: 'RACCOON! TAP IT', shoo: 'SHOOED!', stole: 'IT STOLE', full: 'FULL',
-    gift: 'DAILY GIFT', giftT: 'GOLDEN HOUR 60 S', ok: 'OK!', win: 'BLUE RIBBON WON!', best: 'BEST TIMES', again: 'NEW SEASON',
-    keep: 'KEEP PLAYING', jelly: 'ROYAL JELLY: +20% VALUE PER SEASON', soon: 'COMING SOON: WINTER HIVES + BEE PALS',
-    noAd: 'NO AD RIGHT NOW', hopper: 'HOPPER', tapFlower: 'TAP THE BED TO PLANT', scoop: 'TAP OR SWIPE THE COMBS',
-    medal: ['', 'BRONZE', 'SILVER', 'GOLD'], wait: 'WAIT', reset: 'RESET?', yes: 'YES', no: 'NO', settings: 'SOUND',
-    allDone: 'ALL QUESTS DONE!', golden2: 'GOLDEN BEE!',
+    play: 'Play', cont: 'Continue', newg: 'New farm', sub: 'Bee farm · Honey factory', time: 'Time', season: 'Season',
+    farm: 'Farm', help: 'Help', mach: 'Machines', style: 'Style', max: 'Max', sell: 'Sell', perS: '/s',
+    granny: 'Granny Wren', claim: 'Claim', done: 'Quest done!', equip: 'Equip', equipped: 'Equipped', locked: 'Locked',
+    needs: 'Needs', adx2: 'Ad: ×2', golden: 'Golden hour ×2', rain: 'Spring rain! Flowers regrow', rush: 'Fair rush! Prices ×2', rushT: 'Rush!',
+    rushEnd: 'Rush over:', sold: 'sold', raccoon: 'Raccoon! Tap it', shoo: 'Shooed!', stole: 'It stole', full: 'Full',
+    gift: 'Daily gift', giftT: 'Golden hour 60 s', ok: 'OK!', win: 'Blue Ribbon won!', best: 'Best times', again: 'New season',
+    keep: 'Keep playing', jelly: 'Royal jelly: +20% value per season', soon: 'Coming soon: winter hives + bee pals',
+    noAd: 'No ad right now', hopper: 'Hopper', tapFlower: 'Tap the bed to plant', scoop: 'Tap or swipe the combs',
+    medal: ['', 'Bronze', 'Silver', 'Gold'], wait: 'Wait', reset: 'Start over?', resetT: 'Your farm will be erased.', yes: 'Yes', no: 'No', settings: 'Sound',
+    allDone: 'All quests done!', golden2: 'Golden bee!', paint: 'Hive paint',
   },
   fr: {
-    play: 'JOUER', cont: 'CONTINUER', newg: 'NOUVELLE FERME', sub: 'FERME D\'ABEILLES  -  USINE A MIEL', time: 'TEMPS', season: 'SAISON',
-    farm: 'FERME', help: 'AIDES', mach: 'MACHINE', style: 'STYLE', max: 'MAX', sell: 'VENDRE', perS: '/S',
-    granny: 'MAMIE WREN', claim: 'PRENDRE', done: 'QUETE FINIE !', equip: 'EQUIPER', equipped: 'EQUIPE', locked: 'BLOQUE',
-    needs: 'IL FAUT', adx2: 'PUB : X2', golden: 'HEURE DOREE X2', rain: 'PLUIE DE PRINTEMPS ! LES FLEURS REPOUSSENT', rush: 'RUEE DE LA FOIRE ! PRIX X2',
-    rushEnd: 'FIN DE LA RUEE', sold: 'VENDUS', raccoon: 'UN RATON ! TAPE-LE', shoo: 'CHASSE !', stole: 'IL A VOLE', full: 'PLEIN',
-    gift: 'CADEAU DU JOUR', giftT: 'HEURE DOREE 60 S', ok: 'OK !', win: 'RUBAN BLEU GAGNE !', best: 'MEILLEURS TEMPS', again: 'NOUVELLE SAISON',
-    keep: 'CONTINUER', jelly: 'GELEE ROYALE : +20% DE VALEUR PAR SAISON', soon: 'BIENTOT : RUCHES D\'HIVER + COMPAGNONS',
-    noAd: 'PAS DE PUB POUR LE MOMENT', hopper: 'TREMIE', tapFlower: 'TAPE LE POTAGER POUR PLANTER', scoop: 'TAPE OU BALAIE LES RAYONS',
-    medal: ['', 'BRONZE', 'ARGENT', 'OR'], wait: 'ATTENDS', reset: 'EFFACER ?', yes: 'OUI', no: 'NON', settings: 'SON',
-    allDone: 'TOUTES LES QUETES FINIES !', golden2: 'ABEILLE DOREE !',
+    play: 'Jouer', cont: 'Continuer', newg: 'Nouvelle ferme', sub: 'Ferme d’abeilles · Usine à miel', time: 'Temps', season: 'Saison',
+    farm: 'Ferme', help: 'Aides', mach: 'Usine', style: 'Style', max: 'Max', sell: 'Vendre', perS: '/s',
+    granny: 'Mamie Wren', claim: 'Prendre', done: 'Quête finie !', equip: 'Choisir', equipped: 'Choisie', locked: 'Bloquée',
+    needs: 'Il faut', adx2: 'Pub : ×2', golden: 'Heure dorée ×2', rain: 'Pluie de printemps ! Les fleurs repoussent', rush: 'Ruée de la foire ! Prix ×2', rushT: 'Ruée !',
+    rushEnd: 'Fin de la ruée :', sold: 'vendus', raccoon: 'Un raton ! Tape-le', shoo: 'Chassé !', stole: 'Il a volé', full: 'Plein',
+    gift: 'Cadeau du jour', giftT: 'Heure dorée 60 s', ok: 'OK !', win: 'Ruban bleu gagné !', best: 'Meilleurs temps', again: 'Nouvelle saison',
+    keep: 'Continuer', jelly: 'Gelée royale : +20 % de valeur par saison', soon: 'Bientôt : ruches d’hiver et compagnons',
+    noAd: 'Pas de pub pour le moment', hopper: 'Trémie', tapFlower: 'Tape le potager pour planter', scoop: 'Tape ou balaie les rayons',
+    medal: ['', 'Bronze', 'Argent', 'Or'], wait: 'Attends', reset: 'Tout recommencer ?', resetT: 'Ta ferme sera effacée.', yes: 'Oui', no: 'Non', settings: 'Son',
+    allDone: 'Toutes les quêtes sont finies !', golden2: 'Abeille dorée !', paint: 'Peinture de ruche',
   },
 };
 let LG = 'en', L = TX.en;
@@ -94,12 +94,12 @@ const C = {
   white: '#ffffff', dark: '#1d1219',
 };
 const PAINTS = [
-  { k: 'classic', n: { en: 'CLASSIC', fr: 'CLASSIQUE' }, c: ['#f2d48a', '#fcebbb', '#cfa455', '#b88d3f'], how: { en: 'FREE', fr: 'GRATUIT' } },
-  { k: 'mint', n: { en: 'MINT', fr: 'MENTHE' }, c: ['#8fe0c0', '#c8f5e2', '#55b993', '#3f9a78'], how: { en: 'QUEST 6', fr: 'QUETE 6' } },
-  { k: 'rose', n: { en: 'ROSE', fr: 'ROSE' }, c: ['#ff9fb6', '#ffd3de', '#de6c8b', '#c25374'], how: { en: 'QUEST 10', fr: 'QUETE 10' } },
-  { k: 'sky', n: { en: 'SKY', fr: 'CIEL' }, c: ['#8ec9ff', '#cbe7ff', '#5a9ce0', '#447fc2'], how: { en: 'QUEST 15', fr: 'QUETE 15' } },
-  { k: 'night', n: { en: 'NIGHT', fr: 'NUIT' }, c: ['#666bb0', '#9599da', '#44477e', '#33356a'], how: { en: 'SILVER RUSH', fr: 'RUEE ARGENT' } },
-  { k: 'gold', n: { en: 'GOLD', fr: 'OR' }, c: ['#ffd23f', '#fff1a8', '#dda100', '#b88400'], how: { en: 'BLUE RIBBON', fr: 'RUBAN BLEU' } },
+  { k: 'classic', n: { en: 'Classic', fr: 'Classique' }, c: ['#f2d48a', '#fcebbb', '#cfa455', '#b88d3f'], how: { en: 'Free', fr: 'Gratuite' } },
+  { k: 'mint', n: { en: 'Mint', fr: 'Menthe' }, c: ['#8fe0c0', '#c8f5e2', '#55b993', '#3f9a78'], how: { en: 'Quest 6', fr: 'Quête 6' } },
+  { k: 'rose', n: { en: 'Rose', fr: 'Rose' }, c: ['#ff9fb6', '#ffd3de', '#de6c8b', '#c25374'], how: { en: 'Quest 10', fr: 'Quête 10' } },
+  { k: 'sky', n: { en: 'Sky', fr: 'Ciel' }, c: ['#8ec9ff', '#cbe7ff', '#5a9ce0', '#447fc2'], how: { en: 'Quest 15', fr: 'Quête 15' } },
+  { k: 'night', n: { en: 'Night', fr: 'Nuit' }, c: ['#666bb0', '#9599da', '#44477e', '#33356a'], how: { en: 'Silver in a rush', fr: 'Argent à une ruée' } },
+  { k: 'gold', n: { en: 'Gold', fr: 'Or' }, c: ['#ffd23f', '#fff1a8', '#dda100', '#b88400'], how: { en: 'Blue Ribbon', fr: 'Ruban bleu' } },
 ];
 
 // ======================= Pixel helpers =======================
@@ -144,77 +144,80 @@ function flip(src) { const c = mkc(src.width, src.height), x = c.getContext('2d'
 function tint(src, col, alpha = 1) { const c = mkc(src.width, src.height), x = c.getContext('2d'); x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = alpha; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; }
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-// ======================= Bitmap font (3x5) =======================
-const FONT = {
-  A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111',
-  F: '111100110100100', G: '011100101101011', H: '101101111101101', I: '111010010010111', J: '001001001101010',
-  K: '101101110101101', L: '100100100100111', M: '101111111101101', N: '110101101101101', O: '010101101101010',
-  P: '110101110100100', Q: '010101101110011', R: '110101110101101', S: '011100010001110', T: '111010010010010',
-  U: '101101101101111', V: '101101101101010', W: '101101111111101', X: '101101010101101', Y: '101101010010010',
-  Z: '111001010100111', 0: '111101101101111', 1: '010110010010111', 2: '110001010100111', 3: '110001010001110',
-  4: '101101111001001', 5: '111100110001110', 6: '011100111101111', 7: '111001010010010', 8: '111101111101111',
-  9: '111101111001110', '.': '000000000000010', ',': '000000000010100', '!': '010010010000010', '?': '110001010000010',
-  ':': '000010000010000', '-': '000000111000000', '+': '000010111010000', '/': '001001010100100', '%': '101001010100101',
-  '(': '010100100100010', ')': '010001001001010', "'": '010010000000000', '<': '001010100010001', '>': '100010001010100',
-  '=': '000111000111000', '*': '000101010101000', '&': '010101010101011', '#': '101111101111101', ' ': '000000000000000',
-  '$': '011110010011110',
-};
-const MARKS = { '́': [[1, -2], [2, -2]], '̀': [[0, -2], [1, -2]], '̂': [[0, -1], [1, -2], [2, -1]], '̈': [[0, -2], [2, -2]], '̧': [[1, 5], [0, 6]] };
-const tcache = new Map();
-function glyphs(s) {
-  const out = []; const t = s.toUpperCase().normalize('NFD');
-  for (const ch of t) { if (MARKS[ch]) { if (out.length) out[out.length - 1].m = MARKS[ch]; } else out.push({ c: FONT[ch] ? ch : '?', m: null }); }
-  return out;
+// ======================= Pixel font (Galmuri11 Bold, OFL) =======================
+// Galmuri11 Bold by Minseo Lee, SIL Open Font License 1.1 (latin + French subset).
+// Rendered ONLY at its native 12 px, thresholded to 1-bit, cached, then blitted at integer scales.
+const FONT_B64 = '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';
+const FONT_NAME = 'HHGalmuri11B', FPX = 12, CAP = 11, F_BASE = 15, F_H = 19, F_TOP = F_BASE - CAP; // image rows: cap top at F_TOP
+let fontReady = false;
+async function loadFont() {
+  try {
+    const ff = new FontFace(FONT_NAME, 'url(data:font/woff2;base64,' + FONT_B64 + ')');
+    await ff.load(); document.fonts.add(ff); await document.fonts.ready; fontReady = true;
+  } catch (e) { fontReady = false; }
 }
-function textW(s, sc = 1) { const n = glyphs(String(s)).length; return n ? (n * 4 - 1) * sc : 0; }
+const fctx = mkc(4, 4).getContext('2d');
+const wcache = new Map(), tcache = new Map();
+const fontCss = () => FPX + 'px ' + (fontReady ? '"' + FONT_NAME + '"' : 'monospace');
+function textW(s, sc = 1) {
+  s = String(s); if (!s) return 0;
+  let w = wcache.get(s);
+  if (w === undefined) { if (wcache.size > 3000) wcache.clear(); fctx.font = fontCss(); w = Math.round(fctx.measureText(s).width); wcache.set(s, w); }
+  return w * sc;
+}
+// 1-bit glyph strip: cap top at row F_TOP, baseline at row F_BASE; 1 px margin left/right
 function textImg(s, col, oc) {
   const key = s + '|' + col + '|' + oc;
   let c = tcache.get(key); if (c) return c;
   if (tcache.size > 900) tcache.clear();
-  const gl = glyphs(s); const w = Math.max(1, gl.length * 4 - 1);
-  const base = spr(w, 9, g => {
-    gl.forEach((G, i) => {
-      const bits = FONT[G.c];
-      for (let k = 0; k < 15; k++) if (bits[k] === '1') g.r(i * 4 + (k % 3), 2 + ((k / 3) | 0), 1, 1, col);
-      if (G.m) G.m.forEach(([mx, my]) => g.r(i * 4 + mx, 2 + my, 1, 1, col));
-    });
-  });
-  c = oc ? outline(base, oc, true) : base;
+  const w = textW(s) + 2;
+  c = mkc(w, F_H); const x = c.getContext('2d');
+  x.font = fontCss(); x.textBaseline = 'alphabetic'; x.fillStyle = '#ffffff'; x.fillText(s, 1, F_BASE);
+  const d = x.getImageData(0, 0, w, F_H), a = d.data, [r, g, b] = hex(col);
+  for (let i = 0; i < a.length; i += 4) { if (a[i + 3] > 110) { a[i] = r; a[i + 1] = g; a[i + 2] = b; a[i + 3] = 255; } else a[i + 3] = 0; }
+  x.putImageData(d, 0, 0);
+  if (oc) c = outline(c, oc, true);
   tcache.set(key, c);
   return c;
 }
-// draws text with its cap-top at y
+// draws text with its cap-top at y (accents rise 3 px above, descenders drop 2-3 px below the baseline)
 function text(ctx, s, x, y, col = C.white, opt = {}) {
   s = String(s); if (!s) return 0;
   const sc = opt.s || 1, oc = opt.o === undefined ? C.ol : opt.o;
+  const w = textW(s, sc); x = Math.round(x); y = Math.round(y);
+  let dx = x; if (opt.a === 'c') dx = x - Math.round(w / 2); else if (opt.a === 'r') dx = x - w;
   if (sc > 1) {
-    const w = textW(s, sc); let dx = x; if (opt.a === 'c') dx = x - Math.round(w / 2); else if (opt.a === 'r') dx = x - w;
-    const main = textImg(s, col, null), iw = main.width * sc, ih = main.height * sc, ty = y - 2 * sc;
+    const main = textImg(s, col, null), iw = main.width * sc, ih = main.height * sc, ox = dx - sc, ty = y - F_TOP * sc;
     if (oc) {
       const dk = textImg(s, oc, null);
-      ctx.drawImage(textImg(s, opt.shc || '#5a2e1a', null), dx, ty + Math.max(1, sc >> 1) + 1, iw, ih);
-      for (const [ax, ay] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) ctx.drawImage(dk, dx + ax, ty + ay, iw, ih);
+      ctx.drawImage(textImg(s, opt.shc || '#5a2e1a', null), ox, ty + Math.max(1, sc >> 1) + 1, iw, ih);
+      for (const [ax, ay] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) ctx.drawImage(dk, ox + ax, ty + ay, iw, ih);
     }
-    ctx.drawImage(main, dx, ty, iw, ih);
-    if (opt.hi) { ctx.save(); ctx.beginPath(); ctx.rect(dx, ty + 2 * sc, w, sc); ctx.clip(); ctx.drawImage(textImg(s, opt.hi, null), dx, ty, iw, ih); ctx.restore(); }
+    ctx.drawImage(main, ox, ty, iw, ih);
+    if (opt.hi) { ctx.save(); ctx.beginPath(); ctx.rect(ox, y, iw, 2 * sc); ctx.clip(); ctx.drawImage(textImg(s, opt.hi, null), ox, ty, iw, ih); ctx.restore(); }
     return w;
   }
-  const img = textImg(s, col, oc);
-  const pad = oc ? 1 : 0, w = textW(s, sc);
-  let dx = x; if (opt.a === 'c') dx = x - Math.round(w / 2); else if (opt.a === 'r') dx = x - w;
-  if (opt.sh) { ctx.globalAlpha = 0.35; ctx.drawImage(textImg(s, '#000000', null), dx, y + sc - 2 * sc, (img.width - 2 * pad) * sc, (img.height - 2 * pad) * sc); ctx.globalAlpha = 1; }
-  ctx.drawImage(img, dx - pad * sc, y - (2 + pad) * sc, img.width * sc, img.height * sc);
+  const img = textImg(s, col, oc), pad = oc ? 1 : 0;
+  if (opt.sh) { ctx.globalAlpha = 0.35; ctx.drawImage(textImg(s, '#000000', null), dx - 1, y - F_TOP + 1); ctx.globalAlpha = 1; }
+  ctx.drawImage(img, dx - 1 - pad, y - F_TOP - pad);
   return w;
 }
+// word wrap; French spaces before ! ? : ; » and after « are kept unbreakable
 function wrap(s, maxW) {
-  const words = String(s).split(' '); const lines = []; let cur = '';
+  const words = String(s).replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').split(' '); const lines = []; let cur = '';
   for (const w of words) { const t = cur ? cur + ' ' + w : w; if (textW(t) > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
   if (cur) lines.push(cur); return lines;
+}
+// shortens a string with an ellipsis until it fits
+function fit(s, maxW) {
+  s = String(s); if (textW(s) <= maxW) return s;
+  while (s.length > 1 && textW(s + '…') > maxW) s = s.slice(0, -1).trimEnd();
+  return s + '…';
 }
 function fmt(n) {
   n = Math.floor(n);
   if (n < 1000) return '' + n;
-  const u = ['K', 'M', 'B', 'T']; let i = -1;
+  const u = ['k', 'M', 'B', 'T']; let i = -1;
   while (n >= 1000 && i < 3) { n /= 1000; i++; }
   return (n < 10 ? n.toFixed(2) : n < 100 ? n.toFixed(1) : Math.floor(n)) + u[i];
 }
@@ -497,7 +500,7 @@ function buildSprites() {
   }), '#1f4d2a'));
   SP.rock = [0, 1].map(i => outline(spr(i ? 7 : 10, i ? 4 : 6, g => { g.e(g.w / 2 - 0.5, g.h - 2.5, (g.w / 2) | 0, (g.h / 2) | 0, C.st1); g.r(1, g.h - 1, g.w - 2, 1, C.st2); g.p(2, 1, C.st3); g.p(3, 1, C.st3); })));
   SP.stump = outline(spr(10, 7, g => { g.r(1, 2, 8, 5, C.w2); g.e(5, 1, 4, 1, C.w4); g.p(5, 1, C.w2); g.r(8, 2, 1, 5, C.w3); g.p(0, 6, C.w3); g.p(9, 6, C.w3); }));
-  SP.post = outline(spr(22, 16, g => { g.r(10, 6, 2, 10, C.w3); g.r(0, 0, 22, 8, C.w1); g.r(0, 0, 22, 1, C.w4); g.r(0, 7, 22, 1, C.w3); g.r(2, 3, 18, 2, C.w2); }));
+  SP.post = outline(spr(46, 21, g => { g.r(21, 13, 3, 8, C.w3); g.r(0, 0, 46, 14, C.w1); g.r(0, 0, 46, 1, C.w4); g.r(0, 13, 46, 1, C.w3); g.r(1, 5, 44, 1, C.w2); g.r(1, 10, 44, 1, C.w2); }));
   SP.shroom = outline(spr(6, 5, g => { g.e(3, 1, 2, 1, C.red); g.p(2, 0, '#ffffff'); g.p(4, 1, '#ffffff'); g.r(2, 3, 2, 2, C.cream); }));
   SP.cloud = [0, 1, 2].map(i => outline(spr([30, 22, 38][i], [10, 8, 12][i], g => {
     const w = g.w, h = g.h, R = rng(i * 17 + 3);
@@ -579,10 +582,10 @@ const SFX = {
 // ======================= Content =======================
 const BASE = 5, NPC = 2, GMAX = 6, PER_HIVE = 6;
 const MACH = [
-  { k: 'ext', n: { en: 'EXTRACTOR', fr: 'EXTRACTEUR' }, d: { en: 'COMB -> JAR  X3', fr: 'RAYON -> POT  X3' }, cost: 120, mult: 3 },
-  { k: 'lab', n: { en: 'LABELER', fr: 'ETIQUETEUSE' }, d: { en: 'LABEL JARS  X1.5', fr: 'ETIQUETTE  X1.5' }, cost: 1800, mult: 1.5 },
-  { k: 'pack', n: { en: 'GIFT PACKER', fr: 'EMBALLEUSE' }, d: { en: 'GIFT BOX  X2', fr: 'BOITE CADEAU  X2' }, cost: 9000, mult: 2 },
-  { k: 'seal', n: { en: 'ROYAL SEAL', fr: 'SCEAU ROYAL' }, d: { en: 'ROYAL BOX  X2', fr: 'BOITE ROYALE  X2' }, cost: 45000, mult: 2 },
+  { k: 'ext', n: { en: 'Extractor', fr: 'Extracteur' }, d: { en: 'Comb → jar ×3', fr: 'Rayon → pot ×3' }, cost: 120, mult: 3 },
+  { k: 'lab', n: { en: 'Labeler', fr: 'Étiqueteuse' }, d: { en: 'Labels jars ×1.5', fr: 'Étiquette ×1,5' }, cost: 1800, mult: 1.5 },
+  { k: 'pack', n: { en: 'Gift packer', fr: 'Emballeuse' }, d: { en: 'Gift box ×2', fr: 'Boîte cadeau ×2' }, cost: 9000, mult: 2 },
+  { k: 'seal', n: { en: 'Royal seal', fr: 'Sceau royal' }, d: { en: 'Royal box ×2', fr: 'Boîte royale ×2' }, cost: 45000, mult: 2 },
 ];
 const HIVE_COST = [0, 120, 900, 5000, 22000, 80000];
 const BED_COST = [40, 700, 6000];
@@ -612,65 +615,66 @@ const procTime = () => 0.55 / (1 + 0.3 * S.lv.belt);
 const valueMult = () => (1 + 0.25 * S.lv.nectar) * (1 + 0.2 * S.jelly);
 const cost = (b, g, l) => Math.round(b * Math.pow(g, l));
 
+const FR = () => LG === 'fr';
 const SHOP = [
   // FARM
-  { id: 'bee', tab: 0, icon: () => SP.bee[0], n: { en: 'WORKER BEE', fr: 'ABEILLE' }, d: () => (LG === 'fr' ? '+1 ABEILLE  ' : '+1 BEE  ') + S.bees + '/' + S.hives * PER_HIVE,
+  { id: 'bee', tab: 0, icon: () => SP.bee[0], n: { en: 'Worker bee', fr: 'Abeille' }, d: () => (FR() ? '+1 abeille · ' : '+1 bee · ') + S.bees + '/' + S.hives * PER_HIVE,
     cost: () => cost(6, 1.2, S.bees - 2), lvl: () => S.bees, max: () => S.hives * PER_HIVE, cap: 36,
-    lock: () => S.bees >= S.hives * PER_HIVE && S.hives < 6 ? (LG === 'fr' ? 'IL FAUT UNE RUCHE' : 'NEEDS A NEW HIVE') : null, buy: () => { S.bees++; syncBees(); } },
-  { id: 'hive', tab: 0, icon: () => SP.hive[S.paint], n: { en: 'NEW HIVE', fr: 'NOUVELLE RUCHE' }, d: () => (LG === 'fr' ? '+6 PLACES ABEILLES' : '+6 BEE SLOTS'),
+    lock: () => S.bees >= S.hives * PER_HIVE && S.hives < 6 ? (FR() ? 'Il faut une ruche' : 'Needs a new hive') : null, buy: () => { S.bees++; syncBees(); } },
+  { id: 'hive', tab: 0, icon: () => SP.hive[S.paint], n: { en: 'New hive', fr: 'Nouvelle ruche' }, d: () => (FR() ? '+6 places d’abeilles' : '+6 bee slots'),
     cost: () => HIVE_COST[S.hives] || 0, lvl: () => S.hives, max: () => 6, buy: () => { S.hives++; syncBees(); burstAt(hivePos(S.hives - 1).x, hivePos(S.hives - 1).y - 12, 'dust', 14); } },
-  { id: 'bed', tab: 0, icon: () => SP.fl[0][3], n: { en: 'FLOWER BED', fr: 'POTAGER' }, d: () => (LG === 'fr' ? '+6 FLEURS  ' : '+6 FLOWERS  ') + S.slots + '/24',
+  { id: 'bed', tab: 0, icon: () => SP.fl[0][3], n: { en: 'Flower bed', fr: 'Potager' }, d: () => (FR() ? '+6 fleurs · ' : '+6 flowers · ') + S.slots + '/24',
     cost: () => BED_COST[(S.slots - 6) / 6] || 0, lvl: () => (S.slots - 6) / 6, max: () => 3, buy: () => { S.slots += 6; renderBG(); } },
-  { id: 'nectar', tab: 0, icon: () => SP.drop, n: { en: 'RICH NECTAR', fr: 'NECTAR RICHE' }, d: () => (LG === 'fr' ? 'VALEUR +25%  X' : 'VALUE +25%  X') + (1 + 0.25 * S.lv.nectar).toFixed(2),
+  { id: 'nectar', tab: 0, icon: () => SP.drop, n: { en: 'Rich nectar', fr: 'Nectar riche' }, d: () => (FR() ? 'Prix +25 % · ×' + (1 + 0.25 * S.lv.nectar).toFixed(2).replace('.', ',') : 'Value +25% · ×' + (1 + 0.25 * S.lv.nectar).toFixed(2)),
     cost: () => cost(80, 2.5, S.lv.nectar), lvl: () => S.lv.nectar, max: () => 8, buy: () => S.lv.nectar++ },
-  { id: 'wings', tab: 0, icon: () => SP.wing, n: { en: 'SWIFT WINGS', fr: 'AILES RAPIDES' }, d: () => (LG === 'fr' ? 'VOL +18%  ' : 'FLIGHT +18%  ') + Math.round(beeSpeed()) + ' PX/S',
+  { id: 'wings', tab: 0, icon: () => SP.wing, n: { en: 'Swift wings', fr: 'Ailes rapides' }, d: () => (FR() ? '+18 % · ' : '+18% · ') + Math.round(beeSpeed()) + ' px/s',
     cost: () => cost(50, 2.3, S.lv.wings), lvl: () => S.lv.wings, max: () => 8, buy: () => S.lv.wings++ },
-  { id: 'sprk', tab: 0, icon: () => SP.sprinkler, n: { en: 'SPRINKLER', fr: 'ARROSEUR' }, d: () => (LG === 'fr' ? 'POUSSE ' : 'GROW ') + growTime().toFixed(1) + 'S  ' + bloomNectar() + (LG === 'fr' ? ' NECTAR' : ' NECTAR'),
+  { id: 'sprk', tab: 0, icon: () => SP.sprinkler, n: { en: 'Sprinkler', fr: 'Arroseur' }, d: () => (FR() ? growTime().toFixed(1).replace('.', ',') : growTime().toFixed(1)) + ' s · ' + bloomNectar() + ' nectar',
     cost: () => cost(150, 3, S.lv.sprk), lvl: () => S.lv.sprk, max: () => 5, buy: () => S.lv.sprk++ },
-  { id: 'goal', tab: 0, icon: () => SP.ribbon, n: { en: 'BLUE RIBBON', fr: 'RUBAN BLEU' }, d: () => (LG === 'fr' ? 'GAGNE LA FOIRE DU COMTE' : 'WIN THE COUNTY FAIR'), gold: 1,
+  { id: 'goal', tab: 0, icon: () => SP.ribbon, n: { en: 'Blue Ribbon', fr: 'Ruban bleu' }, d: () => (FR() ? 'Gagne la foire' : 'Win the fair'), gold: 1,
     cost: () => goalCost(), lvl: () => S.won, max: () => 1, hide: () => S.won, buy: () => winGame() },
   // HELPERS
-  { id: 'mole', tab: 1, icon: () => SP.mole, n: { en: 'GARDENER MOLE', fr: 'TAUPE JARDINIERE' }, d: () => (LG === 'fr' ? 'REPLANTE SEULE  ' : 'AUTO-REPLANTS  ') + (S.lv.mole ? (3.2 / S.lv.mole).toFixed(1) + 'S' : ''),
+  { id: 'mole', tab: 1, icon: () => SP.mole, n: { en: 'Gardener mole', fr: 'Taupe jardinière' }, d: () => (S.lv.mole ? (FR() ? 'Replante en ' + (3.2 / S.lv.mole).toFixed(1).replace('.', ',') : 'Replants in ' + (3.2 / S.lv.mole).toFixed(1)) + ' s' : (FR() ? 'Replante seule' : 'Auto-replants')),
     cost: () => cost(250, 3, S.lv.mole), lvl: () => S.lv.mole, max: () => 5, buy: () => S.lv.mole++ },
-  { id: 'coll', tab: 1, icon: () => SP.cbee[0], n: { en: 'COLLECTOR BEE', fr: 'ABEILLE COURSIERE' }, d: () => (LG === 'fr' ? 'PORTE ' : 'CARRIES ') + Math.max(1, Math.min(5, S.lv.coll)) + (LG === 'fr' ? ' RAYONS' : ' COMBS'),
+  { id: 'coll', tab: 1, icon: () => SP.cbee[0], n: { en: 'Collector bee', fr: 'Abeille coursière' }, d: () => (FR() ? 'Porte ' : 'Carries ') + Math.max(1, Math.min(5, S.lv.coll)) + (FR() ? ' rayons' : ' combs'),
     cost: () => cost(400, 2.7, S.lv.coll), lvl: () => S.lv.coll, max: () => 6, buy: () => { S.lv.coll++; } },
-  { id: 'cart', tab: 1, icon: () => SP.cart, n: { en: 'HONEY CART', fr: 'CHARIOT' }, d: () => (LG === 'fr' ? 'VEND SEUL ' : 'AUTO-SELLS ') + (6 + 4 * Math.max(1, S.lv.cart)) + (LG === 'fr' ? ' / TOUR' : ' / TRIP'),
+  { id: 'cart', tab: 1, icon: () => SP.cart, n: { en: 'Honey cart', fr: 'Chariot à miel' }, d: () => (FR() ? 'Vend ' : 'Sells ') + (6 + 4 * Math.max(1, S.lv.cart)) + (FR() ? ' par tour' : ' per trip'),
     cost: () => cost(600, 3, S.lv.cart), lvl: () => S.lv.cart, max: () => 5, buy: () => S.lv.cart++ },
-  { id: 'bin', tab: 1, icon: () => SP.crate, n: { en: 'BIGGER BIN', fr: 'GRAND BAC' }, d: () => (LG === 'fr' ? 'CAPACITE ' : 'HOLDS ') + binCap(),
+  { id: 'bin', tab: 1, icon: () => SP.crate, n: { en: 'Bigger bin', fr: 'Grand bac' }, d: () => (FR() ? 'Capacité ' : 'Holds ') + binCap(),
     cost: () => cost(100, 2.5, S.lv.bin), lvl: () => S.lv.bin, max: () => 5, buy: () => S.lv.bin++ },
-  { id: 'dog', tab: 1, icon: () => SP.pup[0], n: { en: 'GUARD PUP', fr: 'CHIOT DE GARDE' }, d: () => (LG === 'fr' ? 'CHASSE LES RATONS' : 'CHASES RACCOONS'),
+  { id: 'dog', tab: 1, icon: () => SP.pup[0], n: { en: 'Guard pup', fr: 'Chiot de garde' }, d: () => (FR() ? 'Chasse les ratons' : 'Chases raccoons'),
     cost: () => 2500, lvl: () => S.lv.dog, max: () => 1, buy: () => S.lv.dog = 1 },
   // MACHINES
-  { id: 'belt', tab: 2, icon: () => SP.beltIcon, n: { en: 'FAST BELT', fr: 'TAPIS RAPIDE' }, d: () => (LG === 'fr' ? 'TAPIS ' : 'BELT ') + Math.round(beltSpeed()) + ' PX/S',
+  { id: 'belt', tab: 2, icon: () => SP.beltIcon, n: { en: 'Fast belt', fr: 'Tapis rapide' }, d: () => (FR() ? 'Tapis ' : 'Belt ') + Math.round(beltSpeed()) + ' px/s',
     cost: () => cost(90, 2.25, S.lv.belt), lvl: () => S.lv.belt, max: () => 10, buy: () => S.lv.belt++ },
   ...MACH.map((M, i) => ({
     id: M.k, tab: 2, icon: () => SP.mach[i][0], n: M.n, d: () => tr(M.d), cost: () => M.cost, lvl: () => S.m[i], max: () => 1,
-    lock: () => (i > 0 && !S.m[i - 1] ? (LG === 'fr' ? 'IL FAUT : ' : 'NEEDS ') + tr(MACH[i - 1].n) : null),
+    lock: () => (i > 0 && !S.m[i - 1] ? (FR() ? 'Il faut : ' : 'Needs: ') + tr(MACH[i - 1].n) : null),
     buy: () => { S.m[i] = 1; const mp = machPos(i); burstAt(mp.x, mp.y - 12, 'dust', 22); burstAt(mp.x, mp.y - 14, 'spark', 16); shake = 4; SFX.build(); },
   })),
 ];
 const TABS = [() => L.farm, () => L.help, () => L.mach, () => L.style];
 
 const QUESTS = [
-  { t: { en: 'PLANT 4 FLOWERS: TAP THE SOIL BEDS', fr: 'PLANTE 4 FLEURS : TAPE LA TERRE' }, p: () => [S.planted, 4], r: 10 },
-  { t: { en: 'SEND 3 HONEYCOMBS DOWN THE HOPPER', fr: 'ENVOIE 3 RAYONS DANS LA TREMIE' }, p: () => [S.chuted, 3], r: 15 },
-  { t: { en: 'TAP THE SELL BIN TO SELL YOUR HONEY', fr: 'TAPE LE BAC POUR VENDRE TON MIEL' }, p: () => [S.sold, 1], r: 20 },
-  { t: { en: 'GROW YOUR SWARM TO 3 BEES', fr: 'AGRANDIS L\'ESSAIM A 3 ABEILLES' }, p: () => [S.bees, 3], r: 25 },
-  { t: { en: 'BUILD THE EXTRACTOR (MACHINE TAB)', fr: 'CONSTRUIS L\'EXTRACTEUR (ONGLET MACHINE)' }, p: () => [S.m[0], 1], r: 40 },
-  { t: { en: 'EXPAND THE FLOWER BED', fr: 'AGRANDIS LE POTAGER' }, p: () => [S.slots, 12], r: 80, paint: 1 },
-  { t: { en: 'SET UP A SECOND HIVE', fr: 'INSTALLE UNE DEUXIEME RUCHE' }, p: () => [S.hives, 2], r: 120 },
-  { t: { en: 'HIRE THE GARDENER MOLE', fr: 'EMBAUCHE LA TAUPE JARDINIERE' }, p: () => [S.lv.mole, 1], r: 200 },
-  { t: { en: 'EARN 3K COINS IN TOTAL', fr: 'GAGNE 3K PIECES AU TOTAL' }, p: () => [S.total, 3000], r: 300 },
-  { t: { en: 'GET THE HONEY CART', fr: 'ACHETE LE CHARIOT A MIEL' }, p: () => [S.lv.cart, 1], r: 400, paint: 2 },
-  { t: { en: 'GROW YOUR SWARM TO 12 BEES', fr: 'AGRANDIS L\'ESSAIM A 12 ABEILLES' }, p: () => [S.bees, 12], r: 600 },
-  { t: { en: 'BUILD THE LABELER', fr: 'CONSTRUIS L\'ETIQUETEUSE' }, p: () => [S.m[1], 1], r: 900 },
-  { t: { en: 'SHOO AWAY A RACCOON', fr: 'CHASSE UN RATON LAVEUR' }, p: () => [S.shoo, 1], r: 1000 },
-  { t: { en: 'EARN 25K COINS IN TOTAL', fr: 'GAGNE 25K PIECES AU TOTAL' }, p: () => [S.total, 25000], r: 2000 },
-  { t: { en: 'BUILD THE GIFT PACKER', fr: 'CONSTRUIS L\'EMBALLEUSE' }, p: () => [S.m[2], 1], r: 3000, paint: 3 },
-  { t: { en: 'SELL 40 ITEMS IN ONE FAIR RUSH', fr: 'VENDS 40 OBJETS EN UNE RUEE' }, p: () => [S.rushBest, 40], r: 5000 },
-  { t: { en: 'BUILD THE ROYAL SEAL', fr: 'CONSTRUIS LE SCEAU ROYAL' }, p: () => [S.m[3], 1], r: 8000 },
-  { t: { en: 'GROW YOUR SWARM TO 30 BEES', fr: 'AGRANDIS L\'ESSAIM A 30 ABEILLES' }, p: () => [S.bees, 30], r: 15000 },
-  { t: { en: 'WIN THE BLUE RIBBON AT THE FAIR', fr: 'GAGNE LE RUBAN BLEU A LA FOIRE' }, p: () => [S.won, 1], r: 0, paint: 5 },
+  { t: { en: 'Plant 4 flowers: tap the soil beds', fr: 'Plante 4 fleurs : tape la terre' }, p: () => [S.planted, 4], r: 10 },
+  { t: { en: 'Send 3 honeycombs down the hopper', fr: 'Envoie 3 rayons dans la trémie' }, p: () => [S.chuted, 3], r: 15 },
+  { t: { en: 'Tap the sell bin to sell your honey', fr: 'Tape le bac pour vendre ton miel' }, p: () => [S.sold, 1], r: 20 },
+  { t: { en: 'Grow your swarm to 3 bees', fr: 'Agrandis l’essaim à 3 abeilles' }, p: () => [S.bees, 3], r: 25 },
+  { t: { en: 'Build the extractor (Machines tab)', fr: 'Construis l’extracteur (onglet Usine)' }, p: () => [S.m[0], 1], r: 40 },
+  { t: { en: 'Expand the flower bed', fr: 'Agrandis le potager' }, p: () => [S.slots, 12], r: 80, paint: 1 },
+  { t: { en: 'Set up a second hive', fr: 'Installe une deuxième ruche' }, p: () => [S.hives, 2], r: 120 },
+  { t: { en: 'Hire the gardener mole', fr: 'Embauche la taupe jardinière' }, p: () => [S.lv.mole, 1], r: 200 },
+  { t: { en: 'Earn 3k coins in total', fr: 'Gagne 3k pièces au total' }, p: () => [S.total, 3000], r: 300 },
+  { t: { en: 'Get the honey cart', fr: 'Achète le chariot à miel' }, p: () => [S.lv.cart, 1], r: 400, paint: 2 },
+  { t: { en: 'Grow your swarm to 12 bees', fr: 'Agrandis l’essaim à 12 abeilles' }, p: () => [S.bees, 12], r: 600 },
+  { t: { en: 'Build the labeler', fr: 'Construis l’étiqueteuse' }, p: () => [S.m[1], 1], r: 900 },
+  { t: { en: 'Shoo away a raccoon', fr: 'Chasse un raton laveur' }, p: () => [S.shoo, 1], r: 1000 },
+  { t: { en: 'Earn 25k coins in total', fr: 'Gagne 25k pièces au total' }, p: () => [S.total, 25000], r: 2000 },
+  { t: { en: 'Build the gift packer', fr: 'Construis l’emballeuse' }, p: () => [S.m[2], 1], r: 3000, paint: 3 },
+  { t: { en: 'Sell 40 items in one fair rush', fr: 'Vends 40 objets en une ruée' }, p: () => [S.rushBest, 40], r: 5000 },
+  { t: { en: 'Build the royal seal', fr: 'Construis le sceau royal' }, p: () => [S.m[3], 1], r: 8000 },
+  { t: { en: 'Grow your swarm to 30 bees', fr: 'Agrandis l’essaim à 30 abeilles' }, p: () => [S.bees, 30], r: 15000 },
+  { t: { en: 'Win the Blue Ribbon at the fair', fr: 'Gagne le ruban bleu à la foire' }, p: () => [S.won, 1], r: 0, paint: 5 },
 ];
 
 // ======================= Layout =======================
@@ -684,12 +688,12 @@ function layout() {
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   const pw = Math.max(1, Math.round(innerWidth * dpr)), ph = Math.max(1, Math.round(innerHeight * dpr));
   LAND = innerWidth / innerHeight > 1.05;
-  SC = Math.max(1, LAND ? Math.round(ph / 250) : Math.round(pw / 270));
+  SC = Math.max(1, LAND ? Math.min(Math.round(ph / 250), Math.floor(pw / 400)) : Math.round(pw / 270)); // landscape keeps >= 400 logical px of width for scene + panel
   W = Math.ceil(pw / SC); H = Math.ceil(ph / SC);
   cv.width = W; cv.height = H;
   cv.style.width = (W * SC / dpr) + 'px'; cv.style.height = (H * SC / dpr) + 'px';
-  if (LAND) { const pwid = Math.min(150, Math.max(132, Math.round(W * 0.32))); PANEL = { x: W - pwid, y: 0, w: pwid, h: H }; SCN = { x: 0, y: 0, w: W - pwid, h: H }; }
-  else { const sh = Math.min(Math.round(H * 0.56), 340); SCN = { x: 0, y: 0, w: W, h: sh }; PANEL = { x: 0, y: sh, w: W, h: H - sh }; }
+  if (LAND) { const pwid = Math.min(216, Math.max(192, Math.round(W * 0.42))); PANEL = { x: W - pwid, y: 0, w: pwid, h: H }; SCN = { x: 0, y: 0, w: W - pwid, h: H }; }
+  else { const sh = Math.min(Math.round(H * 0.53), 340); SCN = { x: 0, y: 0, w: W, h: sh }; PANEL = { x: 0, y: sh, w: W, h: H - sh }; }
   const workH = Math.max(96, Math.round(SCN.h * 0.37));
   MEAD = { x: 0, y: SKYH, w: SCN.w, h: SCN.h - SKYH - workH - 6 };
   WORK = { x: 0, y: MEAD.y + MEAD.h + 6, w: SCN.w, h: workH };
@@ -792,7 +796,7 @@ function renderBG() {
     const lastHive = hivePos(3);
     const avoid = [
       [0, MEAD.y - 2, 92, lastHive.y + 14], [bg.bx - 6, bg.by - 4, bg.bx + bg.cw * 6 + 6, bg.by + bg.rh * 4 + 2],
-      [HOP.x - 18, HOP.y - 12, sw, MEAD.y + MEAD.h], [50, py - 28, 92, py + 8], [0, py - 3, sw, py + 8],
+      [HOP.x - 18, HOP.y - 12, sw, MEAD.y + MEAD.h], [50, py - 28, 92, py + 8], [4, py - 26, 58, py + 2], [0, py - 3, sw, py + 8],
     ];
     const free = (x, y, w, h) => avoid.every(([a, b, c, d]) => x + w < a || x > c || y + h < b || y > d) && y > MEAD.y + 2 && y + h < MEAD.y + MEAD.h - 1 && x > 1 && x + w < sw - 1;
     const placed = [];
@@ -803,8 +807,8 @@ function renderBG() {
       g.x.fillStyle = 'rgba(0,0,0,.14)'; g.x.fillRect(x + 1, y + im.height - 1, im.width - 2, 2);
       g.x.drawImage(im, x, y); placed.push([x, y, im.width, im.height]); n++;
     }
-    g.x.drawImage(SP.post, 28, py - 15);
-    const ttl = textImg('HONEY HOLLOW'.slice(0, 5), C.cream, null); g.x.drawImage(ttl, 31, py - 15);
+    g.x.drawImage(SP.post, 8, py - 21);
+    const ttl = textImg('Honey', C.cream, C.w5); g.x.drawImage(ttl, 8 + 24 - Math.round(ttl.width / 2), py - 21 + 3 - F_TOP);
     // flower bed soil
     for (let row = 0; row < 4; row++) {
       const unlocked = row * 6 < S.slots; const y = bg.by + row * bg.rh + bg.rh - 9;
@@ -941,7 +945,7 @@ function sellItems(items, x, y) {
   S.coins += v; S.total += v; S.sold += items.length;
   if (rush.on) rush.n += items.length;
   incomeLog.push([T, v]);
-  floatText(x, y, '+' + fmt(v), m > 1 ? '#ffe36e' : C.hon1, true);
+  floatText(x, Math.min(y, BIN.y - 36), '+' + fmt(v), m > 1 ? '#ffe36e' : C.hon1, true);
   burstAt(x, y, 'coin', Math.min(10, 2 + items.length));
   if (items.length >= 8) SFX.bigcoin(); else SFX.coin();
   return v;
@@ -1200,7 +1204,7 @@ function plate(x, y, w, h, fill, edge = C.ol, hi, lo) {
 function woodBtn(x, y, w, h, label, fn, col = C.w1, hiC = C.w4, loC = C.w3, tc = C.white, id) {
   const hov = hover && hover.id === id;
   plate(x, y, w, h, hov ? hiC : col, C.ol, hiC, loC);
-  text(ctx, label, x + w / 2, y + Math.round(h / 2) - 2, tc, { a: 'c' });
+  text(ctx, fit(label, w - 6), x + w / 2, y + Math.floor((h - CAP) / 2), tc, { a: 'c' });
   button(x, y, w, h, fn, id);
 }
 function draw() {
@@ -1235,21 +1239,27 @@ function drawScene() {
   // hopper
   const hj = hopJig > 0 ? Math.round(Math.sin(hopJig * 60) * 1) : 0;
   ctx.drawImage(SP.hopper, HOP.x - 13 + hj, HOP.y - 4);
-  if (S.queue > 0) { text(ctx, 'X' + S.queue, HOP.x, HOP.y - 12, C.hon1, { a: 'c' }); }
+  if (S.queue > 0) { text(ctx, '×' + S.queue, HOP.x, HOP.y - 18, C.hon1, { a: 'c' }); }
   // flying combs
   for (const f of fly) { const t = f.t; const x = f.x0 + (f.x1 - f.x0) * t, y = f.y0 + (f.y1 - f.y0) * t - Math.sin(t * Math.PI) * 22; ctx.drawImage(SP.item[0], Math.round(x) - 4, Math.round(y) - 4); }
   // bees
   for (const b of bees) drawBee(b.x, b.y, b.dir, SP.bee, SP.beeL, b.carry, b.ph);
   if (coll) { drawBee(coll.x, coll.y, coll.dir, SP.cbee, SP.cbeeL, 0, 1); if (coll.load) ctx.drawImage(SP.item[0], Math.round(coll.x) - 4, Math.round(coll.y) + 3); }
   if (gbee) { drawBee(gbee.x, gbee.y, gbee.dir, SP.gbee, SP.gbeeL, 0, 2); }
-  // hive status bubbles
+  // hive status bubbles: neighbouring full hives share one "Full" bubble so they never overlap
+  const hst = [], hl = hudLayout(), hid = [hl.rush, hl.ban].filter(Boolean);
+  const clear = (x, y, w, h) => hid.every(r => x + w <= r.x || x >= r.x + r.w || y + h <= r.y || y >= r.y + r.h);
+  for (let h = 0; h < S.hives; h++) hst.push(S.ground[h] >= GMAX ? 2 : bees.some(b => b.h === h && b.hungry && b.st === 'home') ? 1 : 0);
   for (let h = 0; h < S.hives; h++) {
-    const p = hivePos(h); const anyHungry = bees.some(b => b.h === h && b.hungry && b.st === 'home'); const full = S.ground[h] >= GMAX;
-    if (full || anyHungry) {
-      const bx = p.x + 8, by = p.y - 36 + Math.round(Math.sin(T * 4 + h) * 1);
-      plate(bx - 1, by, full ? textW(L.full) + 6 : 12, 11, C.white, C.ol);
-      if (full) text(ctx, L.full, bx + 2, by + 3, C.red, { o: null });
-      else ctx.drawImage(SP.fl[0][3], 0, 0, 13, 9, bx, by + 1, 13, 9);
+    const p = hivePos(h), bob = Math.round(Math.sin(T * 4 + h) * 1), by = p.y - 43 + bob;
+    if (hst[h] === 1) { if (!clear(p.x - 7, by + 1, 15, 15)) continue; plate(p.x - 7, by + 1, 15, 15, C.white, C.ol); ctx.drawImage(SP.fl[0][3], 0, 0, 13, 9, p.x - 6, by + 4, 13, 9); }
+    else if (hst[h] === 2 && (h % 3 === 0 || hst[h - 1] !== 2)) {
+      let e = h; while (e + 1 < S.hives && (e + 1) % 3 !== 0 && hst[e + 1] === 2) e++;
+      const cx = (p.x + hivePos(e).x) / 2, bw = Math.max(textW(L.full) + 8, hivePos(e).x - p.x + 14);
+      const bx = Math.max(1, Math.round(cx - bw / 2));
+      if (!clear(bx, by, bw, 16)) continue;
+      plate(bx, by, bw, 16, C.white, C.ol);
+      text(ctx, L.full, bx + bw / 2, by + 2, C.red, { a: 'c', o: null });
     }
   }
   // workshop
@@ -1272,7 +1282,7 @@ function drawScene() {
     for (let i = 0; i < 12; i++) { const k = Math.floor(T * 3 + i * 0.37); const rx = (k * 97 + i * 53) % SCN.w, ry = MEAD.y + 6 + (k * 61 + i * 29) % (MEAD.h - 10); const ph = (T * 3 + i * 0.37) % 1; const r = Math.round(ph * 3); ctx.fillRect(rx - r, ry, r * 2 + 1, 1); }
   }
   // floating texts
-  for (const f of floats) { ctx.globalAlpha = Math.min(1, f.life * 2); text(ctx, f.s, Math.round(f.x), Math.round(f.y), f.col, { a: 'c', s: f.big && SC < 4 ? 1 : 1 }); }
+  for (const f of floats) { ctx.globalAlpha = Math.min(1, f.life * 2); const hw2 = Math.ceil(textW(f.s) / 2) + 2; text(ctx, f.s, Math.max(hw2, Math.min(SCN.w - hw2, Math.round(f.x))), Math.max(22, Math.round(f.y) - 4), f.col, { a: 'c' }); }
   ctx.globalAlpha = 1;
   // hint arrow
   const ht = hintTarget();
@@ -1307,7 +1317,7 @@ function drawGranny(p) {
   const fr = ready ? (Math.floor(T * 4) & 1) : (Math.floor(T * 0.8) % 5 === 0 ? 1 : 0);
   ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(p.x - 5, p.y, 12, 2);
   ctx.drawImage(SP.gran[fr], p.x - 7, p.y - 20 + (ready ? -Math.abs(Math.round(Math.sin(T * 8))) : 0));
-  if (ready) { const by = p.y - 32 + Math.round(Math.sin(T * 5)); plate(p.x - 4, by, 9, 10, '#ffe36e', C.ol); text(ctx, '!', p.x, by + 3, C.red, { a: 'c', o: null }); }
+  if (ready) { const by = p.y - 38 + Math.round(Math.sin(T * 5)); plate(p.x - 5, by, 11, 15, '#ffe36e', C.ol); text(ctx, '!', p.x + 1, by + 2, C.red, { a: 'c', o: null }); }
   button(p.x - 8, p.y - 22, 16, 24, () => { if (ready) claimQuest(); else { tab = 0; SFX.tap(); } }, 'granny');
 }
 function drawWorkshop() {
@@ -1344,7 +1354,8 @@ function drawWorkshop() {
     } else {
       ctx.globalAlpha = 0.35 + 0.1 * Math.sin(T * 2);
       ctx.strokeStyle = '#ffffff'; ctx.setLineDash([2, 2]); ctx.strokeRect(mp.x - 12.5, mp.y - 18.5, 25, 19); ctx.setLineDash([]);
-      text(ctx, '$' + fmt(MACH[m].cost), mp.x, mp.y - 12, C.white, { a: 'c', o: null });
+      if (screen === 'game') {
+      ctx.globalAlpha = 0.85; ctx.drawImage(SP.coin, mp.x - Math.round((textW(fmt(MACH[m].cost)) + 10) / 2), mp.y - 13); text(ctx, fmt(MACH[m].cost), mp.x + 5, mp.y - 15, C.white, { a: 'c' }); }
       ctx.globalAlpha = 1;
     }
   }
@@ -1364,15 +1375,15 @@ function drawWorkshop() {
   for (let i = 0; i < Math.min(n, 16); i++) { const it = S.bin[i]; const img = SP.item[it.k]; const col = i % 8, row = (i / 8) | 0; ctx.drawImage(img, BIN.x + 3 + col * 4, BIN.y + 6 - row * 4 - (col % 2)); }
   ctx.drawImage(SP.binFront, BIN.x - 1, BIN.y + 8);
   const fullBin = n >= binCap();
-  const signW = textW(L.sell) + 10;
-  const sx = BIN.x + BIN.w / 2 - signW / 2, sy = BIN.y - 14;
-  ctx.fillStyle = C.w3; ctx.fillRect(sx + 3, sy + 9, 1, 6); ctx.fillRect(sx + signW - 4, sy + 9, 1, 6);
+  const signW = textW(L.sell) + 12;
+  const sx = Math.round(BIN.x + BIN.w / 2 - signW / 2), sy = BIN.y - 20;
+  ctx.fillStyle = C.w3; ctx.fillRect(sx + 3, sy + 15, 1, 6); ctx.fillRect(sx + signW - 4, sy + 15, 1, 6);
   const hv = hover && hover.id === 'bin';
-  plate(sx, sy, signW, 11, n ? (hv ? '#fff4c8' : C.cream) : C.cream2, C.ol, '#fff8e0', C.cream3);
-  text(ctx, L.sell, sx + signW / 2, sy + 3, n ? C.red : C.txt2, { a: 'c', o: null });
+  plate(sx, sy, signW, 16, n ? (hv ? '#fff4c8' : C.cream) : C.cream2, C.ol, '#fff8e0', C.cream3);
+  text(ctx, L.sell, sx + signW / 2, sy + 2, n ? C.red : C.txt2, { a: 'c', o: null });
   ctx.drawImage(SP.bell, sx + signW - 2, sy - 3 + (n && Math.floor(T * 3) % 4 === 0 ? -1 : 0));
-  text(ctx, n + '/' + binCap(), BIN.x + BIN.w / 2, BIN.y + 12, fullBin ? '#ff9a8a' : C.cream, { a: 'c' });
-  button(BIN.x - 2, sy - 2, BIN.w + 4, BIN.h + 18, trySell, 'bin');
+  text(ctx, n + '/' + binCap(), BIN.x + BIN.w / 2, BIN.y + 7, fullBin ? '#ff9a8a' : C.cream, { a: 'c' });
+  button(Math.min(BIN.x - 2, sx), sy - 2, Math.max(BIN.w + 4, signW), BIN.h + 24, trySell, 'bin');
   // cart
   if (S.lv.cart > 0 && cart.st !== 'gone') { const cy = WORK.y + WORK.h - 16; ctx.drawImage(SP.cart, Math.round(cart.x) - 12, cy); for (let i = 0; i < Math.min(5, cart.load.length); i++) ctx.drawImage(SP.item[cart.load[i].k], Math.round(cart.x) - 9 + i * 3, cy - 5); }
   // puppy
@@ -1387,134 +1398,170 @@ function drawWorkshop() {
     if (rac.st !== 'flee') for (let k = 0; k < rac.hp; k++) { ctx.fillStyle = C.red; ctx.fillRect(Math.round(rac.x) - 4 + k * 3, ry - 4, 2, 2); }
   }
 }
+const HUD_H = 16;
+function hudPlate(x, y, label, col, fill = 'rgba(42,26,36,.78)', hi) {
+  const w = textW(label) + 10;
+  plate(x, y, w, HUD_H, fill, C.ol, hi);
+  text(ctx, label, x + 5, y + 2, col, { o: null });
+  return w;
+}
+// HUD row: timer / season / golden / rush plaques; words are dropped before anything moves to a 2nd row
+function hudLayout() {
+  const room = SCN.w - 26, sp = 3;
+  const cl = clock(S.time), items = [{ l: L.time + ' ' + cl, s: cl, col: C.cream }];
+  if (S.season > 1) items.push({ l: L.season + ' ' + S.season, s: 'S' + S.season, col: '#c9b6ff' });
+  if (golden > 0) items.push({ l: '×2 ' + Math.ceil(golden) + ' s', s: '×2 ' + Math.ceil(golden) + ' s', col: C.txt, gold: 1 });
+  const rt = rush.on ? L.rushT + ' ' + Math.ceil(rush.t) + ' s · ' + rush.n : null;
+  const wOf = (labs, withRush) => labs.reduce((a, l) => a + textW(l) + 10 + sp, 0) + (withRush ? textW(rt) + 10 + sp : 0);
+  let labs = items.map(i => i.l), inRow = !!rt;
+  if (wOf(labs, inRow) > room) { labs = items.map(i => i.s); if (wOf(labs, inRow) > room) inRow = false; if (wOf(labs, false) > room) labs = items.map(i => i.l); }
+  if (wOf(labs, false) > room) labs = items.map(i => i.s);
+  const out = { items: [], rush: null, ban: null };
+  let x = 3;
+  items.forEach((it, i) => { out.items.push({ x, lab: labs[i], col: it.col, gold: it.gold }); x += textW(labs[i]) + 10 + sp; });
+  if (rt) { const w = textW(rt) + 10; out.rush = inRow ? { x, y: 3, w, h: HUD_H, t: rt } : { x: SCN.w - w - 3, y: 22, w, h: HUD_H, t: rt }; }
+  if (banner) {
+    const lines = wrap(banner.s, SCN.w - 30);
+    const w = Math.max(...lines.map(l => textW(l))) + 14, h = lines.length * 13 + 7;
+    const y = out.rush && out.rush.y > 3 ? out.rush.y + HUD_H + 3 : 22;
+    out.ban = { x: Math.round(SCN.w / 2 - w / 2), y, w, h, lines };
+  }
+  return out;
+}
 function drawHud() {
   if (screen !== 'game') return;
-  // timer plaque
-  const s = clock(S.time);
-  const w = textW(L.time + ' ' + s) + 10;
-  plate(3, 3, w, 11, 'rgba(42,26,36,.78)', C.ol);
-  text(ctx, L.time + ' ' + s, 8, 6, C.cream, { o: null });
-  let x = 6 + w;
-  if (S.season > 1) { const t2 = L.season + ' ' + S.season; const w2 = textW(t2) + 10; plate(x, 3, w2, 11, 'rgba(42,26,36,.78)', C.ol); text(ctx, t2, x + 5, 6, '#c9b6ff', { o: null }); x += w2 + 3; }
-  if (golden > 0) { const t2 = 'X2 ' + Math.ceil(golden) + 'S'; const w2 = textW(t2) + 10; plate(x, 3, w2, 11, '#ffd23f', C.ol, '#fff1a8'); text(ctx, t2, x + 5, 6, C.txt, { o: null }); x += w2 + 3; }
-  // sound toggle
-  const sx = SCN.w - 16;
-  plate(sx, 3, 13, 11, 'rgba(42,26,36,.78)', C.ol);
-  ctx.drawImage(SP.snd[AU.on ? 1 : 0], sx + 1, 4);
-  button(sx, 3, 13, 11, () => { AU.on = !AU.on; auApply(); save(); }, 'snd');
-  // rush counter
-  if (rush.on) {
-    const t = L.rush.split('!')[0] + '! ' + Math.ceil(rush.t) + 'S  ' + rush.n;
-    const w3 = textW(t) + 12; const bx = Math.round(SCN.w / 2 - w3 / 2);
-    plate(bx, 17, w3, 12, '#ff6f61', C.ol, '#ff9f94', '#c84a3e'); text(ctx, t, SCN.w / 2, 21, C.white, { a: 'c' });
-  }
-  if (banner) {
-    const a = Math.min(1, banner.t * 2, (banner.max - banner.t) * 4); ctx.globalAlpha = a;
-    const lines = wrap(banner.s, SCN.w - 30);
-    const bw = Math.max(...lines.map(l => textW(l))) + 14, bh = lines.length * 8 + 6, by = Math.round(MEAD.y + 6);
-    plate(Math.round(SCN.w / 2 - bw / 2), by, bw, bh, 'rgba(42,26,36,.85)', C.ol);
-    lines.forEach((l, i) => text(ctx, l, SCN.w / 2, by + 4 + i * 8, banner.col, { a: 'c', o: null }));
+  // sound toggle (top right of the scene)
+  const sx = SCN.w - 20;
+  plate(sx, 3, 17, HUD_H, 'rgba(42,26,36,.78)', C.ol);
+  ctx.drawImage(SP.snd[AU.on ? 1 : 0], sx + 3, 6);
+  button(sx - 2, 1, 21, HUD_H + 4, () => { AU.on = !AU.on; auApply(); save(); }, 'snd');
+  const hl = hudLayout();
+  for (const it of hl.items) it.gold ? hudPlate(it.x, 3, it.lab, it.col, '#ffd23f', '#fff1a8') : hudPlate(it.x, 3, it.lab, it.col);
+  if (hl.rush) { const r = hl.rush; plate(r.x, r.y, r.w, r.h, '#ff6f61', C.ol, '#ff9f94', '#c84a3e'); text(ctx, r.t, r.x + 5, r.y + 2, C.white, { o: '#a83a33' }); }
+  if (hl.ban) {
+    const B = hl.ban, a = Math.min(1, banner.t * 2, (banner.max - banner.t) * 4); ctx.globalAlpha = a;
+    plate(B.x, B.y, B.w, B.h, 'rgba(42,26,36,.88)', C.ol);
+    B.lines.forEach((l, i) => text(ctx, l, SCN.w / 2, B.y + 4 + i * 13, banner.col, { a: 'c', o: null }));
     ctx.globalAlpha = 1;
   }
   // golden bee button
-  if (gbee) button(gbee.x - 9, gbee.y - 9, 18, 18, () => { golden = Math.max(golden, 30); burstAt(gbee.x, gbee.y, 'spark', 24); floatText(gbee.x, gbee.y - 8, L.golden2 + ' X2', '#ffe36e'); SFX.ding(); gbee = null; }, 'gbee');
+  if (gbee) button(gbee.x - 9, gbee.y - 9, 18, 18, () => { golden = Math.max(golden, 30); burstAt(gbee.x, gbee.y, 'spark', 24); floatText(gbee.x, gbee.y - 8, L.golden2 + ' ×2', '#ffe36e'); SFX.ding(); gbee = null; }, 'gbee');
   if (rac && rac.st !== 'flee') button(rac.x - 11, (rac.y || LW) - 6, 22, 20, () => { rac.hp--; rac.hop = 1; SFX.squeak(); burstAt(rac.x, rac.y + 6, 'dust', 4); if (rac.hp <= 0) shoo(false); }, 'rac');
 }
 let cardRects = {};
+const CARD_H = 52, CARD_GAP = 3, HEAD_H = 32, QUEST_H = 58, TAB_H = 18;
 function drawPanel() {
   const P = PANEL;
   cardRects = {};
   const pad = 4;
   // header: coins
   const hx = P.x + pad, hy = P.y + pad, hw = P.w - pad * 2;
-  plate(hx, hy, hw, 24, C.cream, C.ol, '#fff8e0', C.cream3);
-  ctx.drawImage(SP.coin, hx + 4, hy + 4, 18, 18);
-  text(ctx, fmt(S.coins), hx + 26, hy + 5, C.hon2, { s: 2, hi: C.hon1 });
-  text(ctx, '+' + fmt(incomePerSec()) + L.perS, hx + 26, hy + 17, C.txt2, { o: null });
-  // ad button
-  const adw = textW(L.adx2) + 8, adx = hx + hw - adw - 3;
-  if (adCd <= 0) woodBtn(adx, hy + 14, adw, 8, L.adx2, adBoost, '#8e5bd8', '#b38cff', '#5f3a9e', C.white, 'ad');
-  else text(ctx, clock(adCd), hx + hw - 4, hy + 16, C.cream3, { a: 'r', o: null });
+  plate(hx, hy, hw, HEAD_H, C.cream, C.ol, '#fff8e0', C.cream3);
+  ctx.drawImage(SP.coin, hx + 4, hy + 7, 18, 18);
+  const inc = '+' + fmt(incomePerSec()) + L.perS;
+  const adw = textW(L.adx2) + 12;
+  const rw = Math.max(adw, textW(inc) + 4, textW(clock(adCd)) + 4);
+  const cs = textW(fmt(S.coins), 2) + 26 + 6 + rw <= hw - 4 ? 2 : 1;
+  text(ctx, fmt(S.coins), hx + 26, cs === 2 ? hy + 5 : hy + 10, C.hon2, { s: cs, hi: C.hon1 });
+  text(ctx, inc, hx + hw - 5, hy + 3, C.txt2, { a: 'r', o: null });
+  const adx = hx + hw - adw - 3;
+  if (adCd <= 0) woodBtn(adx, hy + 15, adw, 15, L.adx2, adBoost, '#8e5bd8', '#b38cff', '#5f3a9e', C.white, 'ad');
+  else text(ctx, clock(adCd), hx + hw - 5, hy + 17, C.cream3, { a: 'r', o: null });
   // quest card
-  const qy = hy + 28, qh = 40;
+  const qy = hy + HEAD_H + 3, qh = QUEST_H;
   const q = QUESTS[S.q];
   const flash = questFlash > 0 && (Math.floor(T * 10) & 1);
   plate(hx, qy, hw, qh, flash ? '#fff4c8' : C.cream, C.ol, '#fff8e0', C.cream3);
   ctx.drawImage(SP.portrait, hx + 3, qy + 4);
-  text(ctx, L.granny + (q ? '  ' + (S.q + 1) + '/' + QUESTS.length : ''), hx + 28, qy + 4, C.hon3, { o: null });
+  const tx = hx + 29, tw = hw - 33;
+  text(ctx, L.granny, tx, qy + 4, C.hon3, { o: null });
+  if (q) text(ctx, (S.q + 1) + '/' + QUESTS.length, hx + hw - 5, qy + 4, C.txt2, { a: 'r', o: null });
+  const two = str => { const ls = wrap(str, tw); return ls.length > 2 ? [ls[0], fit(ls.slice(1).join(' '), tw)] : ls; };
   if (q) {
     const [a, b] = q.p(); const done = a >= b;
-    const lines = wrap(tr(q.t), hw - 32).slice(0, 2);
-    lines.forEach((l, i) => text(ctx, l, hx + 28, qy + 12 + i * 7, C.txt, { o: null }));
-    const bw = hw - 32, by = qy + qh - 9;
     if (done) {
-      woodBtn(hx + 28, by - 2, bw, 9, L.claim + (q.r ? '  +' + fmt(q.r) : ''), claimQuest, C.grn, '#8be07a', C.grnD, C.white, 'claim');
+      text(ctx, fit(L.done, tw), tx, qy + 18, C.grnD, { o: null });
+      woodBtn(tx, qy + qh - 21, tw, 17, L.claim + (q.r ? '  +' + fmt(q.r) : ''), claimQuest, C.grn, '#8be07a', C.grnD, C.white, 'claim');
     } else {
-      ctx.fillStyle = C.ol; ctx.fillRect(hx + 28, by, bw, 5); ctx.fillStyle = C.cream3; ctx.fillRect(hx + 29, by + 1, bw - 2, 3);
-      ctx.fillStyle = C.hon2; ctx.fillRect(hx + 29, by + 1, Math.round((bw - 2) * Math.min(1, a / b)), 3);
+      two(tr(q.t)).forEach((l, i) => text(ctx, l, tx, qy + 18 + i * 13, C.txt, { o: null }));
+      const by = qy + qh - 10;
+      ctx.fillStyle = C.ol; ctx.fillRect(tx, by, tw, 6); ctx.fillStyle = C.cream3; ctx.fillRect(tx + 1, by + 1, tw - 2, 4);
+      ctx.fillStyle = C.hon2; ctx.fillRect(tx + 1, by + 1, Math.round((tw - 2) * Math.min(1, a / b)), 4);
     }
   } else {
-    wrap(S.won ? L.soon : L.allDone, hw - 32).slice(0, 3).forEach((l, i) => text(ctx, l, hx + 28, qy + 12 + i * 7, C.txt, { o: null }));
+    two(S.won ? L.soon : L.allDone).forEach((l, i) => text(ctx, l, tx, qy + 18 + i * 13, C.txt, { o: null }));
   }
-  // tabs
-  const ty = qy + qh + 4, tw = Math.floor(hw / 4);
+  // tabs: widths follow their labels
+  const ty = qy + qh + 3;
+  const labs = TABS.map(f => f()), lw = labs.map(l => textW(l) + 8);
+  const extra = Math.max(0, Math.floor((hw + 1 - lw.reduce((a, b) => a + b + 1, 0)) / 4));
+  let tx0 = hx;
   for (let i = 0; i < 4; i++) {
-    const on = tab === i; const x = hx + i * tw;
-    plate(x, ty + (on ? 0 : 2), tw - 1, on ? 14 : 12, on ? C.hon2 : '#6a4029', C.ol, on ? C.hon1 : '#8a5532', on ? C.hon3 : '#4a2c20');
-    text(ctx, TABS[i](), x + tw / 2, ty + (on ? 5 : 6), on ? C.white : C.cream2, { a: 'c', o: on ? C.ol : null });
-    button(x, ty, tw - 1, 14, () => { tab = i; scroll = 0; SFX.tap(); }, 'tab' + i);
+    const on = tab === i; const x = tx0, w = i === 3 ? hx + hw - x : lw[i] + extra;
+    tx0 += w + 1;
+    plate(x, ty + (on ? 0 : 2), w, on ? TAB_H : TAB_H - 2, on ? C.hon2 : '#6a4029', C.ol, on ? C.hon1 : '#8a5532', on ? C.hon3 : '#4a2c20');
+    text(ctx, fit(labs[i], w - 4), x + w / 2, ty + (on ? 3 : 4), on ? C.white : C.cream2, { a: 'c', o: on ? C.ol : null });
+    button(x, ty, w, TAB_H, () => { tab = i; scroll = 0; SFX.tap(); }, 'tab' + i);
   }
   // list
-  const ly = ty + 17, lh = P.y + P.h - ly - pad;
+  const ly = ty + TAB_H + 3, lh = P.y + P.h - ly - pad;
   LIST = { x: hx, y: ly, w: hw, h: lh };
   ctx.save(); ctx.beginPath(); ctx.rect(hx - 1, ly, hw + 2, lh); ctx.clip();
-  const cols = Math.max(1, Math.floor((hw + 3) / 128)); const cw = Math.floor((hw - (cols - 1) * 3) / cols), ch = 34;
+  const cols = Math.max(1, Math.floor((hw + CARD_GAP) / (196 + CARD_GAP))); const cw = Math.floor((hw - (cols - 1) * CARD_GAP) / cols), ch = CARD_H;
   let items;
   if (tab < 3) items = SHOP.filter(s => s.tab === tab && !(s.hide && s.hide()));
   else items = PAINTS.map((p, i) => ({ paint: i }));
   const rows = Math.ceil(items.length / cols);
-  maxScroll = Math.max(0, rows * (ch + 3) - lh);
+  maxScroll = Math.max(0, rows * (ch + CARD_GAP) - CARD_GAP - lh);
   scroll = Math.max(0, Math.min(maxScroll, scroll));
+  const sbw = maxScroll > 0 ? 4 : 0; // keep the cards clear of the scrollbar
   items.forEach((it, i) => {
     const col = i % cols, row = (i / cols) | 0;
-    const x = hx + col * (cw + 3), y = Math.round(ly + row * (ch + 3) - scroll);
+    const x = hx + col * (cw + CARD_GAP), y = Math.round(ly + row * (ch + CARD_GAP) - scroll);
     if (y > ly + lh || y + ch < ly) return;
-    if (it.paint !== undefined) drawPaintCard(it.paint, x, y, cw, ch); else drawCard(it, x, y, cw, ch);
+    const w = col === cols - 1 ? cw - sbw : cw;
+    if (it.paint !== undefined) drawPaintCard(it.paint, x, y, w, ch); else drawCard(it, x, y, w, ch);
   });
   ctx.restore();
   if (maxScroll > 0) {
     const sh = Math.max(10, lh * lh / (lh + maxScroll)), sy = ly + (lh - sh) * (scroll / maxScroll);
-    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(P.x + P.w - 3, ly, 2, lh); ctx.fillStyle = C.cream2; ctx.fillRect(P.x + P.w - 3, Math.round(sy), 2, Math.round(sh));
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(hx + hw - 2, ly, 3, lh); ctx.fillStyle = C.cream2; ctx.fillRect(hx + hw - 2, Math.round(sy), 3, Math.round(sh));
   }
 }
 let LIST = { x: 0, y: 0, w: 0, h: 0 }, maxScroll = 0;
+// shared card frame: icon box, name, one description line; returns the text column
+function cardBase(x, y, w, h, fill, hiC, loC, boxC, img, locked, name, nameC, desc, descC) {
+  plate(x, y, w, h, fill, C.ol, hiC, loC);
+  const by = y + Math.round((h - 30) / 2);
+  plate(x + 4, by, 30, 30, boxC, C.cream3);
+  const s = img.width * 2 <= 28 && img.height * 2 <= 28 ? 2 : 1;
+  const iw = Math.min(img.width * s, 28), ih = Math.min(img.height * s, 28);
+  ctx.drawImage(img, 0, 0, Math.min(img.width, 28 / s), Math.min(img.height, 28 / s), x + 5 + Math.round((28 - iw) / 2), by + 1 + Math.round((28 - ih) / 2), iw, ih);
+  if (locked) ctx.drawImage(SP.lock, x + 26, by + 21);
+  const tx = x + 39, tw = w - 39 - 5;
+  text(ctx, fit(name, tw), tx, y + 5, nameC, { o: null });
+  text(ctx, fit(desc, tw), tx, y + 19, descC, { o: null });
+  return { tx, tw };
+}
 function drawCard(it, x, y, w, h) {
-  const lvl = it.lvl(), max = it.max(), maxed = lvl >= max && !(it.id === 'bee' && S.hives < 6 && false);
+  const lvl = it.lvl(), max = it.max(), maxed = lvl >= max;
   const lock = !maxed && it.lock ? it.lock() : null;
   const c = it.cost(); const afford = S.coins >= c;
   const hv = hover && hover.id === 'card:' + it.id;
   const fill = it.gold ? (hv ? '#d9ecff' : '#c4e1ff') : lock ? '#d9c9a6' : (hv ? '#fff4d4' : C.cream);
-  plate(x, y, w, h, fill, C.ol, it.gold ? '#e8f4ff' : '#fff8e0', it.gold ? '#8fb8e8' : C.cream3);
-  // icon
-  plate(x + 3, y + 3, 28, 28, it.gold ? '#9fcaf5' : C.cream2, C.cream3);
-  const img = it.icon(); const s = img.width * 2 <= 26 && img.height * 2 <= 26 ? 2 : 1;
-  const iw = Math.min(img.width * s, 26), ih = Math.min(img.height * s, 26);
-  ctx.drawImage(img, 0, 0, Math.min(img.width, 26 / s), Math.min(img.height, 26 / s), x + 4 + Math.round((26 - iw) / 2), y + 4 + Math.round((26 - ih) / 2), iw, ih);
-  if (lock) ctx.drawImage(SP.lock, x + 22, y + 22);
-  text(ctx, tr(it.n), x + 35, y + 5, it.gold ? C.blueD : C.txt, { o: null });
-  const dd = lock || it.d();
-  text(ctx, textW(dd) > w - 38 ? dd.slice(0, Math.floor((w - 38) / 4)) : dd, x + 35, y + 13, lock ? C.redD : C.txt2, { o: null });
-  // pips
-  if (max > 1 && max <= 10) for (let k = 0; k < max; k++) { ctx.fillStyle = k < lvl ? C.hon2 : C.cream3; ctx.fillRect(x + 35 + k * 4, y + 22, 3, 3); }
-  else if (max > 10) text(ctx, 'LV ' + lvl, x + 35, y + 22, C.txt2, { o: null });
-  // price
-  const pw = Math.max(34, textW(fmt(c)) + 16), px = x + w - pw - 3, py = y + h - 13;
-  if (maxed) { plate(px, py, pw, 10, C.cream3, C.ol); text(ctx, L.max, px + pw / 2, py + 3, C.txt, { a: 'c', o: null }); }
+  const { tx } = cardBase(x, y, w, h, fill, it.gold ? '#e8f4ff' : '#fff8e0', it.gold ? '#8fb8e8' : C.cream3, it.gold ? '#9fcaf5' : C.cream2,
+    it.icon(), !!lock, tr(it.n), it.gold ? C.blueD : C.txt, lock || it.d(), lock ? C.redD : C.txt2);
+  // price / max tag (bottom right)
+  const pw = Math.max(40, textW(maxed ? L.max : fmt(c)) + (maxed ? 12 : 22)), px = x + w - pw - 4, py = y + h - 19;
+  // pips (bottom left of the text column)
+  if (max > 1 && max <= 10) { const st = Math.min(5, Math.floor((px - 4 - tx) / max)); for (let k = 0; k < max; k++) { ctx.fillStyle = k < lvl ? C.hon2 : C.cream3; ctx.fillRect(tx + k * st, py + 6, st - 1, 4); } }
+  else if (max > 10) text(ctx, (FR() ? 'Niv. ' : 'Lv ') + lvl, tx, py + 2, C.txt2, { o: null });
+  if (maxed) { plate(px, py, pw, 16, C.cream3, C.ol); text(ctx, L.max, px + pw / 2, py + 2, C.txt, { a: 'c', o: null }); }
   else {
     const ok = afford && !lock;
-    plate(px, py, pw, 10, ok ? C.grn : C.red, C.ol, ok ? '#8be07a' : '#ff8a7e', ok ? C.grnD : C.redD);
-    ctx.drawImage(SP.coin, px + 2, py + 1, 7, 7);
-    text(ctx, fmt(c), px + pw / 2 + 4, py + 3, C.white, { a: 'c', o: null });
+    plate(px, py, pw, 16, ok ? C.grn : C.red, C.ol, ok ? '#8be07a' : '#ff8a7e', ok ? C.grnD : C.redD);
+    ctx.drawImage(SP.coin, px + 3, py + 4, 9, 9);
+    text(ctx, fmt(c), px + 14 + (pw - 14) / 2, py + 2, C.white, { a: 'c', o: ok ? C.grnD : C.redD });
   }
   cardRects[it.id] = { x: x + w / 2, y: y + 2 };
   if (y + h > LIST.y && y < LIST.y + LIST.h) button(x, Math.max(y, LIST.y), w, Math.min(y + h, LIST.y + LIST.h) - Math.max(y, LIST.y), () => buy(it), 'card:' + it.id);
@@ -1522,15 +1569,11 @@ function drawCard(it, x, y, w, h) {
 function drawPaintCard(i, x, y, w, h) {
   const p = PAINTS[i], owned = S.paints[i], eq = S.paint === i;
   const hv = hover && hover.id === 'paint' + i;
-  plate(x, y, w, h, eq ? '#fff1b8' : owned ? (hv ? '#fff4d4' : C.cream) : '#d9c9a6', C.ol, '#fff8e0', C.cream3);
-  plate(x + 3, y + 3, 28, 28, C.cream2, C.cream3);
-  const img = SP.hive[i]; ctx.drawImage(img, x + 4 + Math.round((26 - img.width) / 2), y + 4 + Math.round((26 - img.height) / 2));
-  if (!owned) ctx.drawImage(SP.lock, x + 22, y + 22);
-  text(ctx, tr(p.n), x + 35, y + 5, C.txt, { o: null });
-  text(ctx, owned ? (LG === 'fr' ? 'PEINTURE DE RUCHE' : 'HIVE PAINT') : tr(p.how), x + 35, y + 13, owned ? C.txt2 : C.redD, { o: null });
-  const lab = eq ? L.equipped : owned ? L.equip : L.locked; const pw = textW(lab) + 10, px = x + w - pw - 3, py = y + h - 13;
-  plate(px, py, pw, 10, eq ? C.hon2 : owned ? C.blue : C.cream3, C.ol, eq ? C.hon1 : owned ? '#8cc8ff' : null, eq ? C.hon3 : owned ? C.blueD : null);
-  text(ctx, lab, px + pw / 2, py + 3, owned ? C.white : C.txt2, { a: 'c', o: null });
+  cardBase(x, y, w, h, eq ? '#fff1b8' : owned ? (hv ? '#fff4d4' : C.cream) : '#d9c9a6', '#fff8e0', C.cream3, C.cream2,
+    SP.hive[i], !owned, tr(p.n), C.txt, owned ? L.paint : tr(p.how), owned ? C.txt2 : C.redD);
+  const lab = eq ? L.equipped : owned ? L.equip : L.locked; const pw = textW(lab) + 12, px = x + w - pw - 4, py = y + h - 19;
+  plate(px, py, pw, 16, eq ? C.hon2 : owned ? C.blue : C.cream3, C.ol, eq ? C.hon1 : owned ? '#8cc8ff' : null, eq ? C.hon3 : owned ? C.blueD : null);
+  text(ctx, lab, px + pw / 2, py + 2, owned ? C.white : C.txt2, { a: 'c', o: eq ? C.hon4 : owned ? C.blueD : null });
   if (y + h > LIST.y && y < LIST.y + LIST.h) button(x, Math.max(y, LIST.y), w, Math.min(y + h, LIST.y + LIST.h) - Math.max(y, LIST.y), () => { if (owned) { S.paint = i; SFX.buy(); save(); } else SFX.err(); }, 'paint' + i);
 }
 function hintTarget() {
@@ -1549,30 +1592,55 @@ function drawBoard(w, h) {
   [[x + 3, y + 3], [x + w - 5, y + 3], [x + 3, y + h - 5], [x + w - 5, y + h - 5]].forEach(([a, b]) => { ctx.fillStyle = C.m2; ctx.fillRect(a, b, 2, 2); });
   return { x, y };
 }
+// big modal title: 2x if it fits, else 1x
+function title2(s, cx, y, col, maxW) { const sc = textW(s, 2) <= maxW ? 2 : 1; text(ctx, fit(s, maxW), cx, sc === 2 ? y : y + 6, col, { a: 'c', s: sc, o: sc === 2 ? C.ol : null }); return sc; }
 function drawOverlay() {
   if (overlay.k === 'gift') {
-    const w = Math.min(W - 20, 190), h = 96; const { x, y } = drawBoard(w, h);
-    text(ctx, L.gift, x + w / 2, y + 12, C.hon3, { a: 'c', s: 2 });
-    ctx.drawImage(SP.gbee[Math.floor(T * 20) & 1], x + w / 2 - 12, y + 30 + Math.round(Math.sin(T * 4) * 2), 24, 16);
-    text(ctx, L.giftT + '  +' + fmt(overlay.c), x + w / 2, y + 54, C.txt, { a: 'c', o: null });
-    woodBtn(x + w / 2 - 30, y + h - 26, 60, 14, L.ok, () => { golden = Math.max(golden, 60); S.coins += overlay.c; S.total += overlay.c; S.gift = today(); overlay = null; SFX.ding(); save(); }, C.grn, '#8be07a', C.grnD, C.white, 'giftok');
+    const w = Math.min(W - 16, 236);
+    const line = L.giftT + '  +' + fmt(overlay.c);
+    const lines = wrap(line, w - 24);
+    const h = 30 + 24 + 22 + lines.length * 13 + 8 + 20 + 12; const { x, y } = drawBoard(w, h);
+    title2(L.gift, x + w / 2, y + 13, C.hon3, w - 24);
+    ctx.drawImage(SP.gbee[Math.floor(T * 20) & 1], x + w / 2 - 12, y + 44 + Math.round(Math.sin(T * 4) * 2), 24, 16);
+    lines.forEach((l, i) => text(ctx, l, x + w / 2, y + 68 + i * 13, C.txt, { a: 'c', o: null }));
+    woodBtn(x + w / 2 - 36, y + h - 32, 72, 18, L.ok, () => { golden = Math.max(golden, 60); S.coins += overlay.c; S.total += overlay.c; S.gift = today(); overlay = null; SFX.ding(); save(); }, C.grn, '#8be07a', C.grnD, C.white, 'giftok');
   } else if (overlay.k === 'win') {
-    const w = Math.min(W - 16, 230), h = Math.min(H - 16, 170); const { x, y } = drawBoard(w, h);
-    ctx.drawImage(SP.ribbon, x + w / 2 - 13, y + 10, 26, 34);
-    text(ctx, L.win, x + w / 2, y + 48, C.blueD, { a: 'c' });
-    text(ctx, L.time + ' ' + clock(S.best.length ? S.time : 0) + '  -  ' + L.season + ' ' + S.season, x + w / 2, y + 58, C.txt, { a: 'c', o: null });
-    text(ctx, L.best, x + w / 2, y + 70, C.hon3, { a: 'c', o: null });
-    S.best.slice(0, 3).forEach((b, i) => text(ctx, (i + 1) + '. ' + clock(b.t) + '  (' + L.season + ' ' + b.s + ')', x + w / 2, y + 79 + i * 7, C.txt2, { a: 'c', o: null }));
-    wrap(L.jelly, w - 20).forEach((l, i) => text(ctx, l, x + w / 2, y + 104 + i * 7, '#7f55cc', { a: 'c', o: null }));
-    const bw = Math.floor((w - 30) / 2);
-    woodBtn(x + 10, y + h - 28, bw, 14, L.again, () => newSeason(), '#7f55cc', '#a885ee', '#5c3a9e', C.white, 'ns');
-    woodBtn(x + w - 10 - bw, y + h - 28, bw, 14, L.keep, () => { overlay = null; }, C.grn, '#8be07a', C.grnD, C.white, 'kp');
-    text(ctx, L.soon, x + w / 2, y + h - 10, C.txt2, { a: 'c', o: null });
+    const w = Math.min(W - 12, 320), iw = w - 24;
+    const jelly = wrap(L.jelly, iw), soon = wrap(L.soon, iw), best = S.best.slice(0, 3);
+    const ribH = H >= 300 ? 34 : 0;
+    const bw = Math.floor((w - 30) / 2), stack = Math.max(textW(L.again), textW(L.keep)) + 12 > bw;
+    let h = 12 + ribH + (ribH ? 4 : 0) + 28 + 13 + 4 + 13 + best.length * 13 + 4 + jelly.length * 13 + 6 + (stack ? 40 : 18) + 5 + soon.length * 13 + 10;
+    h = Math.min(H - 8, h);
+    const { x, y } = drawBoard(w, h);
+    let yy = y + 12;
+    if (ribH) { ctx.drawImage(SP.ribbon, x + w / 2 - 13, yy, 26, 34); yy += ribH + 4; }
+    else { ctx.drawImage(SP.ribbon, x + 12, y + 10); ctx.drawImage(SP.ribbon, x + w - 27, y + 10); }
+    const wsc = title2(L.win, x + w / 2, yy, C.blueD, ribH ? iw : iw - 34); yy += wsc === 2 ? 28 : 20;
+    text(ctx, fit(L.time + ' ' + clock(S.best.length ? S.time : 0) + ' · ' + L.season + ' ' + S.season, iw), x + w / 2, yy, C.txt, { a: 'c', o: null }); yy += 17;
+    text(ctx, L.best, x + w / 2, yy, C.hon3, { a: 'c', o: null }); yy += 13;
+    best.forEach((b, i) => { text(ctx, fit((i + 1) + '. ' + clock(b.t) + ' (' + L.season + ' ' + b.s + ')', iw), x + w / 2, yy, C.txt2, { a: 'c', o: null }); yy += 13; });
+    yy += 4;
+    jelly.forEach(l => { text(ctx, l, x + w / 2, yy, '#7f55cc', { a: 'c', o: null }); yy += 13; });
+    yy += 6;
+    if (stack) {
+      woodBtn(x + 12, yy, w - 24, 18, L.again, () => newSeason(), '#7f55cc', '#a885ee', '#5c3a9e', C.white, 'ns');
+      woodBtn(x + 12, yy + 22, w - 24, 18, L.keep, () => { overlay = null; }, C.grn, '#8be07a', C.grnD, C.white, 'kp');
+      yy += 45;
+    } else {
+      woodBtn(x + 10, yy, bw, 18, L.again, () => newSeason(), '#7f55cc', '#a885ee', '#5c3a9e', C.white, 'ns');
+      woodBtn(x + w - 10 - bw, yy, bw, 18, L.keep, () => { overlay = null; }, C.grn, '#8be07a', C.grnD, C.white, 'kp');
+      yy += 23;
+    }
+    soon.forEach(l => { text(ctx, l, x + w / 2, yy, C.txt2, { a: 'c', o: null }); yy += 13; });
   } else if (overlay.k === 'reset') {
-    const w = 150, h = 60; const { x, y } = drawBoard(w, h);
-    text(ctx, L.reset, x + w / 2, y + 16, C.redD, { a: 'c' });
-    woodBtn(x + 12, y + h - 24, 56, 14, L.yes, () => { S = fresh(); bees = []; syncBees(); rebuildCombs(); belt = []; renderBG(); overlay = null; screen = 'game'; save(); }, C.red, '#ff8a7e', C.redD, C.white, 'ry');
-    woodBtn(x + w - 68, y + h - 24, 56, 14, L.no, () => { overlay = null; }, C.grn, '#8be07a', C.grnD, C.white, 'rn');
+    const w = Math.min(W - 16, 220), iw = w - 24;
+    const sub = wrap(L.resetT, iw);
+    const h = 14 + 13 + 6 + sub.length * 13 + 8 + 18 + 12; const { x, y } = drawBoard(w, h);
+    text(ctx, fit(L.reset, iw), x + w / 2, y + 13, C.redD, { a: 'c', o: null });
+    sub.forEach((l, i) => text(ctx, l, x + w / 2, y + 32 + i * 13, C.txt2, { a: 'c', o: null }));
+    const bw = Math.floor((w - 36) / 2);
+    woodBtn(x + 12, y + h - 30, bw, 18, L.yes, () => { S = fresh(); bees = []; syncBees(); rebuildCombs(); belt = []; renderBG(); overlay = null; screen = 'game'; save(); }, C.red, '#ff8a7e', C.redD, C.white, 'ry');
+    woodBtn(x + w - 12 - bw, y + h - 30, bw, 18, L.no, () => { overlay = null; }, C.grn, '#8be07a', C.grnD, C.white, 'rn');
   }
 }
 function drawTitle() {
@@ -1580,21 +1648,25 @@ function drawTitle() {
   // hanging sign
   const title1 = 'HONEY', title2 = 'HOLLOW';
   const CX = LAND ? Math.round(SCN.w / 2) : Math.round(W / 2), AW = LAND ? SCN.w : W;
-  const sc = Math.max(2, Math.min(5, Math.floor((AW - 50) / (textW(title2) + 6))));
-  const sw = textW(title2, sc) + 40, sh = sc * 14 + 28;
-  const x = Math.round(CX - sw / 2), y = Math.round(H * 0.12);
+  const sc = Math.max(1, Math.min(4, Math.floor((AW - 60) / (textW(title2) + 4)), Math.floor((H * 0.4 - 24) / (CAP * 2 + 4))));
+  const sw = textW(title2, sc) + 16 + 12 * sc, sh = sc * (CAP * 2 + 4) + 24;
+  const x = Math.round(CX - sw / 2), y = Math.round(H * 0.1);
   ctx.fillStyle = '#8a6a3a'; ctx.fillRect(x + 16, 0, 2, y); ctx.fillRect(x + sw - 18, 0, 2, y);
   plate(x, y, sw, sh, C.w1, C.ol, C.w4, C.w3);
   for (let yy = y + 6; yy < y + sh - 3; yy += 9) { ctx.fillStyle = C.w2; ctx.fillRect(x + 2, yy, sw - 4, 1); }
   [[x + 3, y + 3], [x + sw - 5, y + 3], [x + 3, y + sh - 5], [x + sw - 5, y + sh - 5]].forEach(([a, b]) => { ctx.fillStyle = C.m2; ctx.fillRect(a, b, 2, 2); });
-  text(ctx, title1, CX, y + 10, C.white, { a: 'c', s: sc, hi: '#fff6d8' });
-  text(ctx, title2, CX, y + 10 + sc * 7, C.hon2, { a: 'c', s: sc, hi: C.hon1 });
+  text(ctx, title1, CX, y + 11, C.white, { a: 'c', s: sc, hi: '#fff6d8' });
+  text(ctx, title2, CX, y + 11 + sc * (CAP + 4), C.hon2, { a: 'c', s: sc, hi: C.hon1 });
   for (let i = 0; i < 5; i++) { const a = T * 1.3 + i * 1.25; drawBee(CX + Math.cos(a) * (sw / 2 + 8), y + sh / 2 + Math.sin(a * 1.7) * (sh / 2 + 6), -Math.sin(a), SP.bee, SP.beeL, 0, i); }
-  text(ctx, L.sub, CX, y + sh + 8, C.cream, { a: 'c' });
+  const sub = wrap(L.sub.replace(' · ', '\u00a0· '), AW - 16);
+  const subW = Math.max(...sub.map(l => textW(l))) + 14;
+  plate(Math.round(CX - subW / 2), y + sh + 6, subW, sub.length * 14 + 6, 'rgba(42,26,36,.85)', C.ol);
+  sub.forEach((l, i) => text(ctx, l, CX, y + sh + 9 + i * 14, C.cream, { a: 'c', o: null }));
   const has = S.started && (S.total > 0 || S.planted > 0);
-  const bw = 80, bx = Math.round(CX - bw / 2), by = Math.round(Math.min(H - 50, y + sh + 26));
-  woodBtn(bx, by, bw, 16, has ? L.cont : L.play, startGame, C.grn, '#8be07a', C.grnD, C.white, 'play');
-  if (has) woodBtn(bx + 10, by + 22, bw - 20, 11, L.newg, () => { overlay = { k: 'reset' }; screen = 'game'; }, C.w1, C.w4, C.w3, C.white, 'new');
+  const bw = Math.min(AW - 24, Math.max(96, textW(L.newg) + 24)), bx = Math.round(CX - bw / 2);
+  const by = Math.round(Math.min(H - (has ? 48 : 26), y + sh + 14 + sub.length * 14 + 6));
+  woodBtn(bx, by, bw, 20, has ? L.cont : L.play, startGame, C.grn, '#8be07a', C.grnD, C.white, 'play');
+  if (has) woodBtn(bx + 6, by + 25, bw - 12, 17, L.newg, () => { overlay = { k: 'reset' }; screen = 'game'; }, C.w1, C.w4, C.w3, C.white, 'new');
 }
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 function startGame() {
@@ -1687,6 +1759,7 @@ function titleSim(dt) {
   for (const b of bees) { const he = hiveEntrance(b.h); const a = T * 2.2 + b.ph; b.x = he.x + Math.sin(a) * 9; b.y = he.y - 12 + Math.cos(a * 1.3) * 4; b.dir = Math.cos(a) >= 0 ? 1 : -1; }
 }
 (async () => {
+  await loadFont();
   buildSprites();
   SP.itemHi = outline(spr(7, 6, g => { const rows = ['..XXX..', '.XXXXX.', 'XXXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..']; rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === 'X') g.p(x, y, C.hon1); })); g.p(3, 2, C.hon2); g.p(2, 3, C.hon2); g.p(4, 3, C.hon2); }), '#ffffff');
   try { const lg = await SDK.lang(); if (String(lg).toLowerCase().startsWith('fr')) { LG = 'fr'; L = TX.fr; } } catch (e) {}
@@ -1707,7 +1780,7 @@ function titleSim(dt) {
   SDK.gameReady();
   const qs = new URLSearchParams(location.search);
   window.__hh = () => ({ coins: Math.floor(S.coins), q: S.q, planted: S.planted, chuted: S.chuted, sold: S.sold, bees: S.bees, screen, overlay: overlay && overlay.k, bin: S.bin.length, combs: combs.length, belt: belt.length, queue: S.queue, sc: SC,
-    slots: [0, 1, 2, 3, 4, 5].map(i => { const p = slotPos(i); return [p.x * SC, (p.y - 6) * SC]; }), combsXY: combs.filter(c => c.age >= 1).map(c => [c.x * SC, (c.y - 3) * SC]), binXY: [(BIN.x + BIN.w / 2) * SC, (BIN.y + 6) * SC], card: k => cardRects[k] });
+    slots: [0, 1, 2, 3, 4, 5].map(i => { const p = slotPos(i); return [p.x * SC, (p.y - 6) * SC]; }), combsXY: combs.filter(c => c.age >= 1).map(c => [c.x * SC, (c.y - 3) * SC]), binXY: [(BIN.x + BIN.w / 2) * SC, (BIN.y + 6) * SC], card: k => cardRects[k], tw: s => textW(s), dbg: (k, v) => { if (k === 'win') { S.best = [{ t: 2400, s: 1 }, { t: 3100, s: 2 }]; S.season = 3; winGame(); } else if (k === 'ev') S.ev[v] = 0; else if (k === 'golden') golden = 30; else overlay = k === 'gift' ? { k, c: 1234 } : { k }; }, cards: () => SHOP.map(it => [tr(it.n), (it.lock && it.lock()) || it.d()].map(x => x + ':' + textW(x))).concat(PAINTS.map(p => tr(p.how) + ':' + textW(tr(p.how)))).concat(QUESTS.map(q => tr(q.t) + ':' + textW(tr(q.t)))), btns: () => btns.map(b => [b.id, b.x * SC, b.y * SC, b.w * SC, b.h * SC]) });
   if (qs.has('autoplay')) { startGame(); overlay = null; }
   if (qs.has('sim')) {
     // pacing test: an active bot plays the whole game at 10x steps, logs milestones
