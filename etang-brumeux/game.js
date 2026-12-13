@@ -88,7 +88,7 @@ const REELS=[
  {fr:'Moulinet rapide',en:'Fast reel',price:1500,gain:1.65,guard:.3,col:'#d9573f'},
  {fr:'Moulinet doré',en:'Golden reel',price:4500,gain:1.95,guard:.45,col:'#f2b630'}];
 const BAITS=[
- {fr:'Ver de terre',en:'Earthworm',price:20,pack:10,speed:1.25,rare:1,tags:'bo',fav:1.5,d:['Touches un peu plus rapides. Attire les fonds et les omnivores.','Slightly faster bites. Lures bottom feeders and omnivores.']},
+ {fr:'Ver de terre',en:'Earthworm',price:20,pack:10,speed:1.25,rare:1,tags:'bo',fav:1.5,d:['Touches plus rapides. Attire fonds et omnivores.','Faster bites. Lures bottom feeders and omnivores.']},
  {fr:'Pâte à pain',en:'Bread dough',price:30,pack:10,speed:1.35,rare:1,tags:'o',fav:2.2,d:['Adorée des omnivores (gardons, carpes koï, mulets).','Loved by omnivores (roach, koi, mullet).']},
  {fr:'Mouche',en:'Fly',price:60,pack:8,speed:1.5,rare:1.1,tags:'i',fav:2.5,d:['Idéale pour les truites et les mangeurs d’insectes.','Perfect for trout and insect eaters.']},
  {fr:'Criquet',en:'Cricket',price:90,pack:8,speed:1.6,rare:1.15,tags:'ip',fav:1.8,d:['Insectivores et petits prédateurs adorent ça.','Insect eaters and small predators love it.']},
@@ -599,7 +599,7 @@ function startTour(){
   TO.on=true;TO.t=0;TO.score=0;TO.res=null;TO.n++;S.tour.last=S.day;
   const base=.9+S.day*.08+S.rod*.45+S.zone*.35;
   TO.riv=[['Mirabelle',.8+M.random()*.4],['Otto',.6+M.random()*.7],['Léonie',.85+M.random()*.45]].map(r=>({n:r[0],tg:base*r[1],sc:0,p:M.random()*6}));
-  say(T('Le concours commence ! Plus gros total gagne !','The tournament begins! Biggest total wins!'),3);K.sfx.good();K.platform.gameplay(true);
+  say(T('Le concours commence !','The tournament begins!'),3);K.sfx.good();K.platform.gameplay(true);
 }
 function updateTour(dt){
   if(!TO.on)return;TO.t+=dt;
@@ -662,7 +662,7 @@ function ui_shop(){
     if(hover(cx,cy,cw,ch))tip(T(it.fr,it.en));
   });
   const i=UI.sel,it=items[i],dx=ox+238,dy=oy+52;
-  K.panel(dx,dy,198,172,{fill:'#fff3d4',border:'#8a5a3a'});
+  K.panel(dx,dy,198,176,{fill:'#fff3d4',border:'#8a5a3a'});
   K.para(T(it.fr,it.en),dx+8,dy+6,182,{color:DK,size:16});
   if(UI.tab===0){ctx.drawImage(rodSprite(i,S.reel,34),dx+158,dy+4);
     statRow(T('Zone','Zone'),it.bar+'',it.bar/76,dx+8,dy+40);statRow(T('Contrôle','Control'),rd(it.ctrl*100)+'%',(it.ctrl-.9)/.55,dx+8,dy+56);
@@ -674,18 +674,18 @@ function ui_shop(){
   }else{ctx.drawImage(BSPR[i],dx+160,dy+4,28,28);
     statRow(T('Touches','Bites'),'x'+it.speed.toFixed(2),(it.speed-1)/1.5,dx+8,dy+40);statRow(T('Rares','Rare'),'x'+it.rare.toFixed(1),(it.rare-1)/2.3,dx+8,dy+56);
     const tg=it.tags?it.tags.split('').map(t=>T(TAGN[t][0],TAGN[t][1])).join(', '):T('aucun','none');
-    K.para(T(it.d[0],it.d[1]),dx+8,dy+74,182,{color:'#6a4026',size:16,lh:14});K.para(T('Favoris : ','Favours: ')+tg,dx+8,dy+116,182,{color:DK,size:16,lh:14});
-    tx(T('En stock : ','In stock: ')+S.baits[i],dx+8,dy+130,DK);
+    let by2=dy+72;by2+=K.para(T(it.d[0],it.d[1]),dx+8,by2,182,{color:'#6a4026',size:16,lh:14})+2;by2+=K.para(T('Favoris : ','Likes: ')+tg,dx+8,by2,182,{color:DK,size:16,lh:14})+2;
+    tx(T('En stock : ','In stock: ')+S.baits[i],dx+8,by2,DK);
   }
-  const by=dy+146;
+  const by=dy+150;
   if(UI.tab<2){const arr=UI.tab===0?S.rods:S.reels,owned=arr[i],eq=(UI.tab===0?S.rod:S.reel)===i;
     if(eq)K.button('a',T('Équipé','Equipped'),dx+8,by,182,20,{disabled:1});
     else if(owned){if(K.button('a',T('Équiper','Equip'),dx+8,by,182,20,{color:P.blue,dark:P.ink==null?'#35668a':'#35668a'})){UI.tab===0?S.rod=i:S.reel=i;K.sfx.good();save();}}
     else if(i>0&&!arr[i-1])K.button('a',T('Verrouillé : améliore avant','Locked: upgrade first'),dx+8,by,182,20,{disabled:1});
     else if(K.button('a',T('Acheter','Buy')+' ('+it.price+')',dx+8,by,182,20,{disabled:S.coins<it.price})){if(buy(it.price)){arr[i]=1;UI.tab===0?S.rod=i:S.reel=i;K.sfx.good();K.burst(dx+100,by,16,{colors:['#ffe36e','#fff'],speed:60,up:50});save();}}
   }else{
-    if(K.button('a',T('Acheter ×','Buy ×')+it.pack+' ('+it.price+')',dx+8,by,114,20,{disabled:S.coins<it.price})){if(buy(it.price)){S.baits[i]+=it.pack;S.bait=i;save();}}
-    if(K.button('e',S.bait===i?T('Actif','Active'):T('Choisir','Use'),dx+126,by,64,20,{color:P.blue,dark:'#35668a',disabled:S.baits[i]<=0||S.bait===i})){S.bait=i;}
+    if(K.button('a',T('Acheter ×','Buy ×')+it.pack+' ('+it.price+')',dx+8,by,120,20,{disabled:S.coins<it.price})){if(buy(it.price)){S.baits[i]+=it.pack;S.bait=i;save();}}
+    if(K.button('e',S.bait===i?T('Actif','Active'):T('Choisir','Use'),dx+132,by,58,20,{color:P.blue,dark:'#35668a',disabled:S.baits[i]<=0||S.bait===i})){S.bait=i;}
   }
   if(!S.inv)return;
 }
@@ -693,7 +693,7 @@ function ui_shop(){
 function ui_journal(){
   const {ox,oy}=frame(458,240,T('Carnet de pêche','Fishing journal'),IC.book);
   const z=UI.tab;
-  ZONES.forEach((Z,i)=>{if(K.button('tab'+i,T(Z.fr.split(' ')[0],Z.en.split(' ')[0]),ox+12+i*72,oy+28,70,18,TABST(z===i)))UI.tab=i,UI.sel=0;});
+  ZONES.forEach((Z,i)=>{if(K.button('tab'+i,T(Z.fr.split(' ')[0],Z.en.split(' ')[0]),ox+12+i*78,oy+28,76,18,TABST(z===i)))UI.tab=i,UI.sel=0;});
   tx(T('Espèces : ','Species: ')+speciesCount()+'/40',ox+458-12,oy+30,DK,'r');
   const list=FISHES.filter(f=>f.z===z);
   list.forEach((f,i)=>{const cx=ox+12+(i%5)*58,cy=oy+52+fl(i/5)*60,e=S.jr[f.id];
@@ -715,7 +715,7 @@ function ui_journal(){
     ctx.drawImage(IC.coin,dx+8,dy+150,10,10);tx(f.price+'',dx+22,dy+148,DK);
   }else{fitDraw(SPR.sil[f.id],dx+8,dy+10,124,40);tx('???',dx+70,dy+56,DK,'c');
     K.para(T('Zone : ','Zone: ')+T(ZONES[f.z].fr,ZONES[f.z].en),dx+8,dy+80,126,{color:'#6a4026',size:16,lh:14});
-    K.para(T('Attrape-le pour remplir sa fiche : heure, météo, saison et profondeur.','Catch it to fill in its card: time, weather, season and depth.'),dx+8,dy+110,126,{color:'#6a4026',size:16,lh:14});}
+    K.para(T('Attrape-le pour remplir sa fiche.','Catch it to fill in its card.'),dx+8,dy+110,126,{color:'#6a4026',size:16,lh:14});}
   const done=list.filter(q=>S.jr[q.id]).length;
   tx(T('Zone : ','Zone: ')+done+'/10',ox+12,oy+176+(done===10?0:4),DK);
   if(done===10&&!S.zp[z]){if(K.button('prime',T('Prime de zone : +','Zone bonus: +')+(400+z*400),ox+12,oy+196,200,20,{color:P.gold,dark:'#a87a1a'})){S.zp[z]=1;S.coins+=400+z*400;S.st.earn+=400+z*400;K.sfx.good();K.burst(ox+100,oy+200,24,{colors:['#ffe36e','#fff'],speed:80,up:60});save();}}
@@ -766,11 +766,11 @@ const questReady=i=>{const p=QUESTS[i][4]();return !S.qc[i]&&p[0]>=p[1];};
 const questsReady=()=>QUESTS.reduce((n,q,i)=>n+(questReady(i)?1:0),0);
 function ui_quests(){
   const {ox,oy}=frame(446,238,T('Quêtes et objectifs','Quests & goals'),IC.scroll);
-  const per=5,pages=M.ceil((QUESTS.length+1)/per);
-  for(let r=0;r<per;r++){const i=UI.pg*per+r;if(i>QUESTS.length)break;if(i===QUESTS.length){const y=oy+30+r*35;card(ox+10,y,426,33,0,1);ctx.drawImage(IC.lock,ox+18,y+9);tx(T('Bientôt…','Coming soon…'),ox+40,y+2,'#8a7a68');tx(T('Nouveaux plans d’eau, espèces et concours en préparation !','New waters, species and tournaments on the way!'),ox+40,y+16,'#8a7a68');break;}const q=QUESTS[i],p=q[4](),done=S.qc[i],ready=!done&&p[0]>=p[1],y=oy+30+r*35;
-    card(ox+10,y,426,33,0,done);tx(T(q[0],q[1]),ox+16,y+2,done?'#8a7a68':DK);tx(T(q[2],q[3]),ox+16,y+16,'#6a4026');
-    bar(ox+226,y+4,86,M.min(1,p[0]/p[1]),ready?P.gold:P.green);tx(K.fmt(M.min(p[0],p[1]))+'/'+K.fmt(p[1]),ox+269,y+15,'#6a4026','c');
-    if(done)tx('OK',ox+420,y+8,P.greenD,'r');else if(K.button('q'+i,ready?T('Récupérer','Claim')+' +'+q[5]:'+'+q[5],ox+318,y+5,112,22,{disabled:!ready,color:P.gold,dark:'#a87a1a',size:16})){S.qc[i]=1;S.coins+=q[5];S.st.earn+=q[5];K.sfx.good();K.burst(ox+390,y+10,18,{colors:['#ffe36e','#fff'],speed:70,up:60});save();}}
+  const per=4,pages=M.ceil((QUESTS.length+1)/per);
+  for(let r=0;r<per;r++){const i=UI.pg*per+r;if(i>QUESTS.length)break;if(i===QUESTS.length){const y=oy+30+r*44;card(ox+10,y,426,42,0,1);ctx.drawImage(IC.lock,ox+18,y+13);tx(T('Bientôt…','Coming soon…'),ox+40,y+5,'#8a7a68');tx(T('Plus de plans d’eau et d’espèces à venir !','New waters, species and tournaments on the way!'),ox+40,y+21,'#8a7a68');break;}const q=QUESTS[i],p=q[4](),done=S.qc[i],ready=!done&&p[0]>=p[1],y=oy+30+r*44;
+    card(ox+10,y,426,42,0,done);tx(T(q[0],q[1]),ox+18,y+5,done?'#8a7a68':DK);tx(T(q[2],q[3]),ox+18,y+21,'#6a4026');
+    bar(ox+238,y+10,68,M.min(1,p[0]/p[1]),ready?P.gold:P.green);tx(K.fmt(M.min(p[0],p[1]))+'/'+K.fmt(p[1]),ox+272,y+20,'#6a4026','c');
+    if(done)tx('OK',ox+420,y+13,P.greenD,'r');else if(K.button('q'+i,ready?T('Récupérer','Claim')+' +'+q[5]:'+'+q[5],ox+312,y+9,122,24,{disabled:!ready,color:P.gold,dark:'#a87a1a',size:16})){S.qc[i]=1;S.coins+=q[5];S.st.earn+=q[5];K.sfx.good();K.burst(ox+390,y+20,18,{colors:['#ffe36e','#fff'],speed:70,up:60});save();}}
   if(K.button('pp','<',ox+160,oy+212,26,20,{disabled:UI.pg<=0}))UI.pg--;tx((UI.pg+1)+'/'+pages,ox+223,oy+214,DK,'c');if(K.button('pn','>',ox+260,oy+212,26,20,{disabled:UI.pg>=pages-1}))UI.pg++;
 }
 /* ---- mentor ---- */
@@ -814,17 +814,17 @@ function ui_mentor(){
 /* ---- seau / vente ---- */
 function ui_sell(){
   const {ox,oy}=frame(440,238,T('Le seau','The bucket'),IC.bucket);
-  const dm=demandFish(),per=5,inv=S.inv,pages=M.max(1,M.ceil(inv.length/per));UI.pg=M.min(UI.pg,pages-1);
+  const dm=demandFish(),per=4,inv=S.inv,pages=M.max(1,M.ceil(inv.length/per));UI.pg=M.min(UI.pg,pages-1);
   fitDraw(SPR.fish[dm.id],ox+12,oy+26,34,18);tx(T('Demande du jour : ','Today’s demand: ')+nm(dm)+' x1.5',ox+50,oy+28,'#6a4026');
   let best=-1,bv=0;inv.forEach((it,i)=>{const v=valueOf(it);if(v>bv){bv=v;best=i;}});
   if(!inv.length){tx(T('Le seau est vide. Va pêcher !','The bucket is empty. Go fishing!'),ox+220,oy+100,DK,'c');}
-  for(let r=0;r<per;r++){const i=UI.pg*per+r;if(i>=inv.length)break;const it=inv[i],f=FISHES[it.id],y=oy+46+r*30,v=valueOf(it);
-    card(ox+10,y,420,29,i===best);fitDraw(SPR.fish[f.id],ox+14,y+2,50,24);
-    tx(nm(f),ox+70,y,DK);tx(it.size+' cm · '+kgOf(f,it.size).toFixed(1)+' kg',ox+70,y+14,'#6a4026');
-    if(it.perf)txo(T('Parfait','Perfect'),ox+222,y+8,'#ffe36e','l');if(it.dbl)txo('x2',ox+276,y+8,'#7aff7a','l');
-    if(i===best)ctx.drawImage(IC.star,ox+300,y+8,10,8);
-    ctx.drawImage(IC.coin,ox+318,y+8);tx(K.fmt(v),ox+332,y+6,DK);
-    if(K.button('s'+i,T('Vendre','Sell'),ox+366,y+3,58,22,{size:16}))sellItem(i);
+  for(let r=0;r<per;r++){const i=UI.pg*per+r;if(i>=inv.length)break;const it=inv[i],f=FISHES[it.id],y=oy+47+r*38,v=valueOf(it);
+    card(ox+10,y,420,36,i===best);fitDraw(SPR.fish[f.id],ox+16,y+6,50,24);
+    tx(nm(f),ox+72,y+4,DK);tx(it.size+' cm · '+kgOf(f,it.size).toFixed(1)+' kg',ox+72,y+19,'#6a4026');
+    if(it.perf)txo(T('Parfait','Perfect'),ox+232,y+10,'#ffe36e','l');if(it.dbl)txo('x2',ox+290,y+10,'#7aff7a','l');
+    if(i===best)ctx.drawImage(IC.star,ox+310,y+13,10,8);
+    ctx.drawImage(IC.coin,ox+324,y+12);tx(K.fmt(v),ox+338,y+10,DK);
+    if(K.button('s'+i,T('Vendre','Sell'),ox+366,y+7,58,22,{size:16}))sellItem(i);
   }
   tx((UI.pg+1)+'/'+pages,ox+222,oy+201,DK,'c');if(K.button('pp','<',ox+170,oy+198,26,20,{disabled:UI.pg<=0}))UI.pg--;if(K.button('pn','>',ox+248,oy+198,26,20,{disabled:UI.pg>=pages-1}))UI.pg++;
   let tot=0;inv.forEach(it=>tot+=valueOf(it));
@@ -919,25 +919,26 @@ function ui_aquarium(){
       if(hover(cx,cy,42,50))tip(nm(FISHES[it.id])+' '+it.size+' cm');
       if(clickIn(cx,cy,42,50)){if(S.tank.fish.length>=T_.cap){K.sfx.bad();say(T('Aquarium plein : agrandis-le dans « Bassin »','Tank full: enlarge it in “Tank”'),2.2);}else{S.inv.splice(i,1);S.tank.fish.push(it);K.sfx.pop();save();}}}
     if(K.button('pp','<',ox+410,cy+2,20,18,{disabled:UI.pg<=0}))UI.pg--;if(K.button('pn','>',ox+434,cy+2,20,18,{disabled:UI.pg>=pages-1}))UI.pg++;
-    tx(T('Clique un poisson pour l’installer ; clique-le dans le bassin pour le reprendre.','Click a fish to place it; click it in the tank to take it back.'),ox+10,oy+232,'#6a4026');
+    tx(T('Installe un poisson d’un clic ; reprends-le d’un clic dans le bassin.','Click a fish to place it; click it in the tank to take it back.'),ox+10,oy+232,'#6a4026');
   }else if(UI.tab===1){
     DECOR.forEach((d,i)=>{const cx=ox+10+i*37;card(cx,cy,35,36,UI.dsel===i);fitDraw(DSPR[d.k],cx+2,cy+3,31,18);const o=S.tank.own[i]||0;tx(o?'x'+o:d.price+'',cx+17,cy+20,o?P.greenD:DK,'c');
       if(hover(cx,cy,35,36))tip(T(d.fr,d.en));if(clickIn(cx,cy,35,36))UI.dsel=i;});
     if(UI.dsel==null)UI.dsel=0;
     const d=DECOR[UI.dsel],o=S.tank.own[UI.dsel]||0,by=oy+231;
-    tx(T(d.fr,d.en)+' · '+T('Beauté +','Beauty +')+d.b+' · '+T('Possédé : ','Owned: ')+o+' ('+placedCount(UI.dsel)+' '+T('posé','placed')+')',ox+10,by-15,DK);
+    tx(T(d.fr,d.en)+' · '+T('Beauté +','Beauty +')+d.b+' · '+T('Possédé : ','Owned: ')+o+' ('+placedCount(UI.dsel)+' '+T('posé','placed')+')',ox+10,by-14,DK);
     if(K.button('buy',T('Acheter','Buy')+' ('+d.price+')',ox+10,by,150,19,{disabled:S.coins<d.price,color:P.gold,dark:'#a87a1a'})){if(buy(d.price)){S.tank.own[UI.dsel]=o+1;save();}}
     if(K.button('put',T('Poser','Place'),ox+168,by,100,19,{disabled:o-placedCount(UI.dsel)<=0,color:P.blue,dark:'#35668a'})){UI.pick=UI.dsel;}
     if(K.button('clr',T('Tout ranger','Clear'),ox+276,by,100,19,{disabled:!S.tank.decor.length,color:'#8a6a46',dark:'#5a4026'})){S.tank.decor=[];UI.pick=null;save();}
   }else{
     const rate=tankRate(),cap=rate*30,by=cy+4;
-    tx(T('Capacité : ','Capacity: ')+T_.cap+T(' poissons',' fish')+' · '+T('Beauté : ','Beauty: ')+tankBeauty(),ox+10,by,DK);
-    tx(T('Visiteurs : +','Visitors: +')+rate.toFixed(1)+T(' pièces/min',' coins/min'),ox+10,by+16,DK);
-    tx(T('Pourboires : ','Tips: ')+rd(S.tank.tips)+' / '+rd(cap),ox+10,by+32,DK);
-    if(K.button('col',T('Récolter','Collect')+' ('+rd(S.tank.tips)+')',ox+260,by,190,20,{disabled:S.tank.tips<1,color:P.gold,dark:'#a87a1a'})){const g=rd(S.tank.tips);S.tank.tips=0;S.coins+=g;S.st.earn+=g;K.sfx.coin();K.burst(ox+350,by,14,{colors:['#ffe36e','#fff'],speed:60,up:50});save();}
+    tx(T('Capacité : ','Capacity: ')+T_.cap+T(' poissons',' fish'),ox+10,by-2,DK);
+    tx(T('Beauté : ','Beauty: ')+tankBeauty(),ox+10,by+13,DK);
+    tx(T('Visiteurs : +','Visitors: +')+rate.toFixed(1)+T(' pièces/min',' coins/min'),ox+10,by+28,DK);
+    tx(T('Pourboires : ','Tips: ')+rd(S.tank.tips)+' / '+rd(cap),ox+10,by+43,DK);
+    if(K.button('col',T('Récolter','Collect')+' ('+rd(S.tank.tips)+')',ox+250,by,200,20,{disabled:S.tank.tips<1,color:P.gold,dark:'#a87a1a'})){const g=rd(S.tank.tips);S.tank.tips=0;S.coins+=g;S.st.earn+=g;K.sfx.coin();K.burst(ox+350,by,14,{colors:['#ffe36e','#fff'],speed:60,up:50});save();}
     const nt=TIERS[S.tank.tier+1];
-    if(nt){if(K.button('up',T('Agrandir : ','Enlarge: ')+nt.cap+T(' poissons',' fish')+' ('+nt.price+')',ox+260,by+28,190,20,{disabled:S.coins<nt.price})){if(buy(nt.price)){S.tank.tier++;K.sfx.good();save();}}}
-    else K.button('up',T('Taille maximale','Max size'),ox+260,by+28,190,20,{disabled:1});
+    if(nt){if(K.button('up',T('Agrandir : ','Enlarge: ')+nt.cap+T(' places',' slots')+' ('+nt.price+')',ox+250,by+28,200,20,{disabled:S.coins<nt.price})){if(buy(nt.price)){S.tank.tier++;K.sfx.good();save();}}}
+    else K.button('up',T('Taille maximale','Max size'),ox+250,by+28,200,20,{disabled:1});
   }
 }
 /* ---------- HUD, surcouches, titre, boucle ---------- */
@@ -972,11 +973,11 @@ function drawFightPanel(){
   if(inp.down)txo('^',tx0-20,ty+rd(fg.zp+fg.zh/2)-8,'#7ee060','c');
 }
 function drawResult(){
-  const r=G.res,it=r.it,f=FISHES[it.id],e=ease(r.t/.3),w=230,h=124,x=140,y=26-rd((1-e)*30);
+  const r=G.res,it=r.it,f=FISHES[it.id],e=ease(r.t/.3),w=250,h=124,x=TO.on?76:115,y=26-rd((1-e)*30);
   K.panel(x,y,w,h,{fill:'#fbe8bd',border:'#6a4026'});
   R(x+8,y+8,w-16,16,'#8a5a3a');txo(r.isNew?T('Nouvelle espèce !','New species!'):T('Belle prise !','Nice catch!'),x+w/2,y+8,r.isNew?'#ffe36e':'#fff6e0','c');
   const c=SPR.fish[f.id],sc=M.max(1,M.min(2,fl(92/c.width),fl(48/c.height)));ctx.drawImage(c,x+14+rd((92-c.width*sc)/2),y+30+rd((48-c.height*sc)/2),c.width*sc,c.height*sc);
-  K.para(nm(f),x+112,y+30,112,{color:DK,size:16,lh:14});
+  K.para(nm(f),x+112,y+30,132,{color:DK,size:16,lh:14});
   tx(it.size+' cm · '+kgOf(f,it.size).toFixed(1)+' kg',x+112,y+60,'#6a4026');
   {const vs=K.fmt(valueOf(it)),vw=K.textW(vs,16);ctx.drawImage(IC.coin,x+w-14-vw-14,y+82);tx(vs,x+w-12,y+78,DK,'r');}
   let bx=x+14,by=y+84;if(r.perf){const t=T('Parfait !','Perfect!');txo(t,bx,by,'#ffe36e');bx+=K.textW(t,16)+8;}if(r.rec){txo(T('Record !','Record!'),bx,by,'#9aff9a');}
@@ -1010,7 +1011,7 @@ function drawHUD(){
   txo(T('Jour ','Day ')+S.day,86,1,'#fff6e0','l');const s=season(S.day);ctx.drawImage(IC.sea[s],150,3);if(hover(150,2,14,14))tip(T(SEAS[s][0],SEAS[s][1]));
   const night=isNight(S.tm/60);ctx.drawImage(night?IC.moon:IC.sun,172,3);txo(clockStr(),188,1,'#fff6e0','l');
   const wx=curWx();ctx.drawImage(IC.wx[wx],232,3);txo(T(WXN[wx][0],WXN[wx][1]),248,1,'#fff6e0','l');
-  if(S.day%3===0&&S.tour.last!==S.day)ctx.drawImage(IC.trophy,326,2,12,14);
+  if(S.day%3===0&&S.tour.last!==S.day)ctx.drawImage(IC.trophy,M.max(326,248+K.textW(T(WXN[wx][0],WXN[wx][1]),16)+8),2,12,14);
   if(K.button('menu','=',W-60,0,26,18,{color:'#8a6a46',dark:'#5a4026'}))openUI('settings');
   K.muteButton(W-30,0);
   // nom du plan d'eau

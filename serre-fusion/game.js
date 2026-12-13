@@ -422,7 +422,7 @@ function drawScene(ox,oy){const c=K.ctx,ph=phase(),sk=skyAt(ph),n=nightAt(ph),dk
  if(ev&&ev.type==='rain'){c.fillStyle='rgba(70,90,130,.14)';c.fillRect(ox,oy,148,112)}
 }
 /* bulle de dialogue */
-function bubble(txt,x,y,w,hint){const L2=K.textLines(txt,w-14,16),h=L2.length*14+12+(hint?14:0);K.panel(x,y,w,h,{fill:'#fff8e0'});L2.forEach((l,i)=>K.text(l,x+7,y+7+i*14,{size:16,color:'#4a2e1e'}));if(hint)K.text(hint,x+w-8,y+h-17,{size:16,align:'r',color:'#3f7a35'});return h}
+function bubble(txt,x,y,w,hint){const L2=K.textLines(txt,w-14,16),h=L2.length*14+14+(hint?16:0);K.panel(x,y,w,h,{fill:'#fff8e0'});L2.forEach((l,i)=>K.text(l,x+7,y+7+i*14,{size:16,color:'#4a2e1e'}));if(hint)K.text(hint,x+w-8,y+h-19,{size:16,align:'r',color:'#3f7a35'});return h}
 /* ---------- écran titre ---------- */
 let TBG=null,LOGO=null;
 function genTitleBg(){K.seed(31);TBG=mkc(480,270,x=>{const {r,e,d}=pr(x);
@@ -543,7 +543,7 @@ function drawScenePanel(){K.panel(1,24,154,118,{fill:'#7a5a40',border:'#5e3a26'}
  const ox=4,oy=27;
  if(ev){const nm=L(EVS[ev.type]),t=fmtT(Math.ceil(ev.dur-ev.t)),w=K.textW(nm+' '+t)+12;chip(ox+3,oy+9,w,18,'#3a5a2a');K.text(nm+' '+t,ox+9,oy+10,{size:16,color:'#d8ffb0'})}
  let say=null;if(G.tut<6&&!tutHide)say=L(SEG[G.tut][0]);else if(aunt.sayT>0)say=L(aunt.say);else if(G.tut<6&&tutHide){chip(ox+3,oy+3,20,18,'#e8a030');K.text('?',ox+13,oy+4,{size:16,align:'c'})}
- if(say){const hint=G.tut<6&&!tutHide&&(G.tut===0||G.tut===5)?K.tr('Touche pour continuer','Tap to continue'):null;bubble(say,ox+2,oy+2,144,hint)}
+ if(say){const hint=G.tut<6&&!tutHide&&(G.tut===0||G.tut===5)?K.tr('Touche : suite','Tap to continue'):null;bubble(say,ox+2,oy+2,144,hint)}
  const dd=DEC.findIndex((d,i)=>G.dec[i]&&inP(ox+DS[i].x-DSP[i].width/2,oy+(DS[i].h?7:DS[i].y-DSP[i].height),DSP[i].width,DSP[i].height));if(dd>=0)tipTxt=L(DEC[dd].n)+'\n'+L(DEC[dd].d);
  if(inP(ox+aunt.x-9,oy+aunt.y-25,18,26))tipTxt=K.tr('Tante Balsamine : touche-moi !','Aunt Balsamine: tap me!');
  if(sceneBird&&sceneBird.st==='sit'&&inP(ox+sceneBird.x-3,oy+sceneBird.y-3,18,14))tipTxt=K.tr('Touche l\'oiseau !','Tap the bird!')}
@@ -573,11 +573,11 @@ function drawLeft(){const c=K.ctx;K.panel(1,142,154,126,{fill:'#fff1d0'});
  for(let l=1;l<=8;l++){const x=12+((l-1)%4)*34,y=173+((l-1)/4|0)*27,d=G.disc[code(G.sel,l)];K.draw(d?SPR[G.sel][l]:SIL[G.sel][l],x,y);if(d===undefined){}
   if(inP(x,y,28,27))tipTxt=d?nameOf(code(G.sel,l)):'???'}
  const en=G.en>=1;const lab=en?K.tr('Semer','Sow'):(G.freeCd>0?K.tr('Dans ','In ')+Math.ceil(G.freeCd)+'s':K.tr('Gratuit','Free'));
- const dis=!en&&G.freeCd>0;if(bt('sow','',6,232,88,30,{color:dis?undefined:'#4fa83a',dark:'#2f6f2f',disabled:dis}))sow();
- icon('drop',12,242);K.text(lab,28,239,{size:16,color:dis?'#d8ccb8':'#fff',shadow:'#2f6f2f'});if(en)K.text('x2',74,239,{size:16,color:'#d8ffb0',shadow:'#2f6f2f'});
- tip(K.tr('Semer : 1 énergie = 2 graines\n(Espace) Sans énergie : 1 graine gratuite / 20 s','Sow: 1 energy = 2 seeds\n(Space) No energy: 1 free seed / 20 s'),6,232,88,30);
- if(bt('sell','',98,232,52,30,{color:sellMode?'#d9573f':'#b89a6a',dark:sellMode?'#8a2a1a':'#7a5a3a'})){sellMode=!sellMode;sel=-1}
- K.text(K.tr('Vendre','Sell'),124,239,{size:16,align:'c',color:'#fff',shadow:sellMode?'#8a2a1a':'#7a5a3a'});tip(K.tr('Mode vente : touche une plante pour la vendre','Sell mode: tap a plant to sell it'),98,232,52,30)}
+ const dis=!en&&G.freeCd>0;if(bt('sow','',6,232,84,30,{color:dis?undefined:'#4fa83a',dark:'#2f6f2f',disabled:dis}))sow();
+ icon('drop',9,242);K.text(lab,22,239,{size:16,color:dis?'#d8ccb8':'#fff',shadow:'#2f6f2f'});if(en)K.text('x2',22+K.textW(lab)+5,239,{size:16,color:'#d8ffb0',shadow:'#2f6f2f'});
+ tip(K.tr('Semer : 1 énergie = 2 graines\n(Espace) Sans énergie : 1 graine gratuite / 20 s','Sow: 1 energy = 2 seeds\n(Space) No energy: 1 free seed / 20 s'),6,232,84,30);
+ if(bt('sell','',94,232,56,30,{color:sellMode?'#d9573f':'#b89a6a',dark:sellMode?'#8a2a1a':'#7a5a3a'})){sellMode=!sellMode;sel=-1}
+ K.text(K.tr('Vendre','Sell'),122,239,{size:16,align:'c',color:'#fff',shadow:sellMode?'#8a2a1a':'#7a5a3a'});tip(K.tr('Mode vente : touche une plante pour la vendre','Sell mode: tap a plant to sell it'),94,232,56,30)}
 function drawRight(){const c=K.ctx;
  for(let i=0;i<3;i++){const o=G.ord[i],x=346,y=27+i*52,w=130;if(!o)continue;const ok=canDeliver(o);const off=o.new>0?Math.round(o.new*40):0;
   K.panel(x+off,y,w,49,{fill:ok?'#e4f4c8':'#fff1d0'});if(off)continue;
@@ -591,7 +591,7 @@ function drawRight(){const c=K.ctx;
   if(bt('dl'+i,'',x+w-60,y+31,54,15,{color:ok?'#4fa83a':undefined,dark:'#2f6f2f',disabled:!ok})||(ok&&!blocked&&rowClick(x,y,w-22,49)))deliver(i);K.text(K.tr('Livrer','Give'),x+w-33,y+30,{size:16,align:'c',color:ok?'#fff':'#d8ccb8',shadow:ok?'#2f6f2f':'#7d7062'});
   tip(K.tr('Récompense : ','Reward: ')+cc+' '+K.tr('pièces','coins')+' +'+o.xp+' xp',x+6,y+31,50,15)}
  const sdis=false;if(bt('ad1','',346,183,130,24,{color:'#e8a030',dark:'#a8661a'})){K.ads.rewarded('seeds').then(ok=>{if(ok){const k=placeSeeds(5,G.sel);if(k<5)G.coins+=(5-k)*10;toast(K.tr('5 graines bonus !','5 bonus seeds!'),'#9fe86a')}})}
- icon('play',351,190);K.text(K.tr('5 graines bonus','5 bonus seeds'),368,187,{size:16,color:'#fff',shadow:'#a8661a'});tip(K.tr('Regarde une pub : 5 graines offertes','Watch an ad: 5 free seeds'),346,183,130,24);
+ icon('play',351,190);K.text(K.tr('+5 graines','+5 seeds'),368,187,{size:16,color:'#fff',shadow:'#a8661a'});tip(K.tr('Regarde une pub : 5 graines offertes','Watch an ad: 5 free seeds'),346,183,130,24);
  const full=G.en>=maxE();if(bt('ad2','',346,210,130,24,{color:full?undefined:'#e8a030',dark:'#a8661a',disabled:full})){K.ads.rewarded('energy').then(ok=>{if(ok){G.en=maxE();toast(K.tr('Énergie pleine !','Energy full!'),'#9ad8f0');K.sfx.good()}})}
  icon('play',351,217);K.text(K.tr('Énergie pleine','Full energy'),368,214,{size:16,color:full?'#d8ccb8':'#fff',shadow:'#a8661a'});tip(K.tr('Regarde une pub : énergie au maximum','Watch an ad: refill energy'),346,210,130,24);
  if(orderCd>0)orderCd-=K.dt}
@@ -633,7 +633,7 @@ function drawModal(){if(!modal)return;const m=modal,c=K.ctx;m.t+=K.dt;const p=Ma
  else if(m.type==='deco'){const n=Math.ceil(DEC.length/5);m.pg=m.pg%n;pager(x,y,W,n);
   for(let r=0;r<5;r++){const i=m.pg*5+r;if(i>=DEC.length)break;const d=DEC[i],ry=by+r*38-0,own=G.dec[i],lock=G.lv<d.lv,aff=G.coins>=d.c;
    K.panel(bx,ry,416,36,{fill:own?'#e0f2c4':lock?'#e8e0d0':'#fff8e8'});const sp=DSP[i];K.draw(sp,bx+20-sp.width/2|0,ry+18-sp.height/2|0,{alpha:lock?.5:1});
-   K.text(L(d.n),bx+44,ry+3,{size:16,color:lock?'#8a7a68':'#4a2e1e'});K.text(L(d.d),bx+44,ry+18,{size:16,color:lock?'#a89a86':'#3f7a35'});
+   K.text(L(d.n),bx+44,ry+4,{size:16,color:lock?'#8a7a68':'#4a2e1e'});K.text(L(d.d),bx+44,ry+19,{size:16,color:lock?'#a89a86':'#3f7a35'});
    if(own){icon('check',bx+356,ry+13);K.text(K.tr('Placé','Placed'),bx+372,ry+9,{size:16,color:'#3f7a35'})}
    else if(lock){icon('lock',bx+340,ry+13);K.text(K.tr('Niv ','Lv ')+d.lv,bx+356,ry+9,{size:16,color:'#8a7a68'})}
    else{icon('coin',bx+296,ry+13);K.text(String(d.c),bx+310,ry+9,{size:16,color:aff?'#6a4a1a':'#c8493a'});if(K.button('bd'+i,K.tr('Acheter','Buy'),bx+346,ry+6,66,24,{disabled:!aff}))buyDec(i)}
@@ -652,9 +652,9 @@ function drawModal(){if(!modal)return;const m=modal,c=K.ctx;m.t+=K.dt;const p=Ma
   for(let r=0;r<5;r++){const i=m.pg*5+r;if(i>QD.length)break;const ry=by+r*38;
    if(i===QD.length){K.panel(bx,ry,416,36,{fill:'#ece4d4'});icon('lock',bx+16,ry+12);K.text(K.tr('Bientôt : de nouveaux défis !','Coming soon: new goals!'),bx+44,ry+10,{size:16,color:'#8a7a68'});continue}
    const q=QD[i],v=Math.min(q[1],q[2]()),done=G.qc[i],ok=qOK(i);
-   K.panel(bx,ry,416,36,{fill:done?'#e0f2c4':ok?'#fff0b0':'#fff8e8'});K.text(L(q[0]),bx+8,ry+3,{size:16,color:'#4a2e1e'});
-   c.fillStyle='#8a6a4a';c.fillRect(bx+8,ry+20,150,14);c.fillStyle='#f4e4c0';c.fillRect(bx+9,ry+21,148,12);c.fillStyle=done?'#6fae4a':'#4aa8e0';c.fillRect(bx+9,ry+21,Math.round(148*v/q[1]),12);
-   K.text(v+'/'+q[1],bx+84,ry+19,{size:16,align:'c',color:'#fff',outline:'#2b1a1a'});
+   K.panel(bx,ry,416,36,{fill:done?'#e0f2c4':ok?'#fff0b0':'#fff8e8'});K.text(L(q[0]),bx+8,ry+4,{size:16,color:'#4a2e1e'});
+   c.fillStyle='#8a6a4a';c.fillRect(bx+8,ry+22,100,10);c.fillStyle='#f4e4c0';c.fillRect(bx+9,ry+23,98,8);c.fillStyle=done?'#6fae4a':'#4aa8e0';c.fillRect(bx+9,ry+23,Math.round(98*v/q[1]),8);
+   K.text(v+'/'+q[1],bx+114,ry+19,{size:16,color:'#6a4a2a'});
    let rx=bx+190;const R=q[3];if(R.c){icon('coin',rx,ry+13);K.text(String(R.c),rx+12,ry+9,{size:16,color:'#6a4a1a'});rx+=14+K.textW(String(R.c))+8}
    if(R.e){icon('drop',rx,ry+13);K.text('+'+R.e,rx+12,ry+9,{size:16,color:'#2f78b0'});rx+=14+K.textW('+'+R.e)+8}
    if(R.s){icon('seed',rx,ry+13);K.text('+'+R.s,rx+8,ry+9,{size:16,color:'#6a3a1a'})}
@@ -662,8 +662,8 @@ function drawModal(){if(!modal)return;const m=modal,c=K.ctx;m.t+=K.dt;const p=Ma
  else if(m.type==='gift'){const d=m.data;const ga=giftAvail();
   const yk=dayKey(new Date(Date.now()-864e5)),next=((G.gift.last===yk?G.gift.streak:0)%7)+1,today=((G.gift.streak-1)%7)+1;
   for(let i=1;i<=7;i++){const tx=x+14+(i-1)*38,ty=y+34,pas=ga?i<next:i<=today;
-   K.panel(tx,ty,34,40,{fill:pas?'#e0f2c4':(ga&&i===next)?'#fff0a0':'#fff8e8'});K.text(String(i),tx+17,ty+3,{size:16,align:'c',color:'#8a5a3a'});icon(i===7?'drop':'coin',tx+12,ty+23);if(pas)icon('check',tx+22,ty+25)}
-  if(d.done){K.para(K.tr('Cadeau reçu : '+d.coins+' pièces et des graines !','Gift received: '+d.coins+' coins and seeds!'),x+20,y+84,260,{size:16,lh:14,color:'#3f7a35'})}
+   K.panel(tx,ty,34,40,{fill:pas?'#e0f2c4':(ga&&i===next)?'#fff0a0':'#fff8e8'});K.text(String(i),tx+17,ty+5,{size:16,align:'c',color:'#8a5a3a'});icon(i===7?'drop':'coin',tx+12,ty+25);if(pas)icon('check',tx+22,ty+27)}
+  if(d.done){K.para(K.tr('Cadeau reçu : '+d.coins+' pièces + graines !','Gift received: '+d.coins+' coins + seeds!'),x+20,y+84,260,{size:16,lh:14,color:'#3f7a35'})}
   else if(ga){K.para(K.tr('Chaque jour de connexion, le cadeau grandit : pièces, graines et énergie. C\'est gratuit !','Each day the gift grows: coins, seeds and energy. It\'s free!'),x+20,y+84,260,{size:16,lh:14,color:'#4a2e1e'});
    if(K.button('gc',K.tr('Récupérer','Collect'),x+90,y+128,120,30,{color:'#e8a030',dark:'#a8661a'})){const dd=claimGift();m.data={done:dd,coins:50*dd}}}
   else K.para(K.tr('Reviens demain pour un nouveau cadeau !','Come back tomorrow for a new gift!'),x+20,y+90,260,{size:16,lh:14,color:'#4a2e1e'});
@@ -688,10 +688,10 @@ let lastMove=0,lpx=0,lpy=0,giftShown=false;
 function titleUI(){const c=K.ctx;blocked=!!modal;
  if(!blocked)K.muteButton(448,6);
  if(K.button('lang',K.lang.toUpperCase(),6,6,34,18,{color:'#5aa7c9',dark:'#2f6f90',disabled:blocked})){K.lang=K.lang==='fr'?'en':'fr';LOGO=null}
- const pl=K.button('play',K.tr('Jouer','Play'),180,190,120,34,{size:24,disabled:blocked,color:'#4fa83a',dark:'#2f6f2f'});
- const dis=discN();if(dis>1||G.lv>1){K.panel(150,222,180,22,{fill:'#fff1d0'});K.text(K.tr('Niv ','Lv ')+G.lv+'  ·  '+dis+'/64 '+K.tr('plantes','plants'),240,225,{size:16,align:'c',color:'#4a2e1e'})}
- if(giftAvail()&&G.tut>=6)K.text(K.tr('Cadeau du jour disponible !','Daily gift available!'),240,247,{size:16,align:'c',color:'#ffe27a',outline:'#2b1a1a'});
- if(K.button('rs',K.tr('Effacer la sauvegarde','Erase save'),4,250,172,16,{disabled:blocked,color:'#b0654a',dark:'#7a3a2a'}))openModal('reset');
+ const pl=K.button('play',K.tr('Jouer','Play'),180,188,120,34,{size:24,disabled:blocked,color:'#4fa83a',dark:'#2f6f2f'});
+ const dis=discN();if(dis>1||G.lv>1){K.panel(150,224,180,22,{fill:'#fff1d0'});K.text(K.tr('Niv ','Lv ')+G.lv+'  ·  '+dis+'/64 '+K.tr('plantes','plants'),240,227,{size:16,align:'c',color:'#4a2e1e'})}
+ if(giftAvail()&&G.tut>=6)K.text(K.tr('Cadeau du jour disponible !','Daily gift available!'),310,249,{size:16,align:'c',color:'#ffe27a',outline:'#2b1a1a'});
+ if(K.button('rs',K.tr('Effacer la sauvegarde','Erase save'),4,248,152,18,{disabled:blocked,color:'#b0654a',dark:'#7a3a2a'}))openModal('reset');
  if(pl||(!blocked&&K.keyPressed.Enter)){state='play';K.platform.gameplay(true);K.sfx.ambient('birds');K.sfx.pop()}}
 function drawToasts(){const base=GX+90;toasts.forEach((t,i)=>{const w=K.textW(t.s)+18,y=30+i*21-(t.t>2.2?Math.round((t.t-2.2)*30):0);K.panel(Math.round(base-w/2),y,w,20,{fill:'#fff8e0'});K.text(t.s,base,y+3,{size:16,align:'c',color:t.col==='#fff6e0'?'#4a2e1e':shadeTxt(t.col)})})}
 function shadeTxt(c){return c==='#ffe27a'?'#8a5a10':c==='#9fe86a'?'#2f6f2f':c==='#ff9a8a'?'#a8301a':c==='#9ad8f0'?'#1f5f8a':'#4a2e1e'}

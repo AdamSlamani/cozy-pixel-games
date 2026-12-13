@@ -723,10 +723,10 @@ function renderPlay(){
   icon('coin',350,8);T(K.fmt(S.coins),362,4,{color:'#fff6e0',outline:INK});
   K.muteButton(412,3);if(ibtn('pause','pause',444,3,28,18,{color:'#8a7a68',dark:'#5a4a3a'}))openModal('pause');
   // indice / client
-  K.panel(242,26,232,50,{border:PL.woodD});
+  K.panel(242,25,232,53,{border:PL.woodD});
   let ti=L.selT>=0&&L.T[L.selT]?L.selT:L.T.findIndex(t=>!t.found);if(ti<0)ti=0;const tt=L.T[ti];
   icon('bubble',248,32);
-  const lines=K.textLines(tt.clue,206,16);lines.slice(0,3).forEach((ln,k)=>T(ln,262,30+k*14,{color:'#5e3a26'}));
+  const lines=K.textLines(tt.clue,206,16);lines.slice(0,3).forEach((ln,k)=>T(ln,262,28+k*15,{color:'#5e3a26'}));
   // ligne mot en cours
   const w=L.sel.map(i=>L.letters[i]).join('').toUpperCase();
   if(w){const tw=w.length*17,x0=Math.round(CX-tw/2);for(let k=0;k<w.length;k++){R(INK,x0+k*17,80,16,20);R('#ffe36e',x0+k*17+1,81,14,18);T(w[k],x0+k*17+8,82,{align:'c',color:'#5e3a26'})}}
@@ -828,19 +828,19 @@ function drawModal(){
     if(mb('r2',tr('Non','No'),x+142,y+80,112,28,{color:PL.green}))closeModal();
   }else if(type==='gift'){
     const amt=(40+Math.min(60,Math.floor(doneCount()/3)*5))*(owns('cuckoo')?2:1);
-    p=mpanel(250,150,tr('Cadeau du jour','Daily gift'));const x=p.x,y=p.y;
+    p=mpanel(250,162,tr('Cadeau du jour','Daily gift'));const x=p.x,y=p.y;
     K.draw(ICONS.gift,x+125-15,y+28,{sx:3,sy:3});
-    T('+'+amt,x+125,y+76,{align:'c',size:24,color:'#3f7a35'});icon('coin',x+125+K.textW('+'+amt,24)/2+6,y+82);
-    T(tr('+ 1 lettre bonus. Gratuit !','+ 1 bonus letter. Free!'),x+125,y+100,{align:'c',color:'#5e3a26'});
-    if(mb('g1',tr('Ouvrir','Open'),x+60,y+116,130,28,{color:PL.gold,dark:'#b57a1a'})){S.gift=today();S.coins+=amt;S.stock.letters++;K.sfx.good();K.burst(240,135,20,{colors:['#ffe36e','#fff'],speed:60,up:40});saveNow();closeModal()}
+    T('+'+amt,x+125,y+72,{align:'c',size:24,color:'#3f7a35'});icon('coin',x+125+K.textW('+'+amt,24)/2+6,y+78);
+    T(tr('+ 1 lettre bonus. Gratuit !','+ 1 bonus letter. Free!'),x+125,y+102,{align:'c',color:'#5e3a26'});
+    if(mb('g1',tr('Ouvrir','Open'),x+60,y+126,130,28,{color:PL.gold,dark:'#b57a1a'})){S.gift=today();S.coins+=amt;S.stock.letters++;K.sfx.good();K.burst(240,135,20,{colors:['#ffe36e','#fff'],speed:60,up:40});saveNow();closeModal()}
   }else if(type==='info'){
-    p=mpanel(280,126,m.title);const x=p.x,y=p.y;K.para(m.text,x+20,y+30,240,{color:'#5e3a26'});
-    if(mb('i1','OK',x+90,y+92,100,26,{color:PL.green}))closeModal();
+    const nl=K.textLines(m.text,240,16).length;p=mpanel(280,78+nl*18,m.title);const x=p.x,y=p.y;K.para(m.text,x+20,y+30,240,{color:'#5e3a26'});
+    if(mb('i1','OK',x+90,y+36+nl*18+8,100,26,{color:PL.green}))closeModal();
   }else if(type==='soon'){
-    p=mpanel(290,150,tr('Bientôt !','Coming soon!'));const x=p.x,y=p.y;
+    const sn=tr('Tu as lu tous les rayons ! De nouveaux livres arrivent bientôt à la librairie.','You have read every shelf! New books are arriving soon at the shop.'),snl=K.textLines(sn,250,16).length;p=mpanel(290,100+snl*18+30-18,tr('Bientôt !','Coming soon!'));const x=p.x,y=p.y;
     K.draw(ICONS.book,x+145-14,y+28,{sx:2,sy:2});
     K.para(tr('Tu as lu tous les rayons ! De nouveaux livres arrivent bientôt à la librairie.','You have read every shelf! New books are arriving soon at the shop.'),x+20,y+62,250,{color:'#5e3a26'});
-    if(mb('o1','OK',x+95,y+118,100,26,{color:PL.green}))closeModal();
+    if(mb('o1','OK',x+95,y+62+snl*18+10,100,26,{color:PL.green}))closeModal();
   }
 }
 function nextLevel(){
@@ -866,13 +866,13 @@ function renderShop(){
   K.panel(100,4,280,26);T(tr('Objets de la librairie','Shop items'),240,10,{align:'c',color:'#8a3f2a'});
   icon('coin',400,10);T(K.fmt(S.coins),412,8,{color:'#fff6e0',outline:INK});K.muteButton(452,6);
   ITEMDEFS.forEach((d,i)=>{
-    const x=7+(i%4)*118,y=38+Math.floor(i/4)*62,w=112,h=58,own=owns(d.id),hv=hov(x,y,w,h)&&!modal;
+    const x=7+(i%4)*118,y=34+Math.floor(i/4)*64,w=112,h=60,own=owns(d.id),hv=hov(x,y,w,h)&&!modal;
     K.panel(x,y-(hv?1:0),w,h,{fill:own?'#d4ecb8':PL.cream,border:own?PL.greenD:PL.woodD});
-    const sp=ITEMS[d.sp],sc=sp.height>30?.5:1;
-    if(sp.height>30)K.draw(sp,x+((w-sp.width/2)>>1),y+4,{sx:.5,sy:.5});else K.draw(sp,x+((w-sp.width)>>1),y+(sp.height>=26?2:4+((30-sp.height)>>1)));
-    T(d.n[K.lang==='fr'?0:1],x+w/2,y+31,{align:'c',color:'#5e3a26'});
-    if(own){icon('check',x+w/2-20,y+45);T(tr('Posé','Placed'),x+w/2-8,y+43,{color:'#3f7a35'})}
-    else{icon('coin',x+w/2-K.textW(String(d.cost),16)/2-8,y+46);T(String(d.cost),x+w/2-K.textW(String(d.cost),16)/2+4,y+43,{color:S.coins>=d.cost?'#3f7a35':'#8f2f2f'})}
+    const sp=ITEMS[d.sp];
+    if(sp.height>30)K.draw(sp,x+((w-sp.width/2)>>1),y+3,{sx:.5,sy:.5});else K.draw(sp,x+((w-sp.width)>>1),y+(sp.height>=26?1:3+((30-sp.height)>>1)));
+    T(d.n[K.lang==='fr'?0:1],x+w/2,y+30,{align:'c',color:'#5e3a26'});
+    if(own){icon('check',x+w/2-20,y+47);T(tr('Posé','Placed'),x+w/2-8,y+44,{color:'#3f7a35'})}
+    else{icon('coin',x+w/2-K.textW(String(d.cost),16)/2-8,y+47);T(String(d.cost),x+w/2-K.textW(String(d.cost),16)/2+4,y+44,{color:S.coins>=d.cost?'#3f7a35':'#8f2f2f'})}
     if(K.ptr.clicked&&hv){K.ptr.clicked=false;shopSel=i;K.sfx.click()}
     if(shopSel===i){R('#f2b630',x-1,y-1,w+2,2);R('#f2b630',x-1,y+h-1,w+2,2)}
   });
@@ -886,16 +886,16 @@ function renderQuests(){
   K.draw(hubBgC,0,0);drawRain(0,0,480,270,.2,20);
   if(ibtn('back','back',6,4,28,24,{color:PL.blue,dark:'#2f5f8a'}))go('hub');
   K.panel(100,4,280,26);T(tr('Objectifs','Goals'),240,10,{align:'c',color:'#8a3f2a'});icon('coin',400,10);T(K.fmt(S.coins),412,8,{color:'#fff6e0',outline:INK});K.muteButton(452,6);
-  const per=6,pages=Math.ceil(QUESTS.length/per);
+  const per=5,pages=Math.ceil(QUESTS.length/per);
   QUESTS.slice(pgQ*per,pgQ*per+per).forEach((q,i)=>{
-    const x=14,y=36+i*34,w=452,h=31,v=Math.min(q.g,q.v()),done=qDone(q),cl=!!S.q[q.id];
+    const x=14,y=34+i*40,w=452,h=37,v=Math.min(q.g,q.v()),done=qDone(q),cl=!!S.q[q.id];
     K.panel(x,y,w,h,{fill:cl?'#d4ecb8':PL.cream,border:cl?PL.greenD:PL.woodD});
-    T(q.n[K.lang==='fr'?0:1],x+8,y+3,{color:'#5e3a26'});T(q.d[K.lang==='fr'?0:1],x+8,y+16,{color:'#8a7a68'});
-    R(INK,x+250,y+7,90,17);R('#e8cf9c',x+251,y+8,88,15);R(done?'#6fae4a':'#f2b630',x+251,y+8,Math.round(88*v/q.g),15);
-    T(K.fmt(v)+'/'+K.fmt(q.g),x+295,y+9,{align:'c',color:'#2b1a1a'});
-    if(cl){icon('check',x+w-60,y+10)}
-    else if(btn('q'+q.id,'+'+q.r,x+w-82,y+4,76,23,{color:PL.gold,dark:'#b57a1a',disabled:!done})){S.coins+=q.r;S.q[q.id]=1;K.sfx.coin();K.burst(x+w-44,y+14,10,{colors:['#ffe36e','#fff'],speed:40});saveNow()}
-    if(!cl)icon('coin',x+w-82+(done?0:0)+60,y+9);
+    T(q.n[K.lang==='fr'?0:1],x+8,y+3,{color:'#5e3a26'});T(q.d[K.lang==='fr'?0:1],x+8,y+18,{color:'#8a7a68'});
+    R(INK,x+250,y+10,90,17);R('#e8cf9c',x+251,y+11,88,15);R(done?'#6fae4a':'#f2b630',x+251,y+11,Math.round(88*v/q.g),15);
+    T(K.fmt(v)+'/'+K.fmt(q.g),x+295,y+12,{align:'c',color:'#2b1a1a'});
+    if(cl){icon('check',x+w-60,y+13)}
+    else if(btn('q'+q.id,'+'+q.r,x+w-82,y+7,76,23,{color:PL.gold,dark:'#b57a1a',disabled:!done})){S.coins+=q.r;S.q[q.id]=1;K.sfx.coin();K.burst(x+w-44,y+14,10,{colors:['#ffe36e','#fff'],speed:40});saveNow()}
+    if(!cl)icon('coin',x+w-82+(done?0:0)+60,y+12);
   });
   if(pgQ>0&&ibtn('pq','back',150,240,40,24,{color:PL.blue,dark:'#2f5f8a'}))pgQ--;
   if(pgQ<pages-1&&ibtn('nq','fwd',290,240,40,24,{color:PL.blue,dark:'#2f5f8a'}))pgQ++;
@@ -943,7 +943,7 @@ function renderDict(){
   const w=dictWord.toUpperCase();for(let k=0;k<7;k++){const x=22+k*20;R(INK,x,46,18,24);R(w[k]?'#fff1d0':'#d8c8a0',x+1,47,16,22);if(w[k])T(w[k],x+9,50,{align:'c',color:'#3a2418'})}
   if(w.length&&Math.floor(K.t*2)%2)R(INK,22+Math.min(w.length,6)*20+(w.length<7?0:18),70,w.length<7?18:0,2);
   if(dictWord.length>=2){const ok=D.valid.has(dictWord);T(ok?tr('Mot valide !','Valid word!'):dictWord.length<3?tr('Trop court (3 lettres min.)','Too short (min. 3)'):tr('Inconnu dans le dico','Not in the dictionary'),22,76,{color:ok?'#3f7a35':'#8f2f2f'});
-    if(ok&&D.clue[dictWord])T(D.clue[dictWord].slice(0,28),150,76,{color:'#8a7a68'})}
+    if(ok&&D.clue[dictWord]){const vx=22+K.textW(tr('Mot valide !','Valid word!'),16)+12;let cl=D.clue[dictWord];while(cl.length>1&&K.textW(cl,16)>336-vx)cl=cl.slice(0,-1);T(cl,vx,76,{color:'#8a7a68'})}}
   else T(tr('Tape un mot pour le vérifier','Type a word to check it'),22,76,{color:'#8a7a68'});
   const rows=['ABCDEFGHIJ','KLMNOPQRST','UVWXYZ'];
   rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){if(btn('k'+r[i],r[i],14+i*33,106+j*30,31,26,{color:'#8a5a3a',dark:'#5e3a26'})&&dictWord.length<7)dictWord+=r[i].toLowerCase()}});
@@ -951,8 +951,8 @@ function renderDict(){
   K.panel(352,38,122,222,{fill:'#e8d8b4'});T(tr('Derniers mots','Latest words'),413,42,{align:'c',color:'#8a3f2a'});
   S.recent.slice(0,12).forEach((w,i)=>T(w.toUpperCase(),360+(i%2)*60,60+Math.floor(i/2)*16,{color:'#3a2418'}));
   T(tr('Mots trouvés : ','Words found: ')+S.st.words,14,196,{color:'#fff6e0',outline:INK});
-  T(tr('Bonus : ','Bonus: ')+S.st.bonus,14,210,{color:'#fff6e0',outline:INK});
-  T(tr('Clavier ou boutons : lettres A-Z','Keyboard or buttons: letters A-Z'),14,224,{color:'#e8dcc4',outline:INK});
+  T(tr('Bonus : ','Bonus: ')+S.st.bonus,14,212,{color:'#fff6e0',outline:INK});
+  T(tr('Clavier ou boutons : lettres A-Z','Keyboard or buttons: letters A-Z'),14,228,{color:'#e8dcc4',outline:INK});
 }
 /* ===== BOOT ===== */
 function update(dt){

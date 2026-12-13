@@ -840,9 +840,9 @@ function drawPanels(dt) {
 }
 function upState(k) { const u = UPS[k], l = up(k); if (l >= u.max) return 'max'; if (fameLv(G.fame) < u.req[l]) return 'lock'; return G.coins >= u.cost[l] ? 'ok' : 'poor'; }
 function drawShop() {
-  const x0 = 20, y0 = 20, w = 440, h = 222, c = K.ctx; frame(x0, y0, w, h, T('Atelier du gardien', 'Keeper\'s workshop'), 'hammer');
+  const x0 = 20, y0 = 10, w = 440, h = 248, c = K.ctx; frame(x0, y0, w, h, T('Atelier du gardien', 'Keeper\'s workshop'), 'hammer');
   K.text(K.fmt(G.coins), x0 + w - 36 - K.textW(K.fmt(G.coins)), y0 + 5, { color: '#ffe27a', shadow: PL.woodD }); ico('coin', x0 + w - 32, y0 + 8);
-  for (let t = 0; t < 3; t++) { if (K.button('tab' + t, T(TABS[t][0], TABS[t][1]), x0 + 8 + t * 68, y0 + 26, 66, 18, ST.tab === t ? { color: PL.green } : { color: '#b57c4e', dark: '#5e3a26' })) { ST.tab = t; ST.selUp = UP_ORDER.filter(k => UPS[k].tab === t)[0]; K.sfx.pop(); } }
+  let tabX = x0 + 8; for (let t = 0; t < 3; t++) { const tabW = Math.max(66, K.textW(T(TABS[t][0], TABS[t][1])) + 14), tx0 = tabX; tabX += tabW + 2; if (K.button('tab' + t, T(TABS[t][0], TABS[t][1]), tx0, y0 + 26, tabW, 18, ST.tab === t ? { color: PL.green } : { color: '#b57c4e', dark: '#5e3a26' })) { ST.tab = t; ST.selUp = UP_ORDER.filter(k => UPS[k].tab === t)[0]; K.sfx.pop(); } }
   const list = UP_ORDER.filter(k => UPS[k].tab === ST.tab); if (!list.includes(ST.selUp)) ST.selUp = list[0];
   list.forEach((k, i) => {
     const u = UPS[k], y = y0 + 48 + i * 28, st = upState(k), sel = ST.selUp === k, l = up(k);
@@ -855,7 +855,7 @@ function drawShop() {
   });
   // détail
   const u = UPS[ST.selUp], l = up(ST.selUp), st = upState(ST.selUp), dx = x0 + 200, dw = w - 208;
-  c.fillStyle = INK; c.fillRect(dx - 1, y0 + 47, dw + 2, 168); c.fillStyle = '#f6e4b8'; c.fillRect(dx, y0 + 48, dw, 166);
+  c.fillStyle = INK; c.fillRect(dx - 1, y0 + 47, dw + 2, 194); c.fillStyle = '#f6e4b8'; c.fillRect(dx, y0 + 48, dw, 192);
   c.fillStyle = INK; c.fillRect(dx + 7, y0 + 54, 50, 56); c.fillStyle = '#9fd3e6'; c.fillRect(dx + 8, y0 + 55, 48, 54); c.fillStyle = '#bfe6f2'; c.fillRect(dx + 8, y0 + 55, 48, 20);
   if (ST.selUp === 'floors') { const tw = TOWER[Math.min(7, D.floors + (l < u.max ? 1 : 0))]; c.save(); c.beginPath(); c.rect(dx + 8, y0 + 55, 48, 54); c.clip(); c.drawImage(tw, 0, tw.topY - 44, 40, 66, dx + 12, y0 + 55, 40, 66); c.restore(); }
   else { const ic = IC[u.icon]; K.draw(ic, dx + 32 - ic.width * 1.5, y0 + 82 - ic.height * 1.5, { sx: 3, sy: 3 }); }
@@ -863,10 +863,10 @@ function drawShop() {
   const nxt = l < u.max ? u.eff(l + 1) : ''; K.para(T(u.fr_d, u.en_d), dx + 8, y0 + 114, dw - 16, { color: PL.ink, size: 16, lh: 13 });
   const ey = y0 + 114 + K.textLines(T(u.fr_d, u.en_d), dw - 16, 16).length * 13 + 3; const cur = T('Actuel : ', 'Now: ') + (l ? u.eff(l) : T('rien', 'nothing')); const hh = K.para(cur, dx + 8, ey, dw - 16, { color: '#6a5a48', lh: 13 });
   if (nxt) K.para(T('Suivant : ', 'Next: ') + nxt, dx + 8, ey + hh, dw - 16, { color: '#3f7a35', lh: 13 });
-  const by = y0 + 196;
+  const by = y0 + 218;
   if (st === 'max') { ico('check', dx + 8, by + 6); K.text(T('Niveau maximum', 'Max level'), dx + 24, by + 3, { color: '#3f7a35' }); }
-  else { ico('coin', dx + 8, by + 5); K.text(String(u.cost[l]), dx + 20, by + 3, { color: st === 'poor' ? '#b8402f' : PL.ink });
-    if (st === 'lock') { ico('lock', dx + 70, by + 3); K.text(T('Renommée niv. ' + u.req[l], 'Fame lv. ' + u.req[l]), dx + 84, by + 3, { color: '#b8402f' }); }
+  else { ico('coin', dx + 8, by + 5); K.text(String(u.cost[l]), dx + 23, by + 3, { color: st === 'poor' ? '#b8402f' : PL.ink });
+    if (st === 'lock') { const lx = dx + 30 + K.textW(String(u.cost[l])); ico('lock', lx, by + 3); K.text(T('Renommée niv. ' + u.req[l], 'Fame lv. ' + u.req[l]), lx + 14, by + 3, { color: '#b8402f' }); }
     else if (K.button('buy', T('Acheter', 'Buy'), dx + dw - 84, by - 1, 78, 20, st === 'ok' ? {} : { disabled: true })) buyUp(ST.selUp); }
   ST.canBuy = UP_ORDER.some(k => upState(k) === 'ok');
   return [x0, y0, w, h];
@@ -894,16 +894,16 @@ function drawQuests() {
   const x0 = 20, y0 = 20, w = 440, h = 222, c = K.ctx; frame(x0, y0, w, h, T('Objectifs du gardien', 'Keeper\'s goals'), 'scroll');
   const done = Object.keys(G.qd).length, order = QUESTS.map((q, i) => i).sort((a, b) => (G.qd[a] ? 1 : 0) - (G.qd[b] ? 1 : 0) || a - b);
   const info = done + '/' + QUESTS.length + T(' accomplis', ' done'); K.text(info, x0 + w - 36 - K.textW(info), y0 + 5, { color: '#ffe27a', shadow: PL.woodD });
-  order.push(-1); const rh = 36, vis = 5, ly = y0 + 26; const maxS = Math.max(0, order.length - vis); ST.qs = clamp(ST.qs - K.ptr.wheel, 0, maxS);
+  order.push(-1); const rh = 38, vis = 5, ly = y0 + 26; const maxS = Math.max(0, order.length - vis); ST.qs = clamp(ST.qs - K.ptr.wheel, 0, maxS);
   if (K.hit(K.ptr.x, K.ptr.y, x0, ly, w - 24, vis * rh) && K.ptr.down && ST.dragY != null) { ST.qs = clamp(ST.qs - (K.ptr.y - ST.dragY) / rh, 0, maxS); } ST.dragY = K.hit(K.ptr.x, K.ptr.y, x0, ly, w - 24, vis * rh) && K.ptr.down ? K.ptr.y : null;
   const s0 = Math.floor(ST.qs);
   for (let r = 0; r <= vis; r++) {
     const qi = order[s0 + r]; if (qi == null) break; if (qi === -1) { const y = ly + Math.round((r - (ST.qs - s0)) * rh); c.fillStyle = INK; c.fillRect(x0 + 9, y, w - 38, rh - 3); c.fillStyle = '#d6e8f0'; c.fillRect(x0 + 10, y + 1, w - 40, rh - 5); ico('sun', x0 + 14, y + 10); K.text(T('Bientôt...', 'Coming soon...'), x0 + 34, y + 2, { color: PL.ink, bold: true }); K.text(T('De nouvelles côtes, des tempêtes et des bateaux inédits.', 'New coasts, storms and brand-new boats.'), x0 + 34, y + 14, { color: '#4a6478' }); continue; } const q = QUESTS[qi], y = ly + Math.round((r - (ST.qs - s0)) * rh); if (y < ly - 2 || y + rh > ly + vis * rh + 2) continue; const dn = !!G.qd[qi], v = Math.min(q.goal, q.val());
     c.fillStyle = INK; c.fillRect(x0 + 9, y, w - 38, rh - 3); c.fillStyle = dn ? '#d8c8a0' : '#f6e4b8'; c.fillRect(x0 + 10, y + 1, w - 40, rh - 5);
     if (dn) K.draw(IC.check, x0 + 16, y + 11); else ico('scroll', x0 + 14, y + 10);
-    K.text(T(q.fr, q.en), x0 + 34, y + 2, { color: dn ? '#8a7a68' : PL.ink, bold: !dn }); K.text(T(q.d[0], q.d[1]), x0 + 34, y + 14, { color: dn ? '#9a8a78' : '#5a4a3a' });
-    const rw = '+' + q.coins; K.text(rw, x0 + w - 66 - K.textW(rw), y + 2, { color: dn ? '#9a8a78' : '#9a6a10' }); ico('coin', x0 + w - 62, y + 5);
-    if (!dn) { bar(x0 + 34, y + 29, 280, 3, v / q.goal, '#6fae4a', '#cdb890'); K.text(K.fmt(v) + '/' + q.goal, x0 + w - 66 - K.textW(K.fmt(v) + '/' + q.goal), y + 15, { color: '#6a5a48' }); }
+    K.text(T(q.fr, q.en), x0 + 34, y + 3, { color: dn ? '#8a7a68' : PL.ink, bold: !dn }); K.text(T(q.d[0], q.d[1]), x0 + 34, y + 15, { color: dn ? '#9a8a78' : '#5a4a3a' });
+    const rw = '+' + q.coins; K.text(rw, x0 + w - 66 - K.textW(rw), y + 3, { color: dn ? '#9a8a78' : '#9a6a10' }); ico('coin', x0 + w - 62, y + 6);
+    if (!dn) { bar(x0 + 34, y + 31, 280, 3, v / q.goal, '#6fae4a', '#cdb890'); K.text(K.fmt(v) + '/' + q.goal, x0 + w - 66 - K.textW(K.fmt(v) + '/' + q.goal), y + 17, { color: '#6a5a48' }); }
   }
   const sx = x0 + w - 22; c.fillStyle = INK; c.fillRect(sx - 1, ly, 12, vis * rh - 3); c.fillStyle = '#cdb890'; c.fillRect(sx, ly + 1, 10, vis * rh - 5); const th = Math.max(14, (vis * rh - 5) * vis / order.length); c.fillStyle = PL.wood; c.fillRect(sx + 1, ly + 1 + Math.round((vis * rh - 5 - th) * (maxS ? ST.qs / maxS : 0)), 8, Math.round(th));
   return [x0, y0, w, h];
@@ -954,13 +954,13 @@ function drawBanners(dt) {
 function drawDialog(dt) {
   if (!dlg && dlgQ.length && !ST.panel && !ST.modal && !bann.length) { dlg = { t: dlgQ.shift().t, a: 0 }; K.sfx.tone(520, 0.08, { vol: 0.05, type: 'triangle' }); }
   if (!dlg) return; dlg.a += dt; const life = 9, e = clamp(Math.min(dlg.a / 0.3, (life - dlg.a) / 0.3), 0, 1); if (dlg.a > life) { dlg = null; return; }
-  const c = K.ctx, x = 150, w = 326, lines = K.textLines(dlg.t, w - 62, 16), h = Math.max(40, 24 + lines.length * 13), y = Math.round(BAR_Y - 5 - h + (1 - e) * 30);
-  c.globalAlpha = e; K.panel(x, y, w, h, { fill: '#fff8e0' }); K.draw(ONDINE, x + 8, y + h / 2 - ONDINE.height / 2 - 1, { sx: 2, sy: 2 }); K.text('Tante Ondine', x + 48, y + 5, { color: '#a8402f', bold: true }); lines.forEach((l, i) => K.text(l, x + 48, y + 17 + i * 13, { color: PL.ink })); c.globalAlpha = 1;
+  const c = K.ctx, x = 150, w = 326, lines = K.textLines(dlg.t, w - 62, 16), h = Math.max(40, 26 + lines.length * 14), y = Math.round(BAR_Y - 5 - h + (1 - e) * 30);
+  c.globalAlpha = e; K.panel(x, y, w, h, { fill: '#fff8e0' }); K.draw(ONDINE, x + 8, y + h / 2 - ONDINE.height / 2 - 1, { sx: 2, sy: 2 }); K.text('Tante Ondine', x + 48, y + 5, { color: '#a8402f', bold: true }); lines.forEach((l, i) => K.text(l, x + 48, y + 18 + i * 14, { color: PL.ink })); c.globalAlpha = 1;
   if (K.ptr.clicked && K.hit(K.ptr.x, K.ptr.y, x, y, w, h)) { K.ptr.clicked = false; dlg.a = Math.max(dlg.a, life - 0.3); }
 }
 function drawTip() {
-  if (!tipText) return; const lines = K.textLines(tipText, 224, 16), w = Math.max.apply(null, lines.map(l => K.textW(l))) + 12, h = lines.length * 13 + 8; let x = K.ptr.x + 8, y = K.ptr.y + 12; if (x + w > W - 2) x = W - 2 - w; if (y + h > H - 2) y = K.ptr.y - h - 6; if (x < 2) x = 2;
-  K.panel(Math.round(x), Math.round(y), w, h, { fill: '#fff8e0' }); lines.forEach((l, i) => K.text(l, Math.round(x) + 6, Math.round(y) + 5 + i * 13, { color: PL.ink }));
+  if (!tipText) return; const lines = K.textLines(tipText, 224, 16), w = Math.max.apply(null, lines.map(l => K.textW(l))) + 12, h = lines.length * 14 + 8; let x = K.ptr.x + 8, y = K.ptr.y + 12; if (x + w > W - 2) x = W - 2 - w; if (y + h > H - 2) y = K.ptr.y - h - 6; if (x < 2) x = 2;
+  K.panel(Math.round(x), Math.round(y), w, h, { fill: '#fff8e0' }); lines.forEach((l, i) => K.text(l, Math.round(x) + 6, Math.round(y) + 5 + i * 14, { color: PL.ink }));
 }
 /* clics dans le monde */
 function worldClicks() {
@@ -1001,9 +1001,9 @@ function titleUpdate(dt) {
 }
 function renderTitle(dt) {
   const c = K.ctx; drawScene(dt, TB);
-  const x = 100, y = 20, w = 280, h = 86; K.panel(x, y, w, h); c.fillStyle = '#f2d9a0'; c.fillRect(x + 3, y + h - 22, w - 6, 1);
-  K.text('Le Phare', 240, y + 8, { size: 32, align: 'c', color: '#c84a32', outline: '#fff1d0' }); K.text('de la Brume', 240, y + 40, { size: 32, align: 'c', color: '#2f6f94', outline: '#fff1d0' });
-  K.text(T('Garde la lumière, guide les bateaux', 'Keep the light, guide the boats'), 240, y + h - 19, { align: 'c', color: '#6a4a38' });
+  const x = 100, y = 10, w = 280, h = 100; K.panel(x, y, w, h); c.fillStyle = '#f2d9a0'; c.fillRect(x + 3, y + h - 25, w - 6, 1);
+  K.text('Le Phare', 240, y + 10, { size: 32, align: 'c', color: '#c84a32', outline: '#fff1d0' }); K.text('de la Brume', 240, y + 42, { size: 32, align: 'c', color: '#2f6f94', outline: '#fff1d0' });
+  K.text(T('Garde la lumière, guide les bateaux', 'Keep the light, guide the boats'), 240, y + h - 21, { align: 'c', color: '#6a4a38' });
   const lv = fameLv(G.fame);
   const cont = G.st.docked > 0;
   if (K.button('play', cont ? T('Continuer', 'Continue') : T('Jouer', 'Play'), 180, 128, 120, 30, {})) startPlay();

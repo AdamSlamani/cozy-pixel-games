@@ -723,7 +723,7 @@ function cardState(kind,it){if(kind==='atelier'){const lv=S.up[it.id];return lv>
   if(S.nest[it.id])return{t:K.tr('Installé','Placed'),c:'#2f7a3a'};return{t:String(it.cost),c:S.coins>=it.cost?'#8a5a1e':'#b04a3a',icon:SP.coin};}
 function buy(cost,name){S.coins-=cost;K.sfx.coin();K.sfx.good();K.burst(110,70,22,{colors:['#f2b630','#fff1a0','#fff'],speed:80,up:40,life:.8});K.float(L(name),110,50,'#fff6e0');fx();saveS();}
 function detailBtn(kind,it){const x=14,y=238,w=192,h=22;
-  if(kind==='atelier'){const lv=S.up[it.id];K.text(K.tr('Niveau ','Level ')+lv+'/'+it.max,14,232-13,{size:16,color:'#8a5a3a'});if(lv>=it.max)B(K.tr('Niveau max','Max level'),x,y,w,h,{disabled:true});
+  if(kind==='atelier'){const lv=S.up[it.id];K.text(K.tr('Niveau ','Level ')+lv+'/'+it.max,14,224,{size:16,color:'#8a5a3a'});if(lv>=it.max)B(K.tr('Niveau max','Max level'),x,y,w,h,{disabled:true});
     else{const c=it.cost[lv];if(B(K.tr('Améliorer · ','Upgrade · ')+c,x,y,w,h,{disabled:S.coins<c,icon:null})){S.up[it.id]++;buy(c,it.n);}}}
   else if(kind==='tenue'){const own=S.gear.own[it.id],eq=S.gear.eq[it.s]===it.id;
     if(own){if(B(eq?K.tr('Retirer','Remove'):K.tr('Équiper','Equip'),x,y,w,h,{color:eq?'#c9604a':'#6fae4a',dark:eq?'#8e3a2c':'#3f7a35'})){S.gear.eq[it.s]=eq?'':it.id;fx();saveS();K.sfx.pop();}}
@@ -743,9 +743,9 @@ function drawModal(){const m=modal;if(!m)return;
   dim(.6);const e=ease(mt);C.globalAlpha=e;const oy=R((1-e)*14);
   if(m.t==='reset'){K.panel(110,80+oy,260,110,{});K.text(K.tr('Effacer la sauvegarde ?','Erase your save?'),240,92+oy,{size:16,align:'c',color:'#b8553f'});K.para(K.tr('Toute la progression sera perdue.','All progress will be lost.'),130,114+oy,220,{size:16,color:'#5e3a26'});
     if(B(K.tr('Effacer','Erase'),130,150+oy,100,26,{color:'#c9604a',dark:'#8e3a2c'})){S=newS();fx();buildOwl(S.gear.eq);saveS();modal=null;}if(B(K.tr('Annuler','Cancel'),250,150+oy,100,26,{color:'#6fae4a'}))modal=null;}
-  else if(m.t==='gift'){K.panel(120,60+oy,240,150,{});K.text(K.tr('Cadeau du jour','Daily gift'),240,70+oy,{size:16,align:'c',color:'#b8553f'});K.draw(scl(SP.gift,4),226,90+oy+R(sin(K.t*4)*2));
-    const st=S.streak||0,rw=40+20*mn(st,6);K.text('+'+rw,240,142+oy,{size:32,align:'c',color:'#d99a14',outline:INK});K.draw(SP.coin,198,150+oy);K.text(K.tr('Série : ','Streak: ')+(st+1)+K.tr(' j',' d'),240,172+oy,{size:16,align:'c',color:'#5e3a26'});
-    if(B(K.tr('Récupérer','Collect'),170,184+oy,140,22,{})){const t=new Date();const ys=new Date(t.getTime()-864e5);const yk=ys.getFullYear()+'-'+(ys.getMonth()+1)+'-'+ys.getDate();S.streak=S.gift===yk?st+1:1;const rw2=40+20*mn(S.streak-1,6);S.coins+=rw2;S.gift=today();K.sfx.good();K.burst(240,120,30,{colors:['#f2b630','#fff1a0','#fff'],speed:90,up:50,life:1});saveS();modal=null;}}
+  else if(m.t==='gift'){K.panel(120,52+oy,240,166,{});K.text(K.tr('Cadeau du jour','Daily gift'),240,62+oy,{size:16,align:'c',color:'#b8553f'});K.draw(scl(SP.gift,4),226,82+oy+R(sin(K.t*4)*2));
+    const st=S.streak||0,rw=40+20*mn(st,6);K.text('+'+rw,240,134+oy,{size:32,align:'c',color:'#d99a14',outline:INK});K.draw(SP.coin,198,142+oy);K.text(K.tr('Série : ','Streak: ')+(st+1)+K.tr(' j',' d'),240,164+oy,{size:16,align:'c',color:'#5e3a26'});
+    if(B(K.tr('Récupérer','Collect'),170,188+oy,140,22,{})){const t=new Date();const ys=new Date(t.getTime()-864e5);const yk=ys.getFullYear()+'-'+(ys.getMonth()+1)+'-'+ys.getDate();S.streak=S.gift===yk?st+1:1;const rw2=40+20*mn(S.streak-1,6);S.coins+=rw2;S.gift=today();K.sfx.good();K.burst(240,120,30,{colors:['#f2b630','#fff1a0','#fff'],speed:90,up:50,life:1});saveS();modal=null;}}
   else if(m.t==='fall'){K.panel(110,52+oy,260,166,{});K.text(K.tr('Chute !','You fell!'),240,62+oy,{size:32,align:'c',color:'#b8553f'});K.para(K.tr('Quelques plumes en bataille, mais le courrier t’attend.','A few ruffled feathers, but the mail is waiting.'),130,100+oy,220,{size:16,lh:14,color:'#5e3a26'});
     K.text(K.tr('Pièces gagnées : ','Coins earned: ')+run.coins,240,136+oy,{size:16,align:'c',color:'#8a5a1e'});
     if(!run.used){if(B(K.tr('Pub : continuer','Ad: continue'),130,156+oy,220,26,{color:'#3d8fd0',dark:'#2b5e90'})){K.ads.rewarded('continue').then(ok=>{if(ok)continueAfterFall();});}}else K.text(K.tr('(continuer : 1 fois par tournée)','(continue: once per round)'),240,162+oy,{size:16,align:'c',color:'#8a7a68'});

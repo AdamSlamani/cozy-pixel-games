@@ -708,7 +708,7 @@ const DK='#4a2c1e';
 const ink=(s,x,y,o)=>K.text(s,x,y,Object.assign({color:DK},o||{}));
 const fit=(s,w)=>{if(K.textW(s)<=w)return s;while(s.length>2&&K.textW(s+'.')>w)s=s.slice(0,-1);return s+'.'};
 function tooltip(s,x,y,w,h){if(K.hit(K.ptr.x,K.ptr.y,x,y,w,h))S.tipQ=s}
-function drawTip(){if(!S.tipQ)return;const L=K.textLines(S.tipQ,200,16),w=Math.min(212,Math.max(...L.map(l=>K.textW(l)))+14),h=L.length*14+10;let x=Math.min(W-w-2,K.ptr.x+10),y=Math.min(H-h-2,K.ptr.y+12);K.panel(x,y,w,h);L.forEach((l,i)=>ink(l,x+7,y+5+i*14));S.tipQ=null}
+function drawTip(){if(!S.tipQ)return;const L=K.textLines(S.tipQ,200,16),w=Math.min(212,Math.max(...L.map(l=>K.textW(l)))+14),h=L.length*16+10;let x=Math.min(W-w-2,K.ptr.x+10),y=Math.min(H-h-2,K.ptr.y+12);K.panel(x,y,w,h);L.forEach((l,i)=>ink(l,x+7,y+5+i*16));S.tipQ=null}
 function hudBtn(id,label,x,y,w,h,o){S.hud.push([x,y,w,h]);return K.button(id,label,x,y,w,h,o)}
 const hudHit=(x,y)=>S.hud.some(r=>K.hit(x,y,r[0],r[1],r[2],r[3]));
 function bar(x,y,w,h,f,col,bg){const c=K.ctx;c.fillStyle=INK;c.fillRect(x-1,y-1,w+2,h+2);c.fillStyle=bg||'#5e3a26';c.fillRect(x,y,w,h);const fw=Math.round(w*clamp(f,0,1));if(fw>0){c.fillStyle=col[0];c.fillRect(x,y,fw,h);c.fillStyle=col[1];c.fillRect(x,y,fw,1)}}
@@ -809,7 +809,7 @@ function uiWell(){const f=frameUI(380,214,K.tr('Le puits de corde','The rope wel
  ink(K.tr('Choisis ta profondeur de départ.','Choose your starting depth.'),x+190,y+30,{align:'c'});
  if(K.button('l','<',x+24,y+54,30,30,{disabled:u.opt.i<=0,size:32}))u.opt.i--;if(K.button('r','>',x+326,y+54,30,30,{disabled:u.opt.i>=opts.length-1,size:32}))u.opt.i++;
  ink(d+' m',x+190,y+52,{align:'c',size:32,color:'#8a3a10'});ink(N(STR[stratOf(d)].n),x+190,y+82,{align:'c',color:'#3f7a35'});
- ink(K.tr('Améliore ta corde pour descendre plus bas d’un coup.','Upgrade your rope to start deeper.'),x+190,y+104,{align:'c',size:16});
+ ink(K.tr('Améliore ta corde pour descendre plus bas.','Upgrade your rope to start deeper.'),x+190,y+104,{align:'c',size:16});
  ink(K.tr('Échelons : ','Rungs: ')+upv('lad')+'    '+K.tr('Huile : ','Oil: ')+upv('oil')+' s    '+K.tr('Sac : ','Bag: ')+upv('bag'),x+190,y+124,{align:'c'});
  if(K.button('bottomless',S.endless?K.tr('Sac sans fond : actif','Bottomless bag: on'):K.tr('Sac sans fond (pub)','Bottomless bag (ad)'),x+60,y+148,260,22,{disabled:S.endless,color:K.pal.gold,dark:'#a8761a'}))K.ads.rewarded('bottomless_bag').then(ok=>{if(ok){S.endless=true;toast(K.tr('Sac sans fond pour cette descente !','Bottomless bag for this descent!'));K.sfx.good()}});
  if(!S.endless)c.drawImage(IC.play,x+64,y+152);tooltip(K.tr('Regarde une pub : ton sac ne se remplit plus pendant toute cette descente.','Watch an ad: your bag never fills up during this descent.'),x+60,y+148,260,22);
@@ -833,7 +833,7 @@ function uiReset(){const f=frameUI(300,130,K.tr('Tout effacer ?','Erase everythi
 
 /* ---------- panneau : résumé de descente ---------- */
 function uiSummary(){const f=frameUI(380,214,K.tr('Retour au camp','Back at camp'));if(!f)return;const{x,y}=f,s=S.sum,c=K.ctx;
- ink(s.why==='faint'?K.tr('Ta lanterne s’est éteinte… les lucioles t’ont ramené !','Your lantern went out… the fireflies carried you home!'):K.tr('Tu as retrouvé la lumière du jour. Bravo !','You are back in the daylight. Well done!'),x+190,y+28,{align:'c',size:16});
+ ink(s.why==='faint'?K.tr('Lanterne éteinte… les lucioles t’ont ramené !','Lantern out… the fireflies carried you home!'):K.tr('Tu as retrouvé la lumière du jour. Bravo !','You are back in the daylight. Well done!'),x+190,y+28,{align:'c',size:16});
  ink(K.tr('Profondeur maximale : ','Max depth: ')+s.depth+' m',x+190,y+52,{align:'c',color:'#8a3a10'});
  ink(N(STR[stratOf(s.depth)].n),x+190,y+68,{align:'c',color:'#3f7a35'});
  const ids=Object.keys(s.found);ink(ids.length?K.tr('Trouvé pendant cette descente :','Found this descent:'):K.tr('Rien ramassé cette fois.','Nothing gathered this time.'),x+190,y+92,{align:'c'});
@@ -899,10 +899,10 @@ function drawHUD(){const c=K.ctx,p=S.pl,m=depthM(p.y),inCave=m>=1;
  if(!inCave&&S.near)drawNear();
 }
 function drawNear(){const r=S.nearR;if(!r||S.miraT>0)return;const x=Math.round(r.x+r.w/2+S.ox),y=Math.round(r.y+S.oy)-16+Math.round(Math.sin(K.t*4)*2);const s=N(r.lab);K.text(s,x,y,{align:'c',color:'#fff6e0',outline:INK});K.ctx.drawImage(IC.arrow,x-1,y+16)}
-function drawBubble(){if(S.miraT<=0)return;const x=CAMP.mira.x+S.ox+8;if(x<-30||x>W+30)return;const y=CAMPY+S.oy-30,L=K.textLines(S.miraLine,170,16),w=186,h=L.length*14+12,bx=clamp(x-w/2,4,W-w-4),by=y-h-4;K.panel(bx,by,w,h);L.forEach((l,i)=>ink(l,bx+8,by+6+i*14));K.ctx.fillStyle=INK;K.ctx.fillRect(Math.round(x)-2,by+h,5,1);K.ctx.fillStyle=K.pal.cream;K.ctx.fillRect(Math.round(x)-1,by+h-1,3,2)}
+function drawBubble(){if(S.miraT<=0)return;const x=CAMP.mira.x+S.ox+8;if(x<-30||x>W+30)return;const y=CAMPY+S.oy-30,L=K.textLines(S.miraLine,170,16),w=186,h=L.length*16+12,bx=clamp(x-w/2,4,W-w-4),by=y-h-4;K.panel(bx,by,w,h);L.forEach((l,i)=>ink(l,bx+8,by+6+i*16));K.ctx.fillStyle=INK;K.ctx.fillRect(Math.round(x)-2,by+h,5,1);K.ctx.fillStyle=K.pal.cream;K.ctx.fillRect(Math.round(x)-1,by+h-1,3,2)}
 function drawToasts(){let y=26;for(const t of TOASTS){const a=Math.min(1,t.t*4,(4.2-t.t)*2),w=K.textW(t.s)+18;K.ctx.globalAlpha=Math.max(0,a);K.panel(Math.round(W/2-w/2),y,w,20,t.k==='q'?{fill:'#fff0b0',border:'#a8761a'}:{});ink(t.s,W/2,y+3,{align:'c'});K.ctx.globalAlpha=1;y+=23}}
 function drawBanner(){const b=S.banner;if(!b)return;const a=Math.min(1,b.t*2,(3.4-b.t)*1.5);if(a<=0)return;K.ctx.globalAlpha=a;K.text(b.s,W/2,150,{size:32,align:'c',color:'#fff1d0',outline:INK});K.text(b.sub,W/2,186,{align:'c',color:'#ffe9b0',outline:INK});K.ctx.globalAlpha=1}
-function drawTip2(){if(!S.tip||S.tipT<=0)return;const a=Math.min(1,S.tipT*2),L=K.textLines(S.tip,270,16),w=286,h=L.length*14+12,tx=Math.round((W-w)/2)-34,ty=H-h-6;K.ctx.globalAlpha=a*.95;K.panel(tx,ty,w,h,{fill:'#fff6d8'});L.forEach((l,i)=>ink(l,tx+8,ty+6+i*14));K.ctx.globalAlpha=1}
+function drawTip2(){if(!S.tip||S.tipT<=0)return;const a=Math.min(1,S.tipT*2),L=K.textLines(S.tip,270,16),w=286,h=L.length*16+12,tx=Math.round((W-w)/2)-34,ty=H-h-30;K.ctx.globalAlpha=a*.95;K.panel(tx,ty,w,h,{fill:'#fff6d8'});L.forEach((l,i)=>ink(l,tx+8,ty+6+i*16));K.ctx.globalAlpha=1}
 
 /* ---------- retour au camp ---------- */
 const SPAWN_X=250;

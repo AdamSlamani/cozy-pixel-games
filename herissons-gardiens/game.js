@@ -143,13 +143,13 @@ const EN = [
   { id: 'corbeau', n: ['Corbeau', 'Crow'], d: ['Vole au-dessus des herbes : les chats ne l’atteignent pas.', 'Flies over: cats and frogs cannot reach it.'], hp: 42, spd: 30, coin: 6, fly: 1, w: 16, h: 9 },
   { id: 'escargot', n: ['Escargot', 'Snail'], d: ['Sa coquille amortit les coups (dégâts réduits).', 'Its shell softens hits (reduced damage).'], hp: 120, spd: 11, coin: 10, fly: 0, armor: 0.3, w: 16, h: 11 },
   { id: 'campagnol', n: ['Campagnol', 'Vole'], d: ['Un sprinteur du potager, difficile à ralentir.', 'A garden sprinter, hard to slow down.'], hp: 55, spd: 44, coin: 7, fly: 0, resist: 0.5, w: 16, h: 8 },
-  { id: 'pigeon', n: ['Pigeon gourmand', 'Greedy Pigeon'], d: ['Costaud et volant : il picore les graines.', 'Sturdy flyer: pecks at the seeds.'], hp: 100, spd: 24, coin: 9, fly: 1, w: 16, h: 9 },
+  { id: 'pigeon', n: ['Pigeon goulu', 'Greedy Pigeon'], d: ['Costaud et volant : il picore les graines.', 'Sturdy flyer: pecks at the seeds.'], hp: 100, spd: 24, coin: 9, fly: 1, w: 16, h: 9 },
   { id: 'boss', n: ['Gros corbeau', 'Big Crow'], d: ['Un énorme corbeau au chapeau de paille. Plus bruyant que méchant !', 'A huge crow in a straw hat. Louder than mean!'], hp: 500, spd: 17, coin: 120, fly: 1, boss: 1, w: 34, h: 24 }
 ];
 const ENI = {}; EN.forEach((e, i) => { e.i = i; ENI[e.id] = e; });
 /* cartes */
 const MAPS = [
-  { n: ['Le Potager', 'The Vegetable Patch'], wp: [[-1, 2], [19, 2], [19, 6], [4, 6], [4, 10], [21, 10]], g: ['#78b052', '#6ba84a', '#86bd5e'], theme: 'potager', amb: 'birds' },
+  { n: ['Le Potager', 'The Veggie Patch'], wp: [[-1, 2], [19, 2], [19, 6], [4, 6], [4, 10], [21, 10]], g: ['#78b052', '#6ba84a', '#86bd5e'], theme: 'potager', amb: 'birds' },
   { n: ['Le Verger', 'The Orchard'], wp: [[-1, 11], [6, 11], [6, 3], [13, 3], [13, 10], [19, 10], [19, 5], [21, 5]], g: ['#80b457', '#74aa4c', '#8ec062'], theme: 'verger', amb: 'birds' },
   { n: ['La Prairie', 'The Meadow'], wp: [[-1, 7], [5, 7], [5, 2], [10, 2], [10, 11], [16, 11], [16, 4], [21, 4]], g: ['#8cc45c', '#7fb850', '#9ad068'], theme: 'prairie', amb: 'wind' },
   { n: ['Le Bord d’étang', 'The Pond Side'], wp: [[-1, 3], [8, 3], [8, 9], [15, 9], [15, 3], [19, 3], [19, 11], [21, 11]], g: ['#6fa860', '#64a058', '#7ab468'], theme: 'etang', amb: 'water', pond: [9, 4, 6, 5] }
@@ -205,7 +205,7 @@ const META = [
   { id: 'jumelles', n: ['Longues-vues', 'Spyglass'], d: ['Portée des gardiens : x1.04 par niveau.', 'Guardian range: x1.04 per rank.'], c: [6, 14, 26], ic: 'iCle' },
   { id: 'nichoir', n: ['Nichoir', 'Birdhouse'], d: ['La Pluie dure +2 s par niveau.', 'Rain lasts +2 s per rank.'], c: [5, 12, 24], ic: 'iPluie' },
   { id: 'rafale', n: ['Rafale', 'Gust'], d: ['Le Vent repousse +20 pixels par niveau.', 'Wind pushes +20 pixels per rank.'], c: [5, 12, 24], ic: 'iVent' },
-  { id: 'recolte', n: ['Récolte abondante', 'Bountiful Harvest'], d: ['Prime de fin de vague : +4 pièces par niveau.', 'Wave-end bonus: +4 coins per rank.'], c: [6, 14, 28], ic: 'tomate' }
+  { id: 'recolte', n: ['Bonne récolte', 'Bountiful Harvest'], d: ['Prime de fin de vague : +4 pièces par niveau.', 'Wave-end bonus: +4 coins per rank.'], c: [6, 14, 28], ic: 'tomate' }
 ];
 /* objectifs */
 const QUESTS = [
@@ -519,7 +519,7 @@ function BTN(id, label, x, y, w, h, o) {
 function MUTE(x, y) { const p = K.ptr; if (p.clicked && K.hit(p.x, p.y, x, y - 3, 26, 24) && !K.hit(p.x, p.y, x, y, 26, 18)) { p.clicked = false; K.sfx.setMuted(!K.sfx.isMuted()); } K.muteButton(x, y); }
 /* ---------- UI de partie ---------- */
 const tips = []; let hoverTip = null;
-function banner(lines, h, icon) { const c = ctx(); K.panel(2, MY + 2, 380, lines.length * 13 + 6, { fill: '#fff6dc' }); let y = MY + 6; for (const l of lines) { K.text(l.t, 8 + (icon ? 18 : 0), y, { color: l.c || '#4a2e22' }); y += 13; } }
+function banner(lines, h, icon) { const c = ctx(); K.panel(2, MY + 2, 380, lines.length * 13 + 9, { fill: '#fff6dc' }); let y = MY + 7; for (const l of lines) { K.text(l.t, 8 + (icon ? 18 : 0), y, { color: l.c || '#4a2e22' }); y += 13; } }
 function statLine(t, st) { const d = TWI[t.id]; if (d.kind === 'eco') return L('Pièces / 4 s : ', 'Coins / 4 s: ') + st.inc; if (d.kind === 'aura') return L('Ralentit de ', 'Slows by ') + Math.round(st.slow * 100) + L(' pour cent', ' percent') + L(' - Portée ', ' - Range ') + Math.round(st.rng); return L('Dégâts ', 'Damage ') + Math.round(st.dmg) + L(' - Portée ', ' - Range ') + Math.round(st.rng) + L(' - Cadence ', ' - Rate ') + (1 / st.rate).toFixed(1); }
 const big = n => { n = Math.floor(n); return n >= 1e9 ? Math.floor(n / 1e8) / 10 + 'G' : n >= 1e6 ? Math.floor(n / 1e5) / 10 + 'M' : n >= 1e5 ? Math.floor(n / 100) / 10 + 'k' : String(n); };
 const seedTxt = (n, w) => { const a = big(n) + L(' graines', ' seeds'); return K.textW(a) <= w ? a : big(n); };
@@ -586,8 +586,8 @@ function drawInfo() {
   if (d.kind !== 'eco') lines.push([L('Portée', 'Range'), Math.round(st.rng)]); if (st.rate && d.kind !== 'aura' && d.kind !== 'eco') lines.push([L('Tirs/s', 'Shots/s'), (1 / st.rate).toFixed(1)]);
   if (d.kind === 'multi') lines.push([L('Cibles', 'Targets'), st.n]); if (st.poison) lines.push([L('Poison', 'Poison'), Math.round(st.poison)]); if (st.splash) lines.push([L('Zone', 'Area'), Math.round(st.splash)]);
   if (d.kind === 'tongue') lines.push([L('Lenteur', 'Slow'), Math.round(st.slow * 100)]); if (d.kind === 'jet') lines.push([L('Recul', 'Push'), Math.round(st.knock)]);
-  for (const [a, b] of lines.slice(0, 3)) { K.text(a, ox, y, { color: '#5a3a26' }); K.text(String(b), 474, y, { align: 'r', color: '#2b1a1a' }); y += 12; }
-  K.text(d.air ? L('Sol et ciel', 'Ground + air') : L('Sol seulement', 'Ground only'), 432, y, { align: 'c', color: '#3f7a35' });
+  for (const [a, b] of lines.slice(0, 3)) { K.text(a, ox, y, { color: '#5a3a26' }); K.text(String(b), 474, y, { align: 'r', color: '#2b1a1a' }); y += 14; }
+  K.text(d.air ? L('Sol et ciel', 'Ground + air') : L('Au sol', 'Ground'), 432, y, { align: 'c', color: '#3f7a35' });
   const uc = upCost(t);
   if (BTN('up', t.l >= 3 ? L('Niveau max', 'Max level') : L('Améliorer ', 'Upgrade ') + uc, 388, 174, 88, 22, { disabled: t.l >= 3 || G.coins < uc, color: P.green })) upgrade(t);
   if (t.l < 3 && hover('up', 388, 174, 88, 22)) { const t2 = { id: t.id, l: t.l + 1 }, s2 = tstat(t2); hoverTip = [L('Niveau ', 'Level ') + t2.l + ' : ' + L(d.n[0], d.n[1]), statLine(t2, s2)]; }
@@ -597,8 +597,8 @@ function drawInfo() {
 function popup(w, h) { const k = ease((K.t - (G.popAt || 0)) / 0.25), c = ctx(); c.fillStyle = 'rgba(20,12,24,' + (0.55 * k) + ')'; c.fillRect(0, 0, 480, 270); const x = (480 - w) / 2 | 0, y = ((270 - h) / 2 + (1 - k) * 24) | 0; K.panel(x, y, w, h); return [x, y]; }
 function gameOverlays() {
   const c = ctx();
-  if (G.res) { const [x, y] = popup(260, 176), r = G.res, win = r.win; K.text(win ? L('Potager sauvé !', 'Garden saved!') : L('Le potager est grignoté…', 'The garden got nibbled…'), 240, y + 10, { align: 'c', size: 24, color: win ? '#3f7a35' : '#a8402a' });
-    K.draw(SP.portrait, x + 12, y + 44, { sx: 2, sy: 2 }); K.para(win ? L('Merci, mes petits gardiens ! Quelle belle récolte.', 'Thank you, little guardians! What a harvest.') : L('Ce n’est pas grave, on replante demain !', 'No worries, we replant tomorrow!'), x + 54, y + 44, 190, { color: '#4a2e22', lh: 13 });
+  if (G.res) { const [x, y] = popup(260, 176), r = G.res, win = r.win; { const tt = win ? L('Potager sauvé !', 'Garden saved!') : L('Le potager est grignoté…', 'The garden got nibbled…'); K.text(tt, 240, y + 10, { align: 'c', size: K.textW(tt, 24) > 244 ? 16 : 24, color: win ? '#3f7a35' : '#a8402a' }); }
+    K.draw(SP.portrait, x + 12, y + 44, { sx: 2, sy: 2 }); K.para(win ? L('Merci, mes petits gardiens ! Quelle belle récolte.', 'Thank you, little guardians! What a harvest.') : L('Ce n’est pas grave, on replante demain !', 'No worries, we replant tomorrow!'), x + 54, y + 44, 190, { color: '#4a2e22', lh: 14 });
     if (win) for (let i = 0; i < 3; i++) { const k = ease((K.t - r.at - 0.4 - i * 0.35) / 0.3); if (k > 0) K.draw(i < r.stars ? SP.starOn : SP.starOff, 240 - 44 + i * 30, y + 86 - (1 - k) * 20, { sx: 3.5 * k > 3 ? 3 : 3, sy: 3 }); if (k > 0 && k < 0.1 && i < r.stars) K.sfx.pop(); }
     else K.text(L('Vague atteinte : ', 'Wave reached: ') + G.wave, 240, y + 88, { align: 'c', color: '#4a2e22' });
     K.draw(SP.seed, 180, y + 120); K.text('+' + r.seeds + L(' graines', ' seeds'), 192, y + 118, { color: '#6b4a1a' });
@@ -606,7 +606,7 @@ function gameOverlays() {
     if (BTN('again', L('Rejouer', 'Replay'), x + 138, y + 142, 108, 24, { color: P.blue, dark: '#3a7a98' })) { const m = G.m, d = G.d; K.platform.gameplay(false); K.ads.interstitial().then(() => newGame(m, d, false)); }
     return true; }
   if (G.offer) { const [x, y] = popup(280, 130), o = G.offer; K.text(o === 'coin' ? L('Vague bonus de pièces', 'Bonus coin wave') : L('Sort gratuit en plus', 'Extra free spell'), 240, y + 10, { align: 'c', size: 16, color: '#4a2e22', bold: true });
-    K.para(o === 'coin' ? L('Regarde une courte pub : 16 pièces tombent sur le terrain, attrape-les !', 'Watch a short ad: 16 coins fall on the field, catch them!') : L('Regarde une courte pub : +1 Pluie et +1 Vent utilisables tout de suite.', 'Watch a short ad: +1 Rain and +1 Wind ready to use now.'), x + 14, y + 34, 252, { color: '#4a2e22', lh: 13 });
+    K.para(o === 'coin' ? L('Regarde une courte pub : 16 pièces tombent sur le terrain, attrape-les !', 'Watch a short ad: 16 coins fall on the field, catch them!') : L('Regarde une courte pub : +1 Pluie et +1 Vent utilisables tout de suite.', 'Watch a short ad: +1 Rain and +1 Wind ready to use now.'), x + 14, y + 34, 252, { color: '#4a2e22', lh: 14 });
     if (BTN('watch', L('Regarder la pub', 'Watch ad'), x + 14, y + 88, 130, 26, { color: '#7a5aa8', dark: '#4a3278' })) { G.offer = null; K.ads.rewarded(o === 'coin' ? 'coins' : 'spell').then(ok => { if (!G) return; if (ok) { if (o === 'coin') giveBonusCoins(); else { G.extra.rain++; G.extra.wind++; G.adSpell = 5; K.float(L('+1 Pluie +1 Vent', '+1 Rain +1 Wind'), 190, 110, '#9fd3e6'); K.sfx.good(); } } }); }
     if (BTN('no', L('Non merci', 'No thanks'), x + 156, y + 88, 110, 26, { color: '#8a7a68', dark: '#5a4a3a' })) G.offer = null; return true; }
   if (G.menu) { const [x, y] = popup(210, 150); K.text(L('Pause', 'Pause'), 240, y + 10, { align: 'c', size: 24, color: '#4a2e22' });
@@ -638,7 +638,7 @@ function gameFrame() {
   if (hoverTip) banner([{ t: hoverTip[0], c: '#a8402a' }].concat(K.textLines(hoverTip[1], 350).map(l => ({ t: l }))), 13 + 13 * K.textLines(hoverTip[1], 350).length - 13 + 4);
   else if (G.place) { const d = TWI[G.place]; banner([{ t: L('Pose : ', 'Place: ') + L(d.n[0], d.n[1]) + L(' - touche une terre brune.', ' - tap a brown spot.'), c: '#a8402a' }], 8); }
   else if (G.sel) { const st = tstat(G.sel); banner([{ t: statLine(G.sel, st), c: '#4a2e22' }], 8); }
-  else if (G.say) { const lines = K.textLines(G.say.txt, 322), h = lines.length * 13 + 2, k = ease((K.t - G.say.at) / 0.2); K.panel(2, MY + 2 - (1 - k) * 30 | 0, 380, h + 8, { fill: '#fff6dc' }); K.draw(SP.portrait, 6, MY + 4 - (1 - k) * 30 | 0); lines.forEach((l, i) => K.text(l, 30, MY + 6 + i * 13 - (1 - k) * 30 | 0, { color: '#4a2e22' })); }
+  else if (G.say) { const lines = K.textLines(G.say.txt, 322), h = lines.length * 14 + 2, k = ease((K.t - G.say.at) / 0.2); K.panel(2, MY + 2 - (1 - k) * 30 | 0, 380, h + 8, { fill: '#fff6dc' }); K.draw(SP.portrait, 6, MY + 4 - (1 - k) * 30 | 0); lines.forEach((l, i) => K.text(l, 30, MY + 7 + i * 14 - (1 - k) * 30 | 0, { color: '#4a2e22' })); }
   /* entrées terrain */
   if (p.clicked && p.x < MW && p.y >= MY && p.y < MY + MH) {
     p.clicked = false; let got = false;
@@ -677,7 +677,7 @@ function drawTitleScene() {
 function sign(txt, x, y, w) { K.panel(x, y, w, 20, { border: P.woodD, fill: '#8a5a3a', hi: 'rgba(255,255,255,.2)', lo: '#6b4228' }); K.text(txt, x + w / 2, y + 2, { align: 'c', color: '#fff6dc', shadow: true }); }
 function frame(title, o) {
   const k = ease((K.t - scrAt) / 0.25), c = ctx(); drawTitleScene(); c.fillStyle = 'rgba(30,20,30,.5)'; c.fillRect(0, 0, 480, 270); const oy = Math.round((1 - k) * 22);
-  K.panel(10, 6 + oy, 460, 258, { fill: '#fff1d0' }); K.text(title, 240, 12 + oy, { align: 'c', size: 24, color: '#5a3a26' });
+  K.panel(10, 6 + oy, 460, 258, { fill: '#fff1d0' }); K.text(title, 240, o && o.big ? 12 + oy : 10 + oy, { align: 'c', size: o && o.big ? 24 : 16, color: '#5a3a26' });
   if (BTN('back', L('Retour', 'Back'), 18, 236 + oy, 70, 22, { color: '#8a7a68', dark: '#5a4a3a' })) go(o && o.back || 'title');
   MUTE(440, 10 + oy); return oy;
 }
@@ -704,11 +704,11 @@ function titleScreen() {
 }
 function starRow(n, x, y, sc) { for (let i = 0; i < 3; i++) K.draw(i < n ? SP.starOn : SP.starOff, x + i * (7 * sc + 2), y, { sx: sc, sy: sc }); }
 function mapsScreen() {
-  const oy = frame(L('Choisis ton jardin', 'Choose your garden')), c = ctx();
+  const oy = frame(L('Choisis ton jardin', 'Choose your garden'), { big: 1 }), c = ctx();
   MAPS.forEach((M, i) => { const x = 20 + i * 111, y = 40 + oy, open = mapOpen(i), sel = selMap === i; K.panel(x, y, 105, 124, { border: sel ? '#d9a21a' : P.woodD, fill: sel ? '#fff8dc' : '#f3e0b4' });
     c.save(); c.beginPath(); c.rect(x + 4, y + 4, 97, 56, 0); c.clip(); c.drawImage(BG[i], 0, 0, 384, 224, x + 4, y + 4, 97, 56); c.restore();
     if (!open) { c.fillStyle = 'rgba(30,20,30,.6)'; c.fillRect(x + 4, y + 4, 97, 56); K.draw(SP.lock, x + 46, y + 22, { sx: 2, sy: 2 }); }
-    K.para(L(M.n[0], M.n[1]), x + 8, y + 64, 92, { color: '#4a2e22', lh: 12 }); const best = S.stars[i + '-' + selDiff] || 0; starRow(best, x + 22, y + 100, 2);
+    K.para(L(M.n[0], M.n[1]), x + 8, y + 62, 92, { color: '#4a2e22', lh: 14 }); const best = S.stars[i + '-' + selDiff] || 0; starRow(best, x + 22, y + 100, 2);
     if (K.ptr.clicked && K.hit(K.ptr.x, K.ptr.y, x, y, 105, 124)) { K.ptr.clicked = false; if (open) { selMap = i; K.sfx.click(); } else { K.sfx.bad(); toast = { t: 2.5, s: L('Termine la carte précédente pour l’ouvrir.', 'Finish the previous map to open it.') }; } } });
   DIFFS.forEach((D, i) => { if (BTN('d' + i, L(D.n[0], D.n[1]), 20 + i * 148, 172 + oy, 142, 22, { color: selDiff === i ? ['#6fae4a', '#d98a2a', '#c9473a'][i] : '#a89a86', dark: selDiff === i ? ['#3f7a35', '#9a5a1a', '#8a2a1a'][i] : '#7d7062' })) selDiff = i; });
   const D = DIFFS[selDiff]; K.text(L('Vies ', 'Lives ') + (D.lives + 2 * mlv('porte')) + L('   Pièces au départ ', '   Start coins ') + (D.start + 40 * mlv('sac')) + L('   Nuisibles x', '   Pests x') + D.hp, 240, 197 + oy, { align: 'c', color: '#5a3a26' });
@@ -721,14 +721,14 @@ function mapsScreen() {
 function miniTower(id, l, x, y, sc) { const ped = SP.ped[l - 1], img = SP[id][0]; K.draw(ped, x - ped.width * sc / 2, y - ped.height * sc + 2 * sc, { sx: sc, sy: sc }); K.draw(img, x - img.width * sc / 2, y - ped.height * sc + 6 * sc - img.height * sc, { sx: sc, sy: sc }); if (l > 1) K.draw(SP.flag[l - 1], x + 8 * sc - sc * 2, y - 24 * sc, { sx: sc, sy: sc }); }
 function gardiensScreen() {
   const oy = frame(L('Les gardiens', 'The guardians')), c = ctx();
-  TW.forEach((d, i) => { const col = i % 3, row = (i / 3) | 0, x = 14 + col * 152, y = 32 + row * 42 + oy, open = twOpen(d), sel = selTw === i; K.panel(x, y, 148, 40, { border: sel ? '#d9a21a' : P.woodD, fill: open ? '#fff8dc' : '#cbbca0' });
-    const img = SP[d.id][0]; K.draw(img, x + 6, y + 5, { sx: 2, sy: 2, alpha: open ? 1 : 0.4 }); K.para(L(d.n[0], d.n[1]), x + 44, y + 4, 100, { color: '#4a2e22', lh: 11 });
+  TW.forEach((d, i) => { const col = i % 3, row = (i / 3) | 0, x = 14 + col * 152, y = 26 + row * 44 + oy, open = twOpen(d), sel = selTw === i; K.panel(x, y, 148, 42, { border: sel ? '#d9a21a' : P.woodD, fill: open ? '#fff8dc' : '#cbbca0' });
+    const img = SP[d.id][0]; K.draw(img, x + 6, y + 6, { sx: 2, sy: 2, alpha: open ? 1 : 0.4 }); { const full = L(d.n[0], d.n[1]); K.text(K.textW(full) <= 104 ? full : d.id === 'heri' ? L('Hérisson', 'Hedgehog') : full.split(' ')[0], x + 44, y + 7, { color: '#4a2e22' }); }
     if (open) { K.draw(SP.coin[0], x + 44, y + 27); K.text(String(d.cost), x + 56, y + 25, { color: '#6b4a1a' }); } else { K.draw(SP.lock, x + 44, y + 25); K.draw(SP.starOn, x + 62, y + 26); K.text(String(d.need), x + 74, y + 25, { color: '#6b4a1a' }); }
     if (K.ptr.clicked && K.hit(K.ptr.x, K.ptr.y, x, y, 148, 40)) { K.ptr.clicked = false; selTw = i; K.sfx.click(); } });
-  const d = TW[selTw], st = tstat({ id: d.id, l: 1 }), y = 204 + oy; K.panel(96, y, 366, 54, { fill: '#fff8dc' });
-  K.text(L(d.n[0], d.n[1]) + (twOpen(d) ? '' : L(' (verrouillé : ', ' (locked: ') + d.need + L(' étoiles)', ' stars)')), 104, y + 4, { color: '#a8402a' });
-  K.para(L(d.d[0], d.d[1]), 104, y + 15, 270, { color: '#4a2e22', lh: 11 }); K.text(statLine({ id: d.id, l: 1 }, st).split(' - ').slice(0, 2).join(' - ') + (d.air ? '' : L(' - sol', ' - ground')), 104, y + 38, { color: '#6b4a1a' });
-  for (let l = 1; l <= 3; l++) miniTower(d.id, l, 392 + (l - 1) * 24, y + 46, 1);
+  const d = TW[selTw], st = tstat({ id: d.id, l: 1 }), y = 204 + oy; K.panel(96, y, 366, 58, { fill: '#fff8dc' });
+  K.text(L(d.n[0], d.n[1]) + (twOpen(d) ? '' : L(' (verrouillé : ', ' (locked: ') + d.need + L(' étoiles)', ' stars)')), 104, y + 5, { color: '#a8402a' });
+  const nl2 = K.textLines(L(d.d[0], d.d[1]), 270).length; K.para(L(d.d[0], d.d[1]), 104, y + 18, 270, { color: '#4a2e22', lh: 12 }); K.text(statLine({ id: d.id, l: 1 }, st).split(' - ').slice(0, 2).join(' - ') + (d.air ? '' : L(' - sol', ' - ground')), 104, y + 18 + nl2 * 12 + 1, { color: '#6b4a1a' });
+  for (let l = 1; l <= 3; l++) miniTower(d.id, l, 392 + (l - 1) * 24, y + 52, 1);
 }
 function jardinScreen() {
   const oy = frame(L('Le jardin de mamie', 'Granny’s garden')); const c = ctx();
@@ -755,7 +755,7 @@ function carnetScreen() {
 function questsScreen() {
   const oy = frame(L('Objectifs de mamie', 'Granny’s goals')), c = ctx();
   QUESTS.forEach((q, i) => { const col = i % 2, row = (i / 2) | 0, x = 14 + col * 228, y = 34 + row * 24 + oy, v = q.f(), done = v >= q.g, got = S.claimed[q.id], sel = selQ === i; K.panel(x, y, 224, 22, { border: sel ? '#d9a21a' : P.woodD, fill: got ? '#e4efd0' : '#fff8dc' });
-    K.text(L(q.n[0], q.n[1]), x + 6, y + 4, { color: '#4a2e22' });
+    K.text(L(q.n[0], q.n[1]), x + 6, y + 5, { color: '#4a2e22' });
     if (got) { K.draw(SP.starOn, x + 192, y + 6); } else {
       if (!done) K.text(Math.min(v, q.g) + '/' + q.g, x + 160, y + 4, { align: 'r', color: '#6b4a1a' });
       if (BTN('q' + i, '', x + 164, y + 3, 56, 16, { disabled: !done, color: done ? P.gold : '#a89a86', dark: done ? '#b8881a' : '#7d7062' })) { S.claimed[q.id] = 1; S.seeds += q.r; K.sfx.good(); save(); }

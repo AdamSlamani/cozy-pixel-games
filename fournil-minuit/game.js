@@ -751,18 +751,18 @@ function footTip(f) { if (ui.mtip) K.para(ui.mtip, f.x + 10, f.y + f.h - 31, f.w
 /* carte générique : o = {name, line2(x,y), eq, state:'buy'|'owned'|'locked'|'max', cost, can, label, draw(x,y,w,h), tip} */
 function card(x, y, w, h, o) { const hov = inside(x, y, w, h) && !ui.fade; K.panel(x, y, w, h, { fill: o.eq ? '#fff0b0' : hov ? '#fffaea' : '#fbefd0', border: o.eq ? '#c78a1a' : '#8a5a3a' }); o.draw(x + 5, y + (h - 36) / 2 | 0); if (hov && o.tip) ui.mtip = o.tip;
  K.text(o.name, x + 46, y + 4, { size: 16, color: o.state === 'locked' ? '#8a7a68' : P.ink }); if (o.line2) o.line2(x + 46, y + 21);
- const bx = x + w - 74, by = y + h - 22; let hit = false;
- if (o.state === 'buy') { hit = K.button('c' + x + '_' + y, String(o.cost), bx, by, 68, 17, o.can ? { color: P.green } : { color: '#a89a86', disabled: true }); ico('coin', bx + 4, by + 3); }
- else if (o.state === 'owned') { if (o.label) hit = K.button('c' + x + '_' + y, o.label, bx, by, 68, 17, { color: o.eq ? '#c78a1a' : '#5aa7c9', dark: o.eq ? '#8a5a10' : '#356a8a' }); else { ico('check', bx + 14, by + 3); K.text(T('Acquis', 'Owned'), bx + 28, by + 1, { size: 16, color: P.greenD }); } }
- else if (o.state === 'max') { K.text('MAX', bx + 34, by + 1, { size: 16, align: 'c', color: '#c78a1a' }); }
- else { ico('lock', bx + 10, by + 2); K.text(o.lockTxt || '', bx + 24, by + 1, { size: 16, color: '#8a7a68' }); }
+ const bw = 80, bx = x + w - bw - 6, by = y + h - 22; let hit = false;
+ if (o.state === 'buy') { hit = K.button('c' + x + '_' + y, String(o.cost), bx, by, bw, 17, o.can ? { color: P.green } : { color: '#a89a86', disabled: true }); ico('coin', bx + 4, by + 3); }
+ else if (o.state === 'owned') { if (o.label) hit = K.button('c' + x + '_' + y, o.label, bx, by, bw, 17, { color: o.eq ? '#c78a1a' : '#5aa7c9', dark: o.eq ? '#8a5a10' : '#356a8a' }); else { const ow = T('Acquis', 'Owned'), ox = bx + Math.floor((bw - 16 - K.textW(ow)) / 2); ico('check', ox, by + 3); K.text(ow, ox + 16, by + 1, { size: 16, color: P.greenD }); } }
+ else if (o.state === 'max') { K.text('MAX', bx + bw / 2, by + 1, { size: 16, align: 'c', color: '#c78a1a' }); }
+ else { ico('lock', bx + 8, by + 2); K.text(o.lockTxt || '', bx + 22, by + 1, { size: 16, color: '#8a7a68' }); }
  return hit; }
 function recipesModal() {
  const f = mframe(T('Livre de recettes', 'Recipe book'), 456, 252); mclose(f); tabs(f, CATS.map(c => c[0]), f.y + 24);
  const list = R.filter(r => r.cat === ui.tab); pager(f, list.length, 8); const pg = list.slice(ui.page * 8, ui.page * 8 + 8);
  pg.forEach((r, i) => { const x = f.x + 8 + (i & 1) * 224, y = f.y + 46 + (i >> 1) * 42, own = S.own.includes(r.id), lock = S.lvl < r.lvl;
   const hit = card(x, y, 220, 40, { name: r.name, state: own ? 'owned' : lock ? 'locked' : 'buy', cost: r.cost, can: S.money >= r.cost, lockTxt: T('Niv ' + r.lvl, 'Lv ' + r.lvl), draw: (ix, iy) => { K.draw(ART.icon[r.id], ix, iy, { sx: 2, sy: 2 }); if (lock) { rect(ix, iy, 36, 36, 'rgba(60,40,30,.5)'); } },
-   line2: (tx, ty) => { ico('coin', tx, ty + 2); K.text(r.price + ' ×' + r.yield, tx + 12, ty, { size: 16, color: '#7a5a10' }); }, tip: r.name + T(' : vend ' + r.price + ' pièces ×' + r.yield + ' par fournée. Levée ' + r.proof + ' s, cuisson ' + r.bake + ' s' + (r.garn ? ', à garnir' : '') + '.', ': sells ' + r.price + ' coins ×' + r.yield + ' per batch. Rise ' + r.proof + 's, bake ' + r.bake + 's' + (r.garn ? ', needs decor' : '') + '.') });
+   line2: (tx, ty) => { ico('coin', tx, ty + 2); K.text(r.price + ' ×' + r.yield, tx + 15, ty, { size: 16, color: '#7a5a10' }); }, tip: r.name + T(' : vend ' + r.price + ' pièces ×' + r.yield + ' par fournée. Levée ' + r.proof + ' s, cuisson ' + r.bake + ' s' + (r.garn ? ', à garnir' : '') + '.', ': sells ' + r.price + ' coins ×' + r.yield + ' per batch. Rise ' + r.proof + 's, bake ' + r.bake + 's' + (r.garn ? ', needs decor' : '') + '.') });
   if (hit) buyRecipe(r.id); });
  footTip(f); K.ctx.globalAlpha = 1; }
 function atelierModal() {
@@ -784,7 +784,7 @@ function decorModal() {
  const f = mframe(T('Décoration', 'Decoration'), 456, 252); mclose(f); tabs(f, DTABS.map(d => d[1]), f.y + 24); const k = DTABS[ui.tab][0], list = DEC[k];
  list.slice(ui.page * 8, ui.page * 8 + 8).forEach((d, i0) => { const i = ui.page * 8 + i0, x = f.x + 8 + (i0 & 1) * 224, y = f.y + 46 + (i0 >> 1) * 42, own = decOwned(k, i), eq = k === 'obj' ? S.dec.obj.includes(i) : S.dec[k] === i;
   const hit = card(x, y, 220, 40, { name: T(d[0], d[1]), eq, state: own ? 'owned' : 'buy', cost: d[2], can: S.money >= d[2], label: own ? (k === 'obj' ? (eq ? T('Retirer', 'Remove') : T('Poser', 'Place')) : (eq ? T('Équipé', 'Equipped') : T('Utiliser', 'Use'))) : null, draw: (ix, iy) => thumb(k, i, ix, iy),
-   line2: (tx, ty) => { ico('heart', tx, ty + 2); K.text('+' + d[3], tx + 13, ty, { size: 16, color: '#b83a4a' }); }, tip: T(d[0], d[1]) + T(' : charme +' + d[3] + ' (patience des clients +' + (d[3] * .7).toFixed(1) + ' %, pourboires +' + d[3] + ' %).', ': charm +' + d[3] + ' (customer patience +' + (d[3] * .7).toFixed(1) + '%, tips +' + d[3] + '%).') }); if (hit) decAct(k, i); });
+   line2: (tx, ty) => { ico('heart', tx, ty + 2); K.text('+' + d[3], tx + 15, ty, { size: 16, color: '#b83a4a' }); }, tip: T(d[0], d[1]) + T(' : charme +' + d[3] + ' (patience des clients +' + (d[3] * .7).toFixed(1) + ' %, pourboires +' + d[3] + ' %).', ': charm +' + d[3] + ' (customer patience +' + (d[3] * .7).toFixed(1) + '%, tips +' + d[3] + '%).') }); if (hit) decAct(k, i); });
  K.text(T('Charme total : ', 'Total charm: ') + charm(), f.x + 10, f.y + f.h - 20, { size: 16, color: '#b83a4a' }); pager(f, list.length, 8); K.ctx.globalAlpha = 1; }
 const MAYOR = { skin: '#e8b88a', hair: '#8a8a8a', hs: 0, shirt: '#2a4a8a', pants: '#3a3a4a', tie: '#d9573f', glass: true, beard: true, hat: 'top' };
 let mayorSpr = null;
@@ -794,10 +794,10 @@ function mairieModal() {
  const done = S.qdone.length, say = done >= QS.length ? T('Le village n\'a plus rien à te demander... pour l\'instant ! Bientôt : de nouvelles missions de la mairie !', 'The village has nothing left to ask... for now! Coming soon: new town hall missions!') : T('Bonjour ! Le village compte sur ton fournil. Voici des petits services à rendre. (' + done + '/' + QS.length + ' accomplis)', 'Hello! The village counts on your bakery. Here are some small jobs. (' + done + '/' + QS.length + ' done)');
  K.para(say, f.x + 58, f.y + 28, 380, { size: 16, lh: 13, color: '#2a3a5a' });
  pager(f, QS.length, 4); QS.slice(ui.page * 4, ui.page * 4 + 4).forEach((q, i0) => { const qi = ui.page * 4 + i0, x = f.x + 8, y = f.y + 74 + i0 * 37, w = 440, h = 35, dn = questDone(qi), v = Math.min(q.g, q.v(S)), can = !dn && v >= q.g;
-  K.panel(x, y, w, h, { fill: dn ? '#e6e0cc' : can ? '#fff0b0' : '#fbefd0', border: can ? '#c78a1a' : '#8a5a3a' }); K.text(T(q.fr, q.en), x + 8, y + 3, { size: 16, color: dn ? '#8a7a68' : P.ink }); K.text(q.dfr ? T(q.dfr, q.den) : T('Servir 5 clients', 'Serve 5 customers'), x + 8, y + 14, { size: 16, color: '#7a5a3a' });
+  K.panel(x, y, w, h, { fill: dn ? '#e6e0cc' : can ? '#fff0b0' : '#fbefd0', border: can ? '#c78a1a' : '#8a5a3a' }); K.text(T(q.fr, q.en), x + 8, y + 2, { size: 16, color: dn ? '#8a7a68' : P.ink }); K.text(q.dfr ? T(q.dfr, q.den) : T('Servir 5 clients', 'Serve 5 customers'), x + 8, y + 14, { size: 16, color: '#7a5a3a' });
   rect(x + 6, y + h - 6, 250, 4, INK); rect(x + 7, y + h - 5, 248, 2, '#c8b890'); rect(x + 7, y + h - 5, Math.round(248 * v / q.g), 2, dn ? '#8a9a7a' : '#6fae4a');
-  ico('coin', x + w - 96, y + 4); K.text(String(q.r), x + w - 82, y + 3, { size: 16, color: '#7a5a10' });
-  if (dn) { ico('check', x + w - 30, y + 12); } else if (can) { if (K.button('q' + qi, T('Réclamer', 'Claim'), x + w - 90, y + 16, 82, 16, { color: '#e8b030', dark: '#a87a10' })) claimQuest(qi); } else K.text(K.fmt(v) + '/' + K.fmt(q.g), x + w - 8, y + 18, { size: 16, align: 'r', color: '#7a5a3a' }); });
+  ico('coin', x + w - 146, y + 12); K.text(String(q.r), x + w - 130, y + 10, { size: 16, color: '#7a5a10' });
+  if (dn) { ico('check', x + w - 50, y + 12); } else if (can) { if (K.button('q' + qi, T('Réclamer', 'Claim'), x + w - 90, y + 8, 82, 18, { color: '#e8b030', dark: '#a87a10' })) claimQuest(qi); } else K.text(K.fmt(v) + '/' + K.fmt(q.g), x + w - 10, y + 10, { size: 16, align: 'r', color: '#7a5a3a' }); });
  K.ctx.globalAlpha = 1; }
 function adBtn(id, label, x, y, w) { const ok = K.button(id, label, x + 14, y, w - 14, 20, { color: '#7a64b8', dark: '#4a3a78' }); ico('ad', x + 2, y + 4); return ok; }
 function bonusModal() {
@@ -814,7 +814,7 @@ function menuModal() {
  if (K.button('mcont', T('Continuer', 'Resume'), x, y, w, 22)) closeModal(); y += 28;
  if (K.button('msnd', K.sfx.isMuted() ? T('Son : coupé', 'Sound: off') : T('Son : activé', 'Sound: on'), x, y, w, 22, { color: '#5aa7c9', dark: '#356a8a' })) K.sfx.setMuted(!K.sfx.isMuted()); y += 28;
  if (K.button('mttl', T('Retour au titre', 'Back to title'), x, y, w, 22, { color: '#b57c4e', dark: '#6a4128' })) { saveNow(); ui.modal = null; ui.scene = 'title'; G.playing = false; gameplay(false); } y += 28;
- if (!ui.confirm) { if (K.button('mrst', T('Réinitialiser la sauvegarde', 'Reset save'), x, y, w, 22, { color: P.red, dark: '#8a2a1a' })) ui.confirm = true; }
+ if (!ui.confirm) { if (K.button('mrst', T('Effacer la sauvegarde', 'Reset save'), x, y, w, 22, { color: P.red, dark: '#8a2a1a' })) ui.confirm = true; }
  else { K.text(T('Tout effacer ?', 'Erase everything?'), x + w / 2, y - 2, { size: 16, align: 'c', color: '#a82a1a' }); if (K.button('myes', T('Oui', 'Yes'), x, y + 14, 94, 20, { color: P.red, dark: '#8a2a1a' })) { resetAll(); } if (K.button('mno', T('Non', 'No'), x + 106, y + 14, 94, 20)) ui.confirm = false; }
  K.text(T('Jour ', 'Day ') + S.day + ' · ' + T('Pièces gagnées : ', 'Coins earned: ') + K.fmt(S.st.earned), f.x + f.w / 2, f.y + f.h - 22, { size: 16, align: 'c', color: '#7a5a3a' }); K.ctx.globalAlpha = 1; }
 function resetAll() { try { localStorage.removeItem('pk_' + K.id); } catch (_) {} S = newState(); G.cust = []; G.cat = null; G.say = []; G.toasts = []; G.closing = false; ui.modal = null; ui.scene = 'title'; G.playing = false; K.save(S); }
@@ -829,7 +829,7 @@ function dayendModal() {
 function knead(m) {
  const dt = K.dt, x = 90, y = 40, w = 300, h = 190; rect(0, 0, 480, 270, 'rgba(20,10,14,.35)'); K.panel(x, y, w, h); rect(x + 8, y + 5, w - 16, 16, '#8a5a3a'); K.text(T('Pétrir : ', 'Knead: ') + R[m.id].name, x + w / 2, y + 6, { size: 16, align: 'c', color: '#fff6e0', shadow: '#3a1a10' });
  if (K.button('kcan', T('Annuler', 'Cancel'), x + 8, y + h - 24, 64, 18, { color: '#b57c4e', dark: '#6a4128' }) || K.keyPressed.Escape) { cancelKnead(m); return; }
- m.t += dt; m.squash = Math.max(0, m.squash - dt * 5); const cx = 240, cy = 140; K.para(T('Touche (ou Espace) quand l\'anneau touche le cercle vert', 'Tap (or Space) when the ring hits the green circle'), 100, y + 24, 280, { size: 16, lh: 13, color: '#7a5a3a' });
+ m.t += dt; m.squash = Math.max(0, m.squash - dt * 5); const cx = 240, cy = 140; K.text(T('Touche quand l\'anneau touche le vert', 'Tap when the ring hits the green'), 240, y + 24, { size: 16, align: 'c', color: '#7a5a3a' });
  fillEll(cx, cy + 30, 50, 16, '#4a4a54'); fillEll(cx, cy + 28, 50, 14, '#6a727a'); fillEll(cx, cy + 26, 48, 12, '#9aa4ae'); fillEll(cx - 14, cy + 30, 22, 5, '#c8d0d8'); fillEll(cx, cy + 14, 50, 9, '#5a626a'); fillEll(cx, cy + 14, 46, 7, '#2a2a34'); const sq = m.squash;
  fillEll(cx, cy + 12 - sq * 2, 30 + sq * 5, 14 - sq * 4, '#d8c08a'); fillEll(cx, cy + 10 - sq * 2, 29 + sq * 5, 12 - sq * 4, '#f2dfb5'); fillEll(cx - 8, cy + 5 - sq * 2, 13, 4, '#fff4d8');
  circ(cx, cy, 25, '#3f7a35'); circ(cx, cy, 24, '#6fae4a'); circ(cx, cy, 23, '#a8e07a');
